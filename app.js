@@ -53,6 +53,7 @@
   }
 
   function showMain(name) {
+    window.HSPlayback?.stop();
     if (name !== 'discover') stopRestTimer();
     document.querySelectorAll('.main-view').forEach((view) => {
       view.classList.toggle('active', view.dataset.view === name);
@@ -71,6 +72,7 @@
   });
   document.querySelectorAll('[data-show-research]').forEach((button) => {
     button.addEventListener('click', () => {
+      window.HSPlayback?.stop();
       if (state.pre && ['A','B','C'].includes(state.condition) && !state.restCompleted) {
         state.restCompleted = true;
         state.exposureCompletedAt = new Date().toISOString();
@@ -119,6 +121,7 @@
   }
 
   function renderTop(items) {
+    window.HSPlayback?.stop();
     const host = $('playlist');
     host.replaceChildren();
     if (!items.length) {
@@ -162,7 +165,7 @@
       save.className = alreadySaved ? 'saved' : '';
       save.textContent = alreadySaved ? '♥ Đã lưu' : '♡ Yêu thích';
       save.addEventListener('click', () => saveFavorite(sound, save));
-      actions.append(save);
+      actions.append(makeListenButton(sound, card), save);
       card.append(rank, info, actions);
       host.append(card);
     });
@@ -183,6 +186,17 @@
     button.classList.add('saved');
     renderLibrary();
     toast('Đã lưu bài hát vào hồ sơ trên thiết bị này.');
+  }
+
+  function makeListenButton(sound, card) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = '▶ Nghe nhạc';
+    button.addEventListener('click', () => {
+      if (state.condition === 'D' && !state.restCompleted) { toast('Điều kiện D yêu cầu nghỉ yên tĩnh.'); return; }
+      if (!window.HSPlayback) { toast('Chưa tải được trình phát.'); return; }
+      window.HSPlayback.open(sound, card);
+    });
+    return button;
   }
 
   function renderLibrary() {
@@ -227,7 +241,7 @@
         const next = safeRead(LIBRARY_KEY, []).filter((item) => item.id !== song.id);
         safeWrite(LIBRARY_KEY, next); renderLibrary(); toast('Đã bỏ bài hát khỏi bộ sưu tập.');
       });
-      actions.append(remove); card.append(rank, info, actions); host.append(card);
+      actions.append(makeListenButton(song, card), remove); card.append(rank, info, actions); host.append(card);
     });
   }
   $('myLibrarySearch').addEventListener('input', renderLibrary);
@@ -320,6 +334,7 @@
   }
 
   async function createPlaylist() {
+    window.HSPlayback?.stop();
     const condition = $('researchCondition').value;
     if (!['A', 'B', 'C', 'D'].includes(condition)) {
       toast('Nhóm nghiên cứu cần phân công điều kiện A/B/C/D trước.');
@@ -387,7 +402,7 @@
       state.exposureStartedAt = new Date().toISOString();
       $('researchStatus').textContent = state.previewOnly
         ? `V2 preview — thử gợi ý trên ${window.SOUNDS.length} bài; không gửi dữ liệu nghiên cứu.`
-        : `Đã cấp mã tham gia ${state.participantCode}. Bạn có thể tự nghe bài hát trên nền tảng nhạc của mình, rồi quay lại đánh giá.`;
+        : `Đã cấp mã tham gia ${state.participantCode}. Bạn có thể mở trình phát nhạc hoặc nghe trên nền tảng gốc, rồi đánh giá.`;
     }
     $('d-checkin').classList.add('completed');
     (condition === 'D' ? $('d-rest') : $('d-top5')).scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -407,6 +422,7 @@
     }
   }
   function startExposure() {
+    window.HSPlayback?.stop();
     if (state.restInterval || state.restCompleted || state.condition !== 'D' || document.hidden) return;
     state.exposureStartedAt = new Date().toISOString();
     state.restRemaining = 120;
