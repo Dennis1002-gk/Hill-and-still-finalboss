@@ -81,7 +81,58 @@ git diff --check
 
 ## Review follow-up (2026-12-06)
 
-- Reused the exact 1,040-track regression test from PR #10 (blob `98df8655a3c71bdf59495981adeda21701d035c5`) on this branch in commit `9324883`. The original baseline failure described above is historical, not the current test expectation. Independently parsed the current served dataset and playback map: 1,040 sequential unique IDs, valid identity/genre/BPM/energy fields, first 300 valence values null, remaining values in range, allowed mood/goal tags, 727 Spotify and 26 YouTube IDs with correct syntax and catalog membership. These static checks passed. Full Node suite re-run remains pending because this review environment cannot resolve github.com for a local clone; no Actions runs were available. No test result was fabricated.
+- Reused the exact 1,040-track regression test from PR #10 (blob `98df8655a3c71bdf59495981adeda21701d035c5`) on this branch in commit `9324883`. The original baseline failure described above is historical, not the current test expectation. Independently parsed the current served dataset and playback map: 1,040 sequential unique IDs, valid identity/genre/BPM/energy fields, first 300 valence values null, remaining values in range, allowed mood/goal tags, 727 Spotify and 26 YouTube IDs with correct syntax and catalog membership. These static checks passed. That review did not run Node. The playback verification follow-up below records the later full local run.
 - Staged `data/v3/playback_priority_verification.csv`: 235 unique HS IDs and 235 unique YouTube IDs (153 legacy, 82 staged). Selection: HISTORICAL_MATCH, exact stored Spotify ID, both historical source flags true, no version conflict, no review flags, valid provider IDs and no duplicate_with flag. This is a conservative QA queue, not a released or verified library. Of 153 legacy candidates, 129 are new relative to the 26 existing YouTube mappings, and 24 overlap. S797 (Dancing Queen, remaster conflict) and S957 (Wind Song, unconfirmed video title) are held for review. Do not remove or overwrite any current links solely on this basis.
 - Next QA: check title/channel and recording identity using official watch pages or authorized provider checks; separately record actual playback in the preview browser, date/region and result (including unavailable, blocked, preview-only or unknown). A player load or HTTP response is not proof of playback. Require source rights review and age-appropriate content review before student-facing release. Keep unknown and conflicting tracks searchable by title/artist rather than guessing IDs. No paid API required for manual checks. Do not treat metadata availability as evidence of emotional benefit.
 - All 1,516 tracks remain in their respective catalogs. No changes to runtime player, recommender, production main, or PR #10. Keep the draft PR open until the Node suite is rerun and review findings are addressed.
+
+## Playback verification follow-up (2026-12-06)
+
+The latest catalog branch was pulled at `9d77e58`. Running the complete discovery command `node --test` with Node v24.22.3 passed both test files, with zero failures. The audit also reran the explicit glob `node --test tests/*.test.js`. The older 300-track failure above is historical.
+
+[Priority review results](../data/v3/playback_priority_results.csv) keeps the original 235 input rows and records one outcome per track. The 153 legacy tracks were checked before the 82 staged tracks. The metadata checks opened exact official YouTube watch URLs through the public web index and searched for the same video IDs where needed. The reported crawl age comes from that index. Where the index omitted the channel, the historical channel stays in its own column. A cached watch title or its channel label provides metadata evidence and leaves exact recording identity and live YouTube embeddability unverified.
+
+| Watch metadata result | Legacy | Staged |
+| --- | ---: | ---: |
+| Indexed title and channel agree | 6 | 4 |
+| Indexed title agrees, channel missing | 134 | 59 |
+| Indexed title agrees, channel label needs review | 6 | 16 |
+| Indexed title needs review | 6 | 0 |
+| Indexed title flags an edition difference | 1 | 2 |
+| Watch page inaccessible to the index | 0 | 1 |
+
+The title checks retain visible changes for review. A visual HD upgrade can differ from a remastered audio recording. The follow-up leaves existing IDs such as S797 and S957 in place and retains the historical catalogue and priority queue inputs.
+
+### Playback observed in Chrome Cloud
+
+On 2026-12-06 the local preview used the player from commit `42675ca` (PR #10). For **S508 · Under the Bridge**, YouTube `GLvohMXgcBo` never exposed a Play control. The application reported that player readiness could not be confirmed. One official oEmbed capability request was blocked by the network proxy. These are environment results and do not establish availability in other browsers or regions.
+
+The same track on Spotify (`3d9DChrdc6BOeFsbrZ3Is0`) displayed the expected track and artist and labeled the stream **Preview**. After pressing Play, the UI showed Pause and advanced to an offset of 13 seconds. The recorded status is preview playback, with audibility and full-track playback unverified. The Cloud browser region was not established. Other tracks in the queue were not played.
+
+### Free supplemental sources for missing video IDs
+
+[Supplemental candidate manifest](../data/v3/playback_supplemental_candidates.csv) covers all 810 tracks with no usable video in the historical audit. It records unresolved lookups alongside new pointers. The public Wikidata query used exact title-label lookups, performer credit comparison and the P1651 video identifier. Its results are community-maintained pointers. A separate publisher search checked 36 Vietnamese legacy tracks through official YouTube watch listings and accepted only artist-channel or distributor evidence tied to the track credit. No YouTube search-results page was scraped and no paid API was called.
+
+| Supplemental results by unique track | Legacy | Staged |
+| --- | ---: | ---: |
+| At least one new video pointer | 68 | 1 |
+| Multiple candidate video IDs | 14 | 1 |
+| Still without an evidenced video pointer | 474 | 267 |
+| Wikidata returned a candidate | 44 | 1 |
+| Wikidata had no exact title/performer/video match | 474 | 21 |
+| Wikidata batch returned an error | 24 | 24 |
+| Wikidata pending after rate limit | 0 | 222 |
+
+The official-source index produced candidates for 24 of the 36 targeted tracks. Of the older 153-track expanded Spotify review, 141 were still missing a video at the start of this pass, and 22 now have at least one supplemental pointer. Examples include the original artist's video and distributor audio for S001 and S002. Several tracks have multiple plausible IDs. A different edition, live performance, karaoke or missing featured credit is kept for review. Making-of and other non-recording material is excluded.
+
+Wikidata returned timeouts, gateway errors and HTTP 429. A retry stopped when it returned `Retry-After: 120`. A slower continuation resumed after that cooldown, retained completed batches and stopped when it was rate-limited again. The manifest explicitly records unavailable batches and the 222 staged tracks left unqueried. MusicBrainz was also sampled for S001/S002. Some lookups returned HTTP 503 and the accessible recordings checked there exposed no linked video. No pointer was attributed to MusicBrainz. [Wikidata music properties](https://www.wikidata.org/wiki/Wikidata:WikiProject_Music) · [Wikidata query guidance](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service) · [MusicBrainz API](https://musicbrainz.org/doc/MusicBrainz_API)
+
+All supplemental links remain research candidates. Review recording identity, rights and age suitability before any student-facing use. Useful historical and current source evidence conveys nothing about emotional or clinical effectiveness. Both catalogs, the runtime player, recommender and production branch remain unchanged.
+
+To reproduce the Wikidata lookup, run the following from the repository root. The public data will change over time. The candidate and priority CSVs record the evidence observed in this pass.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python -m scripts.catalog_wikidata --checked-on YYYY-MM-DD --output /tmp/hs-wikidata.csv
+node --test
+PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p 'test_playback_followup.py' -v
+```
