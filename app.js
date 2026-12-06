@@ -190,11 +190,12 @@
 
   function makeListenButton(sound, card) {
     const button = document.createElement('button');
-    button.type = 'button'; button.textContent = '▶ Nghe nhạc';
+    button.type = 'button'; button.textContent = 'Nghe nhạc';
+    button.setAttribute('aria-expanded', 'false');
     button.addEventListener('click', () => {
-      if (state.condition === 'D' && !state.restCompleted) { toast('Điều kiện D yêu cầu nghỉ yên tĩnh.'); return; }
+      if (state.condition === 'D') { toast('Phiên điều kiện D yêu cầu nghỉ yên tĩnh.'); return; }
       if (!window.HSPlayback) { toast('Chưa tải được trình phát.'); return; }
-      window.HSPlayback.open(sound, card);
+      window.HSPlayback.open(sound, card, button);
     });
     return button;
   }
@@ -206,6 +207,7 @@
     const all = safeRead(LIBRARY_KEY, []);
     const items = all.filter((song) => !query || normalize(`${song.title} ${song.artist}`).includes(query));
     $('myMusicCount').textContent = `${all.length} bài đã lưu`;
+    window.HSPlayback?.stop(host);
     host.replaceChildren();
     if (!items.length) {
       const empty = document.createElement('p');
