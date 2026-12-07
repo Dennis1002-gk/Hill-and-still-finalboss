@@ -48,10 +48,13 @@
     a.style.cssText = 'display:inline-block;margin:4px 14px 4px 0;text-decoration:underline;color:inherit';
     return a;
   }
+  function sourcesFor(id) {
+    return { ...window.HS_PLAYBACK_LINKS?.[id], ...window.HS_LISTENING_PLAYBACK_LINKS?.[id] };
+  }
   function open(sound, card) {
     stop();
     const id = String(sound.id || sound.ID || '');
-    const entry = window.HS_PLAYBACK_LINKS?.[id] || {};
+    const entry = sourcesFor(id);
     const yt = valid(entry.youtube, 11) ? entry.youtube : null;
     const sp = valid(entry.spotify, 22) ? entry.spotify : null;
     const title = String(sound.title || sound.Title || '');
@@ -135,5 +138,5 @@
     if (yt) embed('YouTube'); else if (sp) embed('Spotify');
     panel.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
-  window.HSPlayback = { open, stop };
+  window.HSPlayback = { open, stop, sourcesFor };
 })();

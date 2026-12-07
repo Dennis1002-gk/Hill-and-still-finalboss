@@ -204,8 +204,8 @@
 
   const listeningPageSize = 24;
   let listeningPage = 0;
-  const listeningCatalog = (window.HS_LISTENING_CATALOG || []).map(([id, title, artist]) => ({
-    id, title, artist, search: normalize(title + ' ' + artist)
+  const listeningCatalog = (window.HS_LISTENING_CATALOG || []).map(([id, title, artist, edition]) => ({
+    id, title, artist, edition, search: normalize([title, artist, edition].filter(Boolean).join(' '))
   }));
 
   function renderListeningCatalog() {
@@ -232,10 +232,16 @@
       artist.className = 'artist';
       artist.textContent = track.artist;
       details.append(title, artist);
+      if (track.edition) {
+        const edition = document.createElement('small');
+        edition.className = 'artist';
+        edition.textContent = track.edition;
+        details.append(edition);
+      }
       const actions = document.createElement('div');
       actions.className = 'track-actions';
       const button = makeListenButton(track, card);
-      const sources = window.HS_PLAYBACK_LINKS?.[track.id];
+      const sources = window.HSPlayback?.sourcesFor(track.id);
       if (!sources?.youtube && !sources?.spotify) button.textContent = 'Tìm nguồn nghe';
       actions.append(button);
       card.append(details, actions);

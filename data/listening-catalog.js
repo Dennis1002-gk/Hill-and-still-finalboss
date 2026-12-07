@@ -25,7 +25,7 @@ window.HS_LISTENING_CATALOG = [
   ["S023", "Bài Này Chill Phết", "Đen ft. MIN"],
   ["S024", "Đi Về Nhà", "Đen ft. JustaTee"],
   ["S025", "Thiên Đàng", "Wowy ft. JoliPoli"],
-  ["S026", "They Said", "Suboi"],
+  ["S1548", "N-SAO?", "Suboi", "Bản thay thế · Official Audio"],
   ["S027", "Lose Yourself", "Eminem"],
   ["S028", "The Real Slim Shady", "Eminem"],
   ["S029", "N.Y. State of Mind", "Nas"],
@@ -36,9 +36,9 @@ window.HS_LISTENING_CATALOG = [
   ["S034", "Tìm Lại", "Microwave"],
   ["S035", "Bông Hồng Thủy Tinh", "Bức Tường"],
   ["S036", "Đường Đến Ngày Vinh Quang", "Bức Tường"],
-  ["S037", "Người Đàn Bà Hóa Đá", "Bức Tường"],
+  ["S1525", "Người Đàn Bà Hóa Đá", "Bức Tường", "Live · Liveshow Trở Về"],
   ["S038", "Cơn Mưa Ngang Qua", "Sơn Tùng M-TP"],
-  ["S039", "Chờ Người Nơi Ấy", "Ưng Hoàng Phúc"],
+  ["S1526", "Chờ Người Nơi Ấy", "Uyên Linh", "OST Mỹ Nhân Kế · MV Galaxy Studio"],
   ["S040", "Smells Like Teen Spirit", "Nirvana"],
   ["S041", "Boulevard of Broken Dreams", "Green Day"],
   ["S042", "Seven Nation Army", "The White Stripes"],
@@ -51,7 +51,7 @@ window.HS_LISTENING_CATALOG = [
   ["S049", "Use Somebody", "Kings of Leon"],
   ["S050", "Believer", "Imagine Dragons"],
   ["S051", "The New World", "Hoaprox"],
-  ["S052", "I Can't Find You", "K-ICM"],
+  ["S1549", "Lệ Duyên Tình", "K-ICM; Long Nón Lá", "Bản thay thế · Studio"],
   ["S053", "Túy Âm", "Xesi; Masew; Nhật Nguyễn"],
   ["S054", "Make Me Move", "Culture Code ft. Karra"],
   ["S055", "Faded", "Alan Walker"],
@@ -73,13 +73,13 @@ window.HS_LISTENING_CATALOG = [
   ["S071", "Experience", "Ludovico Einaudi"],
   ["S072", "Una Mattina", "Ludovico Einaudi"],
   ["S073", "Comptine d'un autre été: L'après-midi", "Yann Tiersen"],
-  ["S074", "Clair de Lune", "Claude Debussy"],
-  ["S075", "Gymnopédie No. 1", "Erik Satie"],
-  ["S076", "Nocturne in E-flat Major, Op. 9 No. 2", "Frédéric Chopin"],
-  ["S077", "Moonlight Sonata: I. Adagio sostenuto", "Ludwig van Beethoven"],
-  ["S078", "Canon in D", "Johann Pachelbel"],
-  ["S079", "Air on the G String", "J.S. Bach"],
-  ["S080", "Concerto No. 1 in E Major, BWV 1052: I. Allegro", "J.S. Bach"],
+  ["S1527", "Clair de lune · Suite bergamasque III", "Claude Debussy; Jean-Yves Thibaudet", "Piano · Thibaudet · Decca"],
+  ["S1528", "Gymnopédie No. 1", "Erik Satie; Pascal Rogé", "Piano · Rogé · Decca"],
+  ["S1529", "Nocturne in E-flat Major, Op. 9 No. 2", "Frédéric Chopin; Arthur Rubinstein", "Piano · Rubinstein · RCA Red Seal"],
+  ["S1530", "Moonlight Sonata I. Adagio sostenuto", "Ludwig van Beethoven; Daniel Barenboim", "Piano · Barenboim · Bản thu 1983"],
+  ["S1531", "Canon in D", "Johann Pachelbel; Richard Hickox Orchestra; Richard Hickox", "Richard Hickox · Decca"],
+  ["S1532", "Air on the G String · BWV 1068 II", "Johann Sebastian Bach; Neville Marriner; Academy of St Martin in the Fields", "Marriner · Warner Classics 1985"],
+  ["S1533", "Keyboard Concerto No. 1 in D Minor, BWV 1052: I. Allegro", "Johann Sebastian Bach; Glenn Gould; Columbia Symphony Orchestra; Leonard Bernstein", "Gould và Bernstein · Bản thu Sony 1957"],
   ["S081", "Merry-Go-Round of Life", "Joe Hisaishi"],
   ["S082", "One Summer's Day", "Joe Hisaishi"],
   ["S083", "Summer", "Joe Hisaishi"],
@@ -99,7 +99,7 @@ window.HS_LISTENING_CATALOG = [
   ["S097", "Weird Fishes/Arpeggi", "Radiohead"],
   ["S098", "Your Hand in Mine", "Explosions in the Sky"],
   ["S099", "Dayvan Cowboy", "Boards of Canada"],
-  ["S100", "We Played Some Open Chords and Rejoiced, for the Earth Had Circled the Sun Yet Another Year", "Godspeed You! Black Emperor"],
+  ["S1534", "We Played Some Open Chords and Rejoiced, for the Earth Had Circled the Sun Yet Another Year", "A Winged Victory for the Sullen", "Bản album cùng tên"],
   ["S101", "Lạc Trôi", "Sơn Tùng M-TP"],
   ["S102", "Hồng Nhan", "Jack"],
   ["S103", "Bông Hoa Đẹp Nhất", "Quân A.P"],
@@ -108,40 +108,40 @@ window.HS_LISTENING_CATALOG = [
   ["S106", "Nơi Này Có Anh", "Sơn Tùng M-TP"],
   ["S107", "Buồn Của Anh", "Đạt G ft. K-ICM & Masew"],
   ["S108", "Nắm Lấy Tay Anh", "Tuấn Hưng"],
-  ["S109", "Vết Mưa", "Hồng Nhung"],
-  ["S110", "Cho Em Gần Anh Thêm Chút Nữa", "Hồ Ngọc Hà"],
-  ["S111", "Em Đã Thấy Anh Cô Đơn", "Hương Tràm"],
-  ["S112", "Một Đêm Say", "ERIK"],
-  ["S113", "Nụ Cười Người Ấy", "John Kim"],
-  ["S114", "Cô Đơn Không Muốn Về Nhà", "K-ICM ft. Ailee"],
-  ["S115", "Tháng Năm", "Bùi Anh Tuấn"],
+  ["S1535", "Vết Mưa", "Vũ Cát Tường", "MV chính thức"],
+  ["S1536", "Cho Em Gần Anh Thêm Chút Nữa", "Hương Tràm", "Bản OST"],
+  ["S1550", "Duyên Mình Lỡ", "Hương Tràm", "Bản thay thế · MV chính thức"],
+  ["S1537", "Thắc Mắc (MĐX)", "Thịnh Suy", "Bản thay thế · Bản chính thức của Thịnh Suy"],
+  ["S1551", "Nước Ngoài", "Phan Mạnh Quỳnh", "Bản thay thế · Studio"],
+  ["S1538", "Cô Đơn Không Muốn Về Nhà", "Mr. Siro", "MV chính thức"],
+  ["S1539", "Tháng Năm", "SOOBIN", "Official Audio"],
   ["S116", "Đừng Như Thói Quen", "JayKii & Sara Lưu"],
   ["S117", "Mặt Trời Của Em", "Phương Ly"],
   ["S118", "Anh Ơi Ở Lại", "Chi Pu"],
   ["S119", "Không Thể Cùng Nhau Suốt Kiếp", "Hòa Minzy"],
   ["S120", "Anh Nhà Ở Đâu Thế", "Amee"],
   ["S121", "Ngày Chưa Giông Bão", "Bùi Lan Hương"],
-  ["S122", "Cuộc Gọi Cuối", "Tuấn Hưng"],
-  ["S123", "Giấc Mơ Tuyết Trắng", "Thủy Tiên"],
-  ["S124", "Anh Rồi Sẽ Khác", "Hà Anh Tuấn"],
-  ["S125", "Hoang Mang", "Trung Quân Idol"],
-  ["S126", "Hẹn Yêu", "MONO"],
-  ["S127", "Sầu Tím Thiệp Hồng", "Dương Triệu Vũ"],
+  ["S1540", "Cuộc Gọi Cuối", "Noo Phước Thịnh; 52Hz", "Bản thay thế · Single hợp tác"],
+  ["S1541", "Giấc Mơ Tuyết Trắng", "Thủy Tiên", "OST Tuyết Nhiệt Đới · Cát Tiên Sa 2007"],
+  ["S1552", "Tháng Mấy Em Nhớ Anh?", "Hà Anh Tuấn", "Bản thay thế · Official Lyric Video"],
+  ["S1542", "Hoang Mang", "Hồ Quỳnh Hương", "Live · Liveshow Sắc Màu"],
+  ["S1553", "Em Xinh", "MONO", "Bản thay thế · Official Audio"],
+  ["S1543", "Sầu tím thiệp hồng", "Mạnh Quỳnh; Phi Nhung", "Bản song ca được chọn"],
   ["S128", "Người Lạ Thoáng Qua", "Đinh Tùng Huy"],
-  ["S129", "Xin Đừng Ra Đi", "Soobin Hoàng Sơn"],
-  ["S130", "Hạ Còn Vương Nắng", "Hòa Minzy"],
+  ["S1554", "Trò Chơi", "SOOBIN", "Bản thay thế · Official Audio"],
+  ["S1544", "Hạ Còn Vương Nắng", "DatKaa; KIDO", "MV chính thức · QT BEATZ"],
   ["S131", "Thật Bất Ngờ", "Trúc Nhân"],
-  ["S132", "Có Khi", "Nguyễn Đình Vũ"],
-  ["S133", "Nắm Bàn Tay Anh", "Noo Phước Thịnh"],
+  ["S1545", "Có Khi", "Madihu; Low G", "Bản thay thế · MV chính thức"],
+  ["S1555", "Gạt Đi Nước Mắt", "Noo Phước Thịnh; Tonny Việt", "Bản thay thế · Bản gốc"],
   ["S134", "Yêu Một Người Vô Tâm", "Bảo Anh"],
   ["S135", "Ai Mang Cô Đơn Đi", "K-ICM & APJ"],
-  ["S136", "Hơi Ấm Mùa Đông", "Tăng Phúc ft. Quang Đăng"],
+  ["S1556", "Xem Như", "Tăng Phúc; Trương Thảo Nhi", "Bản thay thế · MV chính thức"],
   ["S137", "Chạm Khẽ Tim Anh Một Chút Thôi", "Noo Phước Thịnh"],
   ["S138", "Chạy Ngay Đi", "Sơn Tùng M-TP"],
   ["S139", "Cause I Love You", "Noo Phước Thịnh"],
   ["S140", "Cầu Hôn", "Văn Mai Hương"],
   ["S141", "Baby Baby", "MONSTAR"],
-  ["S142", "Tết Đong Đầy", "Khoa Vũ, Kay Trần"],
+  ["S1546", "Tết Đong Đầy 6", "KHOA; A6lonely", "Bản thay thế · Single 2026"],
   ["S143", "Vì Yêu Cứ Đâm Đầu", "MIN"],
   ["S144", "Tạm Biệt Nhé", "Lynk Lee & Phúc Bằng"],
   ["S145", "Chiếc Khăn Gió Ấm", "Khánh Phương"],
@@ -246,7 +246,7 @@ window.HS_LISTENING_CATALOG = [
   ["S244", "Nến Và Hoa", "Rhymastic"],
   ["S245", "Mình Cùng Nhau Đóng Băng", "Thùy Chi"],
   ["S246", "Giữ Em Đi", "Thùy Chi"],
-  ["S247", "Xe Đạp", "Thùy Chi & M4U"],
+  ["S1547", "Xe Đạp", "Minh Vương M4U; Thùy Chi", "Bản phát hành Sony Music"],
   ["S248", "Có Ai Thương Em Như Anh", "Tóc Tiên ft. Touliver"],
   ["S249", "Ngày Mai", "Tóc Tiên"],
   ["S250", "Sáng Mắt Chưa", "Trúc Nhân"],
@@ -1515,5 +1515,149 @@ window.HS_LISTENING_CATALOG = [
   ["S1513", "Alexander Hamilton", "Leslie Odom Jr.;Daveed Diggs;Okieriete Onaodowan;Lin-Manuel Miranda;Phillipa Soo;Christopher Jackson;Original Broadway Cast of Hamilton;Anthony Ramos"],
   ["S1514", "Cocaine", "Eric Clapton"],
   ["S1515", "Black Holes (Solid Ground)", "The Blue Stones"],
-  ["S1516", "Gold on the Ceiling", "The Black Keys"]
+  ["S1516", "Gold on the Ceiling", "The Black Keys"],
+  ["S1517", "Ngày Mai Em Đi", "Lê Hiếu; SOOBIN; Touliver", "Bản phối 2017 · Lyric Video"],
+  ["S1518", "Tình Yêu Đến Sau", "Myra Trần", "Bản solo 2022"],
+  ["S1519", "Thói Quen", "Hoàng Dũng", "Solo · Album 25 · 2020"],
+  ["S1520", "chờ chút...", "TINH HÀ SAY HI; CONGB", "Official Audio · 2026"],
+  ["S1521", "Dành Cho Em", "Hoàng Tôn", "Collection Vol. 1"],
+  ["S1522", "Ngày Đầu Sau Chia Tay", "Đức Phúc", "Single 2024 · Official Audio"],
+  ["S1523", "lâu phai", "Kai Đinh; GREY D", "Summeroom · Studio 2024"],
+  ["S1524", "Tình Cờ", "SOOBIN; 16 Typh; Hà Lê; Hà Trần; Lil Wuyn; CHARLES.; Brown; KIMLONG; Duy Sơn", "Space Jam Vol. 2 · DO4LOVE · 2024"]
 ];
+window.HS_LISTENING_PLAYBACK_LINKS = {
+  "S1525": {
+    "youtube": "VD2JMpZkb0o"
+  },
+  "S1526": {
+    "youtube": "chiavKkZW6s"
+  },
+  "S1527": {
+    "youtube": "T3xrF_ll420",
+    "spotify": "5jb8MoXZfOMdE3NDMaGErt"
+  },
+  "S1528": {
+    "youtube": "N4Ui1uDJiDA",
+    "spotify": "5WJOzbALgg7SkX3MaDjBxe"
+  },
+  "S1529": {
+    "youtube": "acGrBfmbIaI"
+  },
+  "S1530": {
+    "youtube": "Hk0qUas0rTM",
+    "spotify": "52JOKARYtZTmDKOxGstsDh"
+  },
+  "S1531": {
+    "youtube": "Sxtti_qi224",
+    "spotify": "2eHfp11IIGVKceqatG4SRb"
+  },
+  "S1532": {
+    "youtube": "PtSUWLAztes"
+  },
+  "S1533": {
+    "youtube": "NLF-OpGH-u4"
+  },
+  "S1534": {
+    "youtube": "1IYBl1ixUPQ"
+  },
+  "S1535": {
+    "youtube": "jAKQSm9PiSQ"
+  },
+  "S1536": {
+    "youtube": "sVfbUXHxid4"
+  },
+  "S1537": {
+    "youtube": "YTQ-n0SgdiY"
+  },
+  "S1538": {
+    "youtube": "6tiAgkCFM-0"
+  },
+  "S1539": {
+    "youtube": "FJ8T7tJ9hRE"
+  },
+  "S1540": {
+    "youtube": "olAA06IQC4s"
+  },
+  "S1541": {
+    "youtube": "pYND3QkLbUU"
+  },
+  "S1542": {
+    "youtube": "jUp9aqExrjI"
+  },
+  "S1543": {
+    "youtube": "NmLKOuu-BLE",
+    "spotify": "6cEpegTqbrdSJ6lj7UNDnJ"
+  },
+  "S1544": {
+    "youtube": "2YllmPaKhkY"
+  },
+  "S1545": {
+    "youtube": "-aIDdR5rbPw"
+  },
+  "S1546": {
+    "spotify": "66uBXFncAky8PxAir8dDh5"
+  },
+  "S1547": {
+    "youtube": "bFih02b3F8o"
+  },
+  "S1548": {
+    "youtube": "5ZXpPeg6eaU"
+  },
+  "S1549": {
+    "youtube": "a7eEHohoaOE"
+  },
+  "S1550": {
+    "youtube": "fxeSvAsqzlo"
+  },
+  "S1551": {
+    "youtube": "f68D0qDMbnw",
+    "spotify": "0ywqfyfIqtnnY0BPOeDtaY"
+  },
+  "S1552": {
+    "youtube": "lxFmeBhoA1Y"
+  },
+  "S1553": {
+    "youtube": "KiAC_kdfoP4"
+  },
+  "S1554": {
+    "youtube": "rV5XsWEemFo",
+    "spotify": "4z5dAyLMnkKSHkOkwbR1RX"
+  },
+  "S1555": {
+    "youtube": "bD3B1I3Zgog",
+    "spotify": "5gVl7fFQ3PVJnP4u2o1xFS"
+  },
+  "S1556": {
+    "youtube": "k_MpS8vu5OM"
+  },
+  "S1517": {
+    "youtube": "z5Jc7KiTLbs"
+  },
+  "S1518": {
+    "youtube": "qf-HLGnggr0"
+  },
+  "S1519": {
+    "youtube": "q0w7EenpwKo"
+  },
+  "S1520": {
+    "youtube": "aurryD5tEfQ"
+  },
+  "S1521": {
+    "youtube": "SpIErVx5c0A"
+  },
+  "S1522": {
+    "youtube": "j-wqaSF85os"
+  },
+  "S1523": {
+    "youtube": "ma4uDtujRLQ"
+  },
+  "S1524": {
+    "youtube": "js7TTk5yqSE"
+  },
+  "S406": {
+    "youtube": "kPa7bsKwL-c"
+  },
+  "S1314": {
+    "youtube": "p_7dKsgXgV8"
+  }
+};

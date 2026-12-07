@@ -7,6 +7,7 @@ require('../ai/recommender.js');
 require('../data/sounds.js');
 require('../data/playback-links.js');
 require('../data/listening-catalog.js');
+require('../playback.js');
 
 const songs = global.SOUNDS;
 const previewSize = 1040;
@@ -43,15 +44,33 @@ assert.equal(audit.total, previewSize);
 assert.equal(audit.uniqueIds, previewSize);
 assert.equal(audit.missing.valence, originalSize);
 const listening = global.HS_LISTENING_CATALOG;
-assert.deepEqual(listening.map(([id]) => id), Array.from({ length: 1516 }, (_, index) =>
-  'S' + String(index + 1).padStart(3, '0')
-));
-assert.deepEqual(listening.slice(0, previewSize), songs.map(s => [s.ID, s.Title, s.Artist]));
-assert.ok(listening.every(([, title, artist]) => title && artist));
-const trackIds = new Set(listening.map(([id]) => id));
+const entries = new Map(listening.map(row => [row[0], row]));
+const historicUnmapped = readFileSync(join(__dirname, '../data/v3/listening_unmapped.csv'), 'utf8')
+  .split('\n').slice(1).filter(Boolean).map(row => row.split(',')[0]);
+assert.equal(listening.length, 1524);
+assert.equal(entries.size, 1524);
+assert.equal(historicUnmapped.length, 32);
+for (const oldId of historicUnmapped) {
+  assert.ok(!entries.has(oldId), 'Archived IDs must remain distinct from current recordings');
+  assert.ok(songs.some(song => song.ID === oldId), 'Archived IDs remain in the frozen research pool');
+  assert.deepEqual(HSPlayback.sourcesFor(oldId), {});
+}
+assert.deepEqual(
+  listening.filter(([id]) => Number(id.slice(1)) > 1516).map(([id]) => id).sort(),
+  Array.from({ length: 40 }, (_, index) => 'S' + (1517 + index))
+);
+assert.match(entries.get('S1524')[2], /^SOOBIN/);
+assert.equal(entries.get('S1314')[2], 'George Benson');
+assert.equal(HSPlayback.sourcesFor('S1314').spotify, '0vB4Vd6PtkJSEnWsmqATnZ');
+for (const id of ['S243', 'S406', 'S527', 'S1314']) {
+  const [, title, artist] = entries.get(id);
+  assert.equal(listening.filter(row => row[1] === title && row[2] === artist).length, 1);
+}
 const providerCounts = { spotify: 0, youtube: 0, both: 0 };
-for (const [id, { spotify, youtube }] of Object.entries(global.HS_PLAYBACK_LINKS)) {
-  assert.ok(trackIds.has(id) && (spotify || youtube), `playback ID must belong to a catalog track: ${id}`);
+for (const [id, title, artist] of listening) {
+  assert.ok(title && artist);
+  const { spotify, youtube } = HSPlayback.sourcesFor(id);
+  assert.ok(spotify || youtube, `track ${id} must have an embedded provider`);
   if (spotify) {
     assert.match(spotify, /^[A-Za-z0-9]{22}$/);
     providerCounts.spotify++;
@@ -62,12 +81,6 @@ for (const [id, { spotify, youtube }] of Object.entries(global.HS_PLAYBACK_LINKS
   }
   if (spotify && youtube) providerCounts.both++;
 }
-const mapped = Object.keys(global.HS_PLAYBACK_LINKS).length;
-assert.equal(providerCounts.spotify + providerCounts.youtube - providerCounts.both, mapped);
-assert.ok(providerCounts.spotify >= 1203, 'legacy and staged Spotify links must be present');
-assert.ok(providerCounts.youtube >= 32, 'legacy and reviewed Vietnamese YouTube links must be present');
-const unresolvedIds = readFileSync(join(__dirname, '../data/v3/listening_unmapped.csv'), 'utf8')
-  .split('\n').slice(1).filter(Boolean).map(row => row.split(',')[0]);
-assert.deepEqual(unresolvedIds, [...trackIds].filter(id => !global.HS_PLAYBACK_LINKS[id]));
-console.log('PASS: 1,040 recommendation tracks, 1,516 listening tracks, and A/B/C/D behavior.');
-console.log({ ...providerCounts, mapped, searchOnly: listening.length - mapped });
+assert.equal(providerCounts.spotify + providerCounts.youtube - providerCounts.both, listening.length);
+console.log('PASS: 1,040 recommendation tracks, 1,524 mapped listening tracks, and A/B/C/D behavior.');
+console.log(providerCounts);

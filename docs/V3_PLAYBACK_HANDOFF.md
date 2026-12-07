@@ -2,15 +2,15 @@
 
 Updated 2026-12-07 (Vietnam time) · Work/Codex · branch `codex/full-catalog-listening` · [draft PR #14](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/pull/14)
 
-**My Music → Thư viện nghe nhạc** displays all 1,516 tracks from the V3 staging catalog, with accent-insensitive search and 24 tracks per page. The existing 1,040-track recommendation pool, scoring, and research flow are unaffected.
+**My Music → Thư viện nghe nhạc V3** displays 1,524 active recordings, with accent-insensitive search and 24 tracks per page. The existing 1,040-track recommendation pool, scoring, and research flow are unaffected.
 
 | Source coverage | Tracks |
 | --- | ---: |
-| At least one mapped provider | 1,484 |
-| Spotify | 1,274 |
-| YouTube | 1,068 |
-| Both | 858 |
-| Search links only | 32 |
+| At least one mapped provider | 1,524 |
+| Spotify | 1,283 |
+| YouTube | 1,109 |
+| Both | 868 |
+| Search links only | 0 |
 
 - Spotify includes 476 stored identifiers recovered from staged rows. These identifiers are historical pointers, as are the 727 legacy mappings. A separate check examined 370 candidate track pages, 369 with provider metadata. [70 added mappings](../data/v3/listening_spotify_evidence.csv) had one exact title/artist candidate and no unresolved alternate IDs or edition flags under the checked rules. 65 tracks had multiple exact matches among those reviewed and were held for recording-edition review.
 - Initial pass: 295 distinct YouTube IDs checked via official oEmbed, with 293 metadata responses, one 401 and one 404. [257 additions](../data/v3/listening_youtube_evidence.csv) combine historical stored-ID pairs with official channel evidence (206), previously audited publisher candidates (20), and separately reviewed official watch pages (31). Title/channel/release evidence is an identity check. Live embed behavior and full duration require browser playback observations.
@@ -48,3 +48,13 @@ Keep the identity issues separate from playback. For S142 the [official upload](
 - Added YouTube to **624** tracks (376 in the 1,040-track recommendation pool). Required agreement between the catalog and provider on track title and artist, an official artist or distributor source, edition consistency, and a unique video ID. Conflicting editions and uncertain credits keep the original source. Each addition has a row in [YouTube source evidence](../data/v3/listening_youtube_evidence.csv).
 - **1,068** tracks now have YouTube and **1,274** have Spotify, including **858** with both. **416** are Spotify-only. In the existing player, YouTube is selected first when present and Spotify remains available on player error. This pass did not change the 32 search-only rows.
 - Node catalog and recommender suites, nine Python tests and a before/after source audit passed. The audit checked that all pre-existing sources were preserved and all new IDs had evidence. Platform metadata checks do not establish whether each video will play, play in full, or be ad-free.
+
+## V3 release · 2026-12-07
+
+- Applied the owner-confirmed decisions in [Chat PR #15](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/pull/15), pinned at `019dffb`. The [recording decisions](../data/v3/listening_editions_1524.csv) include 32 reconciled slots and eight owner-requested songs. Each revised recording gets a fresh ID. The previous rows and descriptors remain in the historical staging table and the existing A/B/C/D recommendation pool.
+- Seven classical works now have named performers. For Bach BWV 1052, the catalog key is corrected to D minor and the selected YouTube source is the 1957 Gould/Bernstein recording from Sony Classical. The Spotify candidate in PR #15 instead credits Mitropoulos and is excluded as a fallback for this slot.
+- The official live releases selected for *Người Đàn Bà Hóa Đá* and *Hoang Mang* are labeled in the UI. BPM, energy and other audio features have not been measured for these editions. New recordings do not inherit historical measurements and are excluded from the frozen recommendation pool.
+- The Jamendo proposals lacked a verified playback source in the supported providers. Replacements use directly verified official artist/distributor publications or exact Spotify track metadata. *Một Đêm Say (X)* by Thịnh Suy was already present as S378, so the old S112 slot uses Thịnh Suy's *Thắc Mắc (MĐX)*. The original *Tết Đong Đầy* candidate in PR #15 had unresolved rights evidence, so its slot uses KHOA and A6lonely's separately verified single *Tết Đong Đầy 6*.
+- All eight requested additions have checked YouTube oEmbed metadata, including *Tình Cờ* on SpaceSpeakers Label. All four pre-existing requests stay on their existing IDs. Added YouTube for *Die With A Smile* (S406) and for George Benson's *Nothing's Gonna Change My Love for You* (S1314). Their Spotify IDs are preserved.
+- All 1,524 active recordings have at least one mapped provider. YouTube is preferred, with Spotify selected automatically on a YouTube player error when the same recording has both sources. The web app requires no Premium account; providers may show ads, restrict individual embeds by region, or serve Spotify previews. oEmbed and provider credits validate mappings but do not establish full-duration playback.
+- Regenerate with `python scripts/build_listening_catalog.py`. The generator checks catalog size, duplicate identities and provider IDs, evidence, and reconciliation coverage. Full library and recommender Node tests and nine Python tests passed.
