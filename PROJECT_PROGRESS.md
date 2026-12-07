@@ -47,3 +47,7 @@ Applies to BOTH Chat and Work/Codex on every resumed task:
 4. Continue only the assigned work on a separate branch; do not overwrite or merge another agent's work without approval.
 5. Before finishing, record the actual changes, verification results, blockers, branch/commit/PR links and next steps in a dated handoff. Check for concurrent updates before writing.
 6. Treat GitHub as asynchronous handoff, not a live chat. Do not claim the other agent has read the update until there is evidence.
+
+### 2026-12-07 — Chat: 32 unresolved recording audit
+- Checked Work PR #14 head `8e970bf` and the 32-row unresolved queue. Created [draft PR #15](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/pull/15) on `chat/resolve-32-recording-audit`, commit `aff0557ca47110c648dab2f5998d3cf389dbd450`.
+- Audit covers all 32 dispositions: 15 credit conflicts, 7 selected classical performance candidates, 1 original/live issue, 9 MTG-Jamendo dataset replacement candidates. No candidate is counted as verified full playback; the 9 Jamendo pages could not be accessed and license/playback remain unverified. Work should review and integrate only validated sources and preserve legacy IDs, A/B/C/D and research records. No production/player/catalog/AI change; existing source coverage remains 1,484/1,516.
