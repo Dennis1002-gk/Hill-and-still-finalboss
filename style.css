@@ -476,3 +476,19 @@ p {
 #finishExplore:hover { color: #19152e; transform: translateY(-2px); filter: brightness(1.08); }
 #finishExplore:focus-visible { outline: 3px solid #e4dcff; outline-offset: 4px; }
 #finishExplore:active { transform: none; }
+
+#listeningTracks .listening-track {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+#listeningTracks .track-actions {
+  grid-column: 2;
+}
+#listeningTracks .track-info strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.listening-pagination {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
