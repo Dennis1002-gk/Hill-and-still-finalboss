@@ -455,7 +455,7 @@
       $('startRest').disabled = false;
       show($('d-rest'));
       $('researchStatus').textContent = state.previewOnly
-        ? 'V2 preview — không gửi dữ liệu nghiên cứu.'
+        ? 'V2.2 preview — không gửi dữ liệu nghiên cứu.'
         : `Đã cấp mã tham gia ${state.participantCode}. Hoàn thành 2 phút nghỉ yên tĩnh rồi đánh giá sau.`;
     } else {
       const ranked = window.HSRecommender.recommendByCondition(window.SOUNDS, state.user, condition);
@@ -529,7 +529,7 @@
   });
 
   const audit = window.HSRecommender && window.HSRecommender.auditData(window.SOUNDS || []);
-  $('libraryCount').textContent = audit ? `${audit.total} bài hát · V2` : 'Không tải được thư viện';
+  $('libraryCount').textContent = audit ? `${audit.total} bài hát · V2.2` : 'Không tải được thư viện';
   if (audit && audit.warnings.length) console.warn('[HILL AND STILL] Library audit warnings:', audit.warnings);
   const progress = $('scrollProgress');
   window.addEventListener('scroll', () => {

@@ -1,7 +1,7 @@
 /* Isolated QA; never writes participant data. */
 function makePilot(){
 "use strict";
-const VERSION="pilot-2.1-draft",DURATION=120,ARMS=["A","B","C","D"];
+const VERSION="pilot-2.2-draft",DURATION=120,ARMS=["A","B","C","D"];
 function allocation(blocks,random){
   if(!Number.isInteger(blocks)||blocks<1||blocks>100||typeof random!=="function")throw new Error("Invalid allocation parameters");
   const out=[];for(let b=0;b<blocks;b++){const a=[...ARMS];for(let i=a.length-1;i>0;i--){const r=random();if(typeof r!=="number"||!Number.isFinite(r)||r<0||r>=1)throw new Error("Invalid random value");const j=Math.floor(r*(i+1));[a[i],a[j]]=[a[j],a[i]];}for(const arm of a)out.push({slot:out.length+1,arm});}return out;
@@ -22,7 +22,7 @@ function validate(x){
 }
 function receipt(x){
  const errors=validate(x);if(errors.length)throw new Error(errors.join("; "));
- return {protocol:VERSION,data_origin:"synthetic_qa",eligible_for_research:false,condition:x.arm,algorithm_version:"2.0.0",planned_duration_seconds:DURATION,timer_elapsed_seconds:x.elapsedSeconds,exposure:x.exposure,interruptions:x.interruptions,pre:{stress:x.pre.stress,energy:x.pre.energy},post:{stress:x.post.stress,energy:x.post.energy},track_ids:[...x.trackIds],database_write:false};
+ return {protocol:VERSION,data_origin:"synthetic_qa",eligible_for_research:false,condition:x.arm,algorithm_version:"2.2.0",planned_duration_seconds:DURATION,timer_elapsed_seconds:x.elapsedSeconds,exposure:x.exposure,interruptions:x.interruptions,pre:{stress:x.pre.stress,energy:x.pre.energy},post:{stress:x.post.stress,energy:x.post.energy},track_ids:[...x.trackIds],database_write:false};
 }
 return Object.freeze({VERSION,DURATION,allocation,validate,receipt});
 }

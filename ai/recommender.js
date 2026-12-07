@@ -17,7 +17,8 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '2.0.0';
+  const VERSION = '2.2.0';
+  const WEIGHTS = Object.freeze({ state: 0.2111, goal: 0.4350, preference: 0.3539 });
   const STORAGE_KEY = 'hs_mvp01_profile'; // preserve existing profile key
   const DEFAULT_PROFILE = Object.freeze({
     genreBoost: {},
@@ -348,15 +349,15 @@
     const preference = preferenceFit(track, user);
     const state = currentStateFit(track, user);
     const goal = goalFit(track, user);
-    // V2 weights: state 30%, desired goal 45%, personal genre preference 25%.
+    // V2.2 survey-informed design weights; not proven optimal.
     // Confidence is kept as a separate evidence label, not disguised as fit.
-    let score = 0.30 * state + 0.45 * goal + 0.25 * preference;
+    let score = WEIGHTS.state * state + WEIGHTS.goal * goal + WEIGHTS.preference * preference;
     if (profile) score = clamp(score + profileAdjustment(track, profile));
     const breakdown = {
       stateFit: Math.round(state * 10) / 10,
       goalFit: Math.round(goal * 10) / 10,
       preferenceFit: Math.round(preference * 10) / 10,
-      weights: { state: 0.30, goal: 0.45, preference: 0.25 }
+      weights: { ...WEIGHTS }
     };
     return {
       sound: track,
@@ -540,6 +541,7 @@
 
   global.HSRecommender = {
     version: VERSION,
+    weights: WEIGHTS,
     normalizeSound,
     normalizeLibrary,
     recommend,

@@ -40,7 +40,7 @@ flowchart TD
     W --> L["MY MUSIC<br/>Thư viện 1.524 bản thu"]
     D --> I["Check-in<br/>Căng thẳng · Năng lượng · Tâm trạng"]
     I --> G["Mục tiêu cảm xúc và thể loại yêu thích"]
-    G --> R["Bộ gợi ý V2"]
+    G --> R["Bộ gợi ý V2.2"]
     K["Kho nghiên cứu 1.040 bài"] --> R
     R --> T["Top 5 và lý do gợi ý"]
     T --> P["Trình phát nhạc"]
@@ -65,9 +65,9 @@ Người dùng có thể vào trang chủ, khám phá và nghe nhạc mà không
 
 ```mermaid
 flowchart TD
-    A["Trạng thái hiện tại<br/>Stress · Energy · Mood"] --> S["StateFit<br/>30%"]
-    B["Mục tiêu cảm xúc<br/>Thư giãn · Tập trung · Nâng tâm trạng…"] --> G["GoalFit<br/>45%"]
-    C["Thể loại yêu thích"] --> P["PreferenceFit<br/>25%"]
+    A["Trạng thái hiện tại<br/>Stress · Energy · Mood"] --> S["StateFit<br/>21,11%"]
+    B["Mục tiêu cảm xúc<br/>Thư giãn · Tập trung · Nâng tâm trạng…"] --> G["GoalFit<br/>43,50%"]
+    C["Thể loại yêu thích"] --> P["PreferenceFit<br/>35,39%"]
     K["Metadata bản nhạc<br/>Energy · Mood · Goal · Genre · Valence nếu có"] --> S
     K --> G
     K --> P
@@ -87,20 +87,20 @@ flowchart TD
 <div align="center">
 
 ```math
-Score = 0.30S + 0.45G + 0.25P
+Score = 0.2111S + 0.4350G + 0.3539P
 ```
 
 </div>
 
 | Thành phần | Trọng số | Ý nghĩa |
 | --- | ---: | --- |
-| StateFit (S) | 30% | Mức phù hợp với tâm trạng và năng lượng hiện tại; xét căng thẳng trong quy tắc phù hợp |
-| GoalFit (G) | 45% | Mức phù hợp với mục tiêu, mood và năng lượng; valence là đặc trưng tùy chọn |
-| PreferenceFit (P) | 25% | Mức phù hợp với thể loại hoặc thể loại phụ yêu thích |
+| StateFit (S) | 21,11% | Mức phù hợp với tâm trạng và năng lượng hiện tại; xét căng thẳng trong quy tắc phù hợp |
+| GoalFit (G) | 43,50% | Mức phù hợp với mục tiêu, mood và năng lượng; valence là đặc trưng tùy chọn |
+| PreferenceFit (P) | 35,39% | Mức phù hợp với thể loại hoặc thể loại phụ yêu thích |
 
-Mỗi thành phần có thang điểm 0–100. Đây là trọng số thiết kế trong V2, chưa được chứng minh tối ưu. BPM được lưu làm metadata, không trực tiếp tính điểm. Thông tin thiếu không được tự suy ra như số đo. Điểm phù hợp không phải xác suất cải thiện cảm xúc.
+Mỗi thành phần có thang điểm 0–100. Đây là trọng số thiết kế V2.2.0 dựa trên 99, 204 và 166 lượt chọn trong 424 bản ghi THPT (469 lượt chọn ba yếu tố). Chưa xác minh độc lập nguồn gốc tất cả phản hồi và chưa chứng minh tối ưu về hiệu quả. V2.0.0 lịch sử giữ nguyên 30/45/25. [Cách tính và quyết định phiên bản](docs/ALGORITHM_WEIGHTS_V22.md). BPM được lưu làm metadata, không trực tiếp tính điểm. Thông tin thiếu không được tự suy ra như số đo. Điểm phù hợp không phải xác suất cải thiện cảm xúc.
 
-**Ví dụ minh họa phép tính** (điểm giả định, không phải kết quả đo của một bài cụ thể): S = 70, G = 90, P = 80 → điểm phù hợp = 81,5/100.
+**Ví dụ minh họa phép tính** (điểm giả định, không phải kết quả đo của một bài cụ thể): S = 70, G = 90, P = 80 → điểm phù hợp = 82,2/100.
 
 [Mã nguồn](ai/recommender.js) · [Đặc tả kỹ thuật V2](docs/ALGORITHM_SPEC_V2.md)
 
