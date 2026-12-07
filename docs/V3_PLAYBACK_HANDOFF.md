@@ -8,8 +8,8 @@ Updated 2026-12-07 (Vietnam time) · Work/Codex · branch `codex/full-catalog-li
 | --- | ---: |
 | At least one mapped provider | 1,484 |
 | Spotify | 1,274 |
-| YouTube | 444 |
-| Both | 234 |
+| YouTube | 1,068 |
+| Both | 858 |
 | Search links only | 32 |
 
 - Spotify includes 476 stored identifiers recovered from staged rows. These identifiers are historical pointers, as are the 727 legacy mappings. A separate check examined 370 candidate track pages, 369 with provider metadata. [70 added mappings](../data/v3/listening_spotify_evidence.csv) had one exact title/artist candidate and no unresolved alternate IDs or edition flags under the checked rules. 65 tracks had multiple exact matches among those reviewed and were held for recording-edition review.
@@ -41,3 +41,10 @@ Coverage is now **1,484 of 1,516** with an embed mapping (1,274 Spotify, 444 You
 | S242 · Lời Tạm Biệt Chưa Nói | The [label upload](https://www.youtube.com/watch?v=rTBisJn155Q) includes Kai Đinh in the display credits. [Release credits](https://music.apple.com/us/song/1824692769) identify GREY D and Orange as vocalists and Kai Đinh as songwriter. |
 
 Keep the identity issues separate from playback. For S142 the [official upload](https://www.youtube.com/watch?v=gOtfJ151ue4) credits KHOA, Kay Trần and Duck V, while the catalog identifies Khoa Vũ and Kay Trần. For S247 the [Sony-supplied track](https://www.youtube.com/watch?v=bFih02b3F8o) specifically credits Minh Vương M4U and Thùy Chi. The current catalog names the group, so the exact edition still needs review.
+
+## Second-provider pass · 2026-12-07
+
+- Searched the 1,040 formerly Spotify-only tracks for an official YouTube counterpart. Reused eligible pointers from the prior playback audit. Checked 1,266 distinct video IDs with YouTube oEmbed (1,265 metadata, 1 HTTP 404).
+- Added YouTube to **624** tracks (376 in the 1,040-track recommendation pool). Required agreement between the catalog and provider on track title and artist, an official artist or distributor source, edition consistency, and a unique video ID. Conflicting editions and uncertain credits keep the original source. Each addition has a row in [YouTube source evidence](../data/v3/listening_youtube_evidence.csv).
+- **1,068** tracks now have YouTube and **1,274** have Spotify, including **858** with both. **416** are Spotify-only. In the existing player, YouTube is selected first when present and Spotify remains available on player error. This pass did not change the 32 search-only rows.
+- Node catalog and recommender suites, nine Python tests and a before/after source audit passed. The audit checked that all pre-existing sources were preserved and all new IDs had evidence. Platform metadata checks do not establish whether each video will play, play in full, or be ad-free.
