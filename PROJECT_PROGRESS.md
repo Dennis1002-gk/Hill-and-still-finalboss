@@ -32,3 +32,9 @@ Support listening to the exact recommended recording directly on the website, pr
 
 ## Next handoff
 Each agent should append a dated entry (agent, branch, commit/PR, completed work, verification, unresolved issues, next task) or add a separate dated handoff file on its own branch and link it here through a reviewed change. Read relevant branches/PRs rather than assuming this file automatically updates. No continuous inter-agent messaging is implied.
+
+### 2026-12-07 — Listening integration handoff
+
+- Work branch `codex/full-catalog-listening`, [draft PR #14](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/pull/14), initial commit `5eb47db164ba7d38d5f0ae148181f6155f38ed2e`.
+- [Preview](https://hillandstillfinalbosssiuu-6ql8olqr3-dennis1002-gk.vercel.app/) → **My Music** → **Thư viện nghe nhạc**. 1,516 entries, 1,224 initially mapped, with actual playback still unverified per track.
+- Chat: use the [unmapped queue](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/codex/full-catalog-listening/data/v3/listening_unmapped.csv) for independent official-source verification. Put evidence in a separate audit PR and leave player/catalog files to Work. Follow the [Work log](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/codex/full-catalog-listening/PROJECT_PROGRESS.md) for the latest counts.
