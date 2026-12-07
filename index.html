@@ -119,6 +119,7 @@
         </div>
       </section>
 
+      <section class="panel" aria-labelledby="studyEntryTitle" style="margin-bottom:18px"><h2 id="studyEntryTitle">Tham gia nghiên cứu (tùy chọn)</h2><p>Chỉ tham gia nếu bạn tự nguyện và đã được giáo viên giải thích. Kết quả trước và sau trải nghiệm sẽ được gửi khi hoàn tất phiên nghiên cứu. Bạn có thể bỏ qua và khám phá nhạc ngay bên dưới.</p><p class="micro-note">Phiên nghiên cứu hiện đang xem trước, chưa mở thu thập dữ liệu thật.</p><a class="secondary" href="research-study.html">Xem quy trình nghiên cứu</a></section>
       <section class="panel checkin-panel discover-checkin" id="d-checkin">
         <div class="discover-panel-intro">
           <div>
@@ -158,16 +159,14 @@
                   <option value="any">Không giới hạn</option><option value="ballad">Ballad</option><option value="pop">Pop</option><option value="rap">Rap / Hip-Hop</option><option value="rock">Rock</option><option value="electronic">Electronic / EDM</option><option value="instrumental">Instrumental / Classical</option><option value="nature">Ambient / Nature</option><option value="rnb">R&amp;B / Soul</option><option value="jazz">Jazz</option><option value="country">Country</option><option value="indie">Indie</option>
                 </select>
               </label>
-              <label class="wide-field" for="researchCondition">Điều kiện nghiên cứu được nhóm phân công
-                <select id="researchCondition"><option value="" selected disabled>Chọn A / B / C / D</option><option value="A">A — Bộ bài hát tham chiếu cố định</option><option value="B">B — Chỉ theo thể loại yêu thích</option><option value="C">C — Trạng thái + mục tiêu + sở thích</option><option value="D">D — Nghỉ yên tĩnh</option></select>
-              </label>
+              <input id="researchCondition" type="hidden" value="C">
             </div>
-            <div class="condition-explainer"><strong>Điều kiện trải nghiệm:</strong> A, B, C nhận gợi ý và có thể mở trình phát nhúng hoặc nền tảng gốc rồi đánh giá khi sẵn sàng; D nghỉ yên tĩnh 2 phút. Trình phát nhúng kết nối bên thứ ba khi bạn nhấn nghe.</div>
+            <div class="condition-explainer"><strong>Khám phá tự do:</strong> Gợi ý dựa trên trạng thái, mục tiêu và sở thích. Không gửi dữ liệu nghiên cứu. Trình phát kết nối bên thứ ba khi bạn nhấn nghe.</div>
           </section>
         </div>
 
         <div class="discover-submit-row">
-          <div class="submit-copy"><span>READY WHEN YOU ARE</span><p>Thông tin của bạn được dùng để tạo danh sách theo điều kiện đã phân công.</p></div>
+          <div class="submit-copy"><span>READY WHEN YOU ARE</span><p>Thông tin tự đánh giá được dùng tại thiết bị để tạo gợi ý; không gửi nghiên cứu.</p></div>
           <button id="makePlaylist" class="primary" type="button">Bắt đầu khám phá <span aria-hidden="true">↗</span></button>
         </div>
         <p id="researchStatus" class="status-line" role="status" aria-live="polite"></p>
@@ -207,8 +206,8 @@
             <select id="researchSatisfaction"><option value="1">1 — Rất không hài lòng</option><option value="2">2 — Không hài lòng</option><option value="3" selected>3 — Bình thường</option><option value="4">4 — Hài lòng</option><option value="5">5 — Rất hài lòng</option></select>
           </label>
         </div>
-        <label class="consent-row"><input id="researchConsent" type="checkbox"><span>Tôi xác nhận đã được giải thích về hoạt động nghiên cứu, tự nguyện tham gia và đồng ý gửi câu trả lời ẩn danh cho nhóm nghiên cứu.</span></label>
-        <button id="submitResearch" class="primary full-button" type="button" disabled>Chỉ xem trước — không gửi nghiên cứu</button>
+        <input id="researchConsent" type="checkbox" hidden disabled aria-hidden="true"><p class="section-copy">Phần đánh giá này chỉ dùng trên thiết bị, không gửi dữ liệu nghiên cứu.</p>
+        <button id="submitResearch" class="primary full-button" type="button" disabled>Không gửi dữ liệu — khám phá tự do</button>
         <p id="submitStatus" class="status-line" role="status" aria-live="polite"></p>
       </section>
     </section>

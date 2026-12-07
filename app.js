@@ -404,7 +404,7 @@
     window.HSPlayback?.stop();
     const condition = $('researchCondition').value;
     if (!['A', 'B', 'C', 'D'].includes(condition)) {
-      toast('Nhóm nghiên cứu cần phân công điều kiện A/B/C/D trước.');
+      toast('Không tải được chế độ khám phá. Hãy tải lại trang.');
       return;
     }
     if (!window.HSRecommender || !Array.isArray(window.SOUNDS)) {
@@ -441,7 +441,7 @@
     $('postEnergy').value = 3; $('postEnergyOut').textContent = '3/5';
     $('goalAchievement').value = '3'; $('researchSatisfaction').value = '3';
     $('researchConditionLabel').value = `${condition} — ${({ A: 'Bộ bài tham chiếu cố định', B: 'Theo thể loại yêu thích', C: 'Trạng thái + mục tiêu + sở thích', D: 'Nghỉ yên tĩnh' })[condition]}`;
-    $('submitStatus').textContent = 'Bản preview không gửi dữ liệu lên Supabase.';
+    $('submitStatus').textContent = 'Khám phá tự do — không gửi dữ liệu nghiên cứu.';
 
     hide($('d-top5')); hide($('d-rest')); hide($('d-research'));
     state.ranked = [];
@@ -468,7 +468,7 @@
       show($('d-top5'));
       state.exposureStartedAt = new Date().toISOString();
       $('researchStatus').textContent = state.previewOnly
-        ? `V2 preview — thử gợi ý trên ${window.SOUNDS.length} bài; không gửi dữ liệu nghiên cứu.`
+        ? `Khám phá tự do — gợi ý từ ${window.SOUNDS.length} bài; không gửi dữ liệu nghiên cứu.`
         : `Đã cấp mã tham gia ${state.participantCode}. Bạn có thể mở trình phát nhạc hoặc nghe trên nền tảng gốc, rồi đánh giá.`;
     }
     $('d-checkin').classList.add('completed');
