@@ -1,4 +1,4 @@
-// Historical source ID matches; availability and embedding not live-tested. See data/v3 audit files.
+// Preview only: candidate identifiers, not live playback/recording validation. See docs/PLAYBACK_PREVIEW_AUDIT.md.
 window.HS_PLAYBACK_LINKS = {
   "S309": {
     "spotify": "0kHgteR4TV4LO80wrasDSR"
@@ -334,7 +334,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "2qSkIjg1o9h3YT9RAgYN75"
   },
   "S420": {
-    "spotify": "2QjOHCTQ1Jl3zawyYOpxh6"
+    "spotify": "2QjOHCTQ1Jl3zawyYOpxh6",
+    "youtube": "GCdwKhTtNNw",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S421": {
     "spotify": "5XeFesFbtLpXzIVDNQP22n"
@@ -364,10 +367,16 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "3xkHsmpQCBMytMJNiDf3Ii"
   },
   "S430": {
-    "spotify": "3w3y8KPTfNeOKPiqUTakBh"
+    "spotify": "3w3y8KPTfNeOKPiqUTakBh",
+    "youtube": "e-fA-gBCkj0",
+    "evidence": "ARTIST_SOURCE",
+    "live_verified": false
   },
   "S431": {
-    "spotify": "5O2P9iiztwhomNh8xkR9lJ"
+    "spotify": "5O2P9iiztwhomNh8xkR9lJ",
+    "youtube": "syFZfO_wfMQ",
+    "evidence": "ARTIST_SOURCE",
+    "live_verified": false
   },
   "S432": {
     "spotify": "7CyPwkp0oE8Ro9Dd5CUDjW"
@@ -410,7 +419,9 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S445": {
     "spotify": "60a0Rd6pjrkxjPbaKzXjfq",
-    "youtube": "eVTXPUF4Oz4"
+    "youtube": "eVTXPUF4Oz4",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S446": {
     "spotify": "3vkCueOmm7xQDoJ17W1Pm3"
@@ -431,7 +442,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "6Qyc6fS4DsZjB2mRW9DsQs"
   },
   "S452": {
-    "spotify": "0mflMxspEfB0VbI1kyLiAv"
+    "spotify": "0mflMxspEfB0VbI1kyLiAv",
+    "youtube": "JKrDdsgXuso",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S453": {
     "spotify": "0VaeksJaXy5R1nvcTMh3Xk"
@@ -441,13 +455,21 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S455": {
     "spotify": "70LcF31zb1H0PyJoS1Sx1r",
-    "youtube": "XFkzRNyygfk"
+    "youtube": "XFkzRNyygfk",
+    "evidence": "LEGACY_UNVERIFIED",
+    "live_verified": false
   },
   "S456": {
-    "spotify": "4iZ4pt7kvcaH6Yo8UoZ4s2"
+    "spotify": "4iZ4pt7kvcaH6Yo8UoZ4s2",
+    "youtube": "bs0qR3-7lIY",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S457": {
-    "spotify": "1Qrg8KqiBpW07V7PNxwwwL"
+    "spotify": "1Qrg8KqiBpW07V7PNxwwwL",
+    "youtube": "MSRcC626prw",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S458": {
     "spotify": "6RUKPb4LETWmmr3iAEQktW"
@@ -465,7 +487,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "2aYHxnMF2umAavtgBvmkY1"
   },
   "S463": {
-    "spotify": "0JXXNGljqupsJaZsgSbMZV"
+    "spotify": "0JXXNGljqupsJaZsgSbMZV",
+    "youtube": "q4GJVOMjCC4",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S464": {
     "spotify": "0OA00aPt3BV10qeMIs3meW"
@@ -483,24 +508,37 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "3WOhcATHxK2SLNeP5W3v1v"
   },
   "S469": {
-    "spotify": "4RvWPyQ5RL0ao9LPZeSouE"
+    "spotify": "4RvWPyQ5RL0ao9LPZeSouE",
+    "youtube": "aGCdLKXNF3w",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S470": {
     "spotify": "2uXlHCUbq9OMUwx3hrk06o"
   },
   "S471": {
     "spotify": "7D0RhFcb3CrfPuTJ0obrod",
-    "youtube": "1aokooixKIo"
+    "youtube": "1aokooixKIo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S472": {
-    "spotify": "7snQQk1zcKl8gZ92AnueZW"
+    "spotify": "7snQQk1zcKl8gZ92AnueZW",
+    "youtube": "1w7OgIMMRc4",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S473": {
-    "spotify": "2LawezPeJhN4AWuSB0GtAU"
+    "spotify": "2LawezPeJhN4AWuSB0GtAU",
+    "youtube": "u1V8YRJnr4Q",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S474": {
     "spotify": "2zYzyRzz6pRmhPzyfMEC8s",
-    "youtube": "l482T0yNkeo"
+    "youtube": "l482T0yNkeo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S475": {
     "spotify": "0BxE4FqsDD1Ot4YuBXwAPp"
@@ -509,7 +547,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1RMJOxR6GRPsBHL8qeC2ux"
   },
   "S477": {
-    "spotify": "5Y35SjAfXjjG0sFQ3KOxmm"
+    "spotify": "5Y35SjAfXjjG0sFQ3KOxmm",
+    "youtube": "NNd_ufPG3x4",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S478": {
     "spotify": "4QNpBfC0zvjKqPJcyqBy9W"
@@ -531,7 +572,9 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S484": {
     "spotify": "0d28khcov6AiegSCpG5TuT",
-    "youtube": "HyHNuVaZJ-k"
+    "youtube": "HyHNuVaZJ-k",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S485": {
     "spotify": "6me7F0aaZjwDo6RJ5MrfBD"
@@ -549,18 +592,28 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "4jvjzW7Hm0yK4LvvE0Paz9"
   },
   "S490": {
-    "spotify": "5TXDeTFVRVY7Cvt0Dw4vWW"
+    "spotify": "5TXDeTFVRVY7Cvt0Dw4vWW",
+    "youtube": "CD_tD26E7k0",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S491": {
     "spotify": "57bgtoPSgt236HzfBOd8kj",
-    "youtube": "v2AC41dglnM"
+    "youtube": "v2AC41dglnM",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S492": {
     "spotify": "08mG3Y1vljYA6bvDt4Wqkj",
-    "youtube": "pAgnJDJN4VA"
+    "youtube": "pAgnJDJN4VA",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S493": {
-    "spotify": "2374M0fQpWi3dLnB54qaLX"
+    "spotify": "2374M0fQpWi3dLnB54qaLX",
+    "youtube": "FTQbiNvZqaY",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S494": {
     "spotify": "0lYBSQXN6rCTvUZvg9S0lU"
@@ -582,7 +635,9 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S500": {
     "spotify": "2DlHlPMa4M17kufBvI2lEN",
-    "youtube": "CSvFpBOe8eY"
+    "youtube": "CSvFpBOe8eY",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S501": {
     "spotify": "4VXIryQMWpIdGgYR4TrjT1"
@@ -597,17 +652,28 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "5TRPicyLGbAF2LGBFbHGvO"
   },
   "S505": {
-    "spotify": "5fEB6ZmVkg63GZg9qO86jh"
+    "spotify": "5fEB6ZmVkg63GZg9qO86jh",
+    "youtube": "lXYq9ImJIN8",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S506": {
-    "spotify": "2nMeu6UenVvwUktBCpLMK9"
+    "spotify": "2nMeu6UenVvwUktBCpLMK9",
+    "youtube": "o_1aF54DO60",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S507": {
-    "spotify": "4xqrdfXkTW4T0RauPLv3WA"
+    "spotify": "4xqrdfXkTW4T0RauPLv3WA",
+    "youtube": "24u3NoPvgMw",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S508": {
     "spotify": "3d9DChrdc6BOeFsbrZ3Is0",
-    "youtube": "GLvohMXgcBo"
+    "youtube": "GLvohMXgcBo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S509": {
     "spotify": "7MmG8p0F9N3C4AXdK6o6Eb"
@@ -631,7 +697,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "4rXLjWdF2ZZpXCVTfWcshS"
   },
   "S516": {
-    "spotify": "7FwBtcecmlpc1sLySPXeGE"
+    "spotify": "7FwBtcecmlpc1sLySPXeGE",
+    "youtube": "129kuDCQtHs",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S517": {
     "spotify": "5wG3HvLhF6Y5KTGlK0IW3J"
@@ -641,7 +710,9 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S519": {
     "spotify": "1G391cbiT3v3Cywg8T7DM1",
-    "youtube": "mzJj5-lubeM"
+    "youtube": "mzJj5-lubeM",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S520": {
     "spotify": "4kjI1gwQZRKNDkw1nI475M"
@@ -651,14 +722,21 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S522": {
     "spotify": "63T7DJ1AFDD6Bn8VzG6JE8",
-    "youtube": "O4irXQhgMqg"
+    "youtube": "O4irXQhgMqg",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S523": {
-    "spotify": "5UWwZ5lm5PKu6eKsHAGxOk"
+    "spotify": "5UWwZ5lm5PKu6eKsHAGxOk",
+    "youtube": "eBG7P-K-r1Y",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S524": {
     "spotify": "2SiXAy7TuUkycRVbbWDEpo",
-    "youtube": "Lo2qQmj0_h4"
+    "youtube": "Lo2qQmj0_h4",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S525": {
     "spotify": "2cZOYofOX4d6g0OXxkaIjA"
@@ -667,31 +745,49 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "6QgjcU0zLnzq5OrUoSZ3OK"
   },
   "S527": {
-    "spotify": "3XVBdLihbNbxUwZosxcGuJ"
+    "spotify": "3XVBdLihbNbxUwZosxcGuJ",
+    "youtube": "Ju8Hr50Ckwk",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S528": {
     "spotify": "503OTo2dSqe7qk76rgsbep"
   },
   "S529": {
-    "spotify": "0rmGAIH9LNJewFw7nKzZnc"
+    "spotify": "0rmGAIH9LNJewFw7nKzZnc",
+    "youtube": "KrZHPOeOxQQ",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S530": {
     "spotify": "64BbK9SFKH2jk86U3dGj2P",
-    "youtube": "rn_YodiJO6k"
+    "youtube": "rn_YodiJO6k",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S531": {
     "spotify": "18lR4BzEs7e3qzc0KVkTpU",
-    "youtube": "8sgycukafqQ"
+    "youtube": "8sgycukafqQ",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S532": {
     "spotify": "3ZOEytgrvLwQaqXreDs2Jx",
-    "youtube": "8DyziWtkfBw"
+    "youtube": "8DyziWtkfBw",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S533": {
-    "spotify": "5xEM5hIgJ1jjgcEBfpkt2F"
+    "spotify": "5xEM5hIgJ1jjgcEBfpkt2F",
+    "youtube": "5NPBIwQyPWE",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S534": {
-    "spotify": "2m1hi0nfMR9vdGC8UcrnwU"
+    "spotify": "2m1hi0nfMR9vdGC8UcrnwU",
+    "youtube": "9Ht5RZpzPqw",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S535": {
     "spotify": "6epn3r7S14KUqlReYr77hA"
@@ -707,7 +803,9 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S539": {
     "spotify": "6L89mwZXSOwYl76YXfX13s",
-    "youtube": "NUTGr5t3MoY"
+    "youtube": "NUTGr5t3MoY",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S540": {
     "spotify": "6WTFHKrnZpwEBLRS10Ylqs"
@@ -723,19 +821,30 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S544": {
     "spotify": "61mWefnWQOLf90gepjOCb3",
-    "youtube": "6fVE8kSM43I"
+    "youtube": "6fVE8kSM43I",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S545": {
-    "spotify": "0GONea6G2XdnHWjNZd6zt3"
+    "spotify": "0GONea6G2XdnHWjNZd6zt3",
+    "youtube": "eFjjO_lhf9c",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S546": {
     "spotify": "2Z8WuEywRWYTKe1NybPQEW"
   },
   "S547": {
-    "spotify": "20I8RduZC2PWMWTDCZuuAN"
+    "spotify": "20I8RduZC2PWMWTDCZuuAN",
+    "youtube": "GhCXAiNz9Jo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S548": {
-    "spotify": "6GG73Jik4jUlQCkKg9JuGO"
+    "spotify": "6GG73Jik4jUlQCkKg9JuGO",
+    "youtube": "oKsxPW6i3pM",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S549": {
     "spotify": "5mCPDVBb16L4XQwDdbRUpz"
@@ -747,13 +856,19 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1NZs6n6hl8UuMaX0UC0YTz"
   },
   "S552": {
-    "spotify": "6zeE5tKyr8Nu882DQhhSQI"
+    "spotify": "6zeE5tKyr8Nu882DQhhSQI",
+    "youtube": "tH2w6Oxx0kQ",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S553": {
     "spotify": "68vgtRHr7iZHpzGpon6Jlo"
   },
   "S554": {
-    "spotify": "1eUGmzzvahJjOSWgDHuRlv"
+    "spotify": "1eUGmzzvahJjOSWgDHuRlv",
+    "youtube": "XDOaT7nqqvI",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S555": {
     "spotify": "70eyG7pqKozUvKPKXLXmpI"
@@ -771,16 +886,25 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "5NijSs5dAwaIybq1GaRTIe"
   },
   "S560": {
-    "spotify": "3aw9iWUQ3VrPQltgwvN9Xu"
+    "spotify": "3aw9iWUQ3VrPQltgwvN9Xu",
+    "youtube": "znlFu_lemsU",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S561": {
-    "spotify": "2J6OF7CkpdQGSfm1wdclqn"
+    "spotify": "2J6OF7CkpdQGSfm1wdclqn",
+    "youtube": "FFu_lJ3EvAA",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S562": {
     "spotify": "0EF1EE8zusg3Y869e56JFd"
   },
   "S563": {
-    "spotify": "7qH9Z4dJEN0l9bidizW7fq"
+    "spotify": "7qH9Z4dJEN0l9bidizW7fq",
+    "youtube": "OmKAn8rNbKg",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S564": {
     "spotify": "1o82DwNisONAd2mu1RcGE6"
@@ -789,16 +913,25 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "4PwWESSlTwzvw9B7bmtTLS"
   },
   "S566": {
-    "spotify": "5TgEJ62DOzBpGxZ7WRsrqb"
+    "spotify": "5TgEJ62DOzBpGxZ7WRsrqb",
+    "youtube": "nH7bjV0Q_44",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S567": {
     "spotify": "2nYeyMeqYDiFSYYtl2BWD6"
   },
   "S568": {
-    "spotify": "4IhTXiZLKATmwhMZIb1GQN"
+    "spotify": "4IhTXiZLKATmwhMZIb1GQN",
+    "youtube": "1R7utXKO9uA",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S569": {
-    "spotify": "3Kj2EWpIBnvETsYq4cq0IH"
+    "spotify": "3Kj2EWpIBnvETsYq4cq0IH",
+    "youtube": "E69qahzgeN8",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S570": {
     "spotify": "54eZmuggBFJbV7k248bTTt"
@@ -831,10 +964,16 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "0tMSssfxAL2oV8Vri0mFHE"
   },
   "S580": {
-    "spotify": "37zuIvk4KBkAxxLJsxJaHq"
+    "spotify": "37zuIvk4KBkAxxLJsxJaHq",
+    "youtube": "fsu5ZZwzFyk",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S581": {
-    "spotify": "5KqldkCunQ2rWxruMEtGh0"
+    "spotify": "5KqldkCunQ2rWxruMEtGh0",
+    "youtube": "7hx4gdlfamo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S582": {
     "spotify": "4ZLzoOkj0MPWrTLvooIuaa"
@@ -846,7 +985,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "3lG6OtGDsYAOALxEmubQQm"
   },
   "S585": {
-    "spotify": "7CoMBpPTwQi2wPT0U0Nr9b"
+    "spotify": "7CoMBpPTwQi2wPT0U0Nr9b",
+    "youtube": "MACzQc6FlRM",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S586": {
     "spotify": "35IcAVSMsU9qzHfpPbvC8A"
@@ -861,16 +1003,25 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "3TdROUy5JZz1OcBKMZjeux"
   },
   "S590": {
-    "spotify": "73fZnvwSUlWwt9LLRkknzs"
+    "spotify": "73fZnvwSUlWwt9LLRkknzs",
+    "youtube": "4rZHyOAxUsM",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S591": {
     "spotify": "3kJACFlgn1rg0I0l4XmzLI"
   },
   "S592": {
-    "spotify": "6ZFbXIJkuI1dVNWvzJzown"
+    "spotify": "6ZFbXIJkuI1dVNWvzJzown",
+    "youtube": "c56t7upa8Bk",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S593": {
-    "spotify": "4TnUKixNWMfajncgdSwFoi"
+    "spotify": "4TnUKixNWMfajncgdSwFoi",
+    "youtube": "wtVeDaZxAXo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S594": {
     "spotify": "2kbruQXVXFmxxm4l75zuwy"
@@ -892,7 +1043,9 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S600": {
     "spotify": "0bYg9bo50gSsH3LtXe2SQn",
-    "youtube": "yXQViqx6GMY"
+    "youtube": "yXQViqx6GMY",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S606": {
     "spotify": "7td8DTWoGC9u9db37mGHX6"
@@ -1099,7 +1252,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "4zN21mbAuaD0WqtmaTZZeP"
   },
   "S674": {
-    "spotify": "1Fid2jjqsHViMX6xNH70hE"
+    "spotify": "1Fid2jjqsHViMX6xNH70hE",
+    "youtube": "gVAy3IZiL0s",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S675": {
     "spotify": "2rurDawMfoKP4uHyb2kJBt"
@@ -1114,7 +1270,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "58HvfVOeJY7lUuCqF0m3ly"
   },
   "S679": {
-    "spotify": "2eAvDnpXP5W0cVtiI0PUxV"
+    "spotify": "2eAvDnpXP5W0cVtiI0PUxV",
+    "youtube": "y7tHZ3WeJAw",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S680": {
     "spotify": "0T5iIrXA4p5GsubkhuBIKV"
@@ -1129,13 +1288,22 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1DIXPcTDzTj8ZMHt3PDt8p"
   },
   "S684": {
-    "spotify": "4SqWKzw0CbA05TGszDgMlc"
+    "spotify": "4SqWKzw0CbA05TGszDgMlc",
+    "youtube": "HZX7MB_m13M",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S685": {
-    "spotify": "39uLYYZytVUwcjgeYLI409"
+    "spotify": "39uLYYZytVUwcjgeYLI409",
+    "youtube": "f7SS57LFPco",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S686": {
-    "spotify": "09mEdoA6zrmBPgTEN5qXmN"
+    "spotify": "09mEdoA6zrmBPgTEN5qXmN",
+    "youtube": "M4ZoCHID9GI",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S687": {
     "spotify": "0HqZX76SFLDz2aW8aiqi7G"
@@ -1144,13 +1312,19 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "3uUuGVFu1V7jTQL60S1r8z"
   },
   "S689": {
-    "spotify": "7795WJLVKJoAyVoOtCWqXN"
+    "spotify": "7795WJLVKJoAyVoOtCWqXN",
+    "youtube": "nCkpzqqog4k",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S690": {
     "spotify": "2HZLXBOnaSRhXStMLrq9fD"
   },
   "S691": {
-    "spotify": "086myS9r57YsLbJpU0TgK9"
+    "spotify": "086myS9r57YsLbJpU0TgK9",
+    "youtube": "6366dxFf-Os",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S692": {
     "spotify": "2gYj9lubBorOPIVWsTXugG"
@@ -1159,10 +1333,16 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "0fea68AdmYNygeTGI4RC18"
   },
   "S694": {
-    "spotify": "6I3mqTwhRpn34SLVafSH7G"
+    "spotify": "6I3mqTwhRpn34SLVafSH7G",
+    "youtube": "Fp8msa5uYsc",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S695": {
-    "spotify": "3rmo8F54jFF8OgYsqTxm5d"
+    "spotify": "3rmo8F54jFF8OgYsqTxm5d",
+    "youtube": "orJSJGHjBLI",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S696": {
     "spotify": "2Ch7LmS7r2Gy2kc64wv3Bz"
@@ -1171,13 +1351,22 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1R0a2iXumgCiFb7HEZ7gUE"
   },
   "S698": {
-    "spotify": "2TktkzfozZifbQhXjT6I33"
+    "spotify": "2TktkzfozZifbQhXjT6I33",
+    "youtube": "ixTkLjTBQyk",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S699": {
-    "spotify": "5E30LdtzQTGqRvNd7l6kG5"
+    "spotify": "5E30LdtzQTGqRvNd7l6kG5",
+    "youtube": "_lMlsPQJs6U",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S700": {
-    "spotify": "62ke5zFUJN6RvtXZgVH0F8"
+    "spotify": "62ke5zFUJN6RvtXZgVH0F8",
+    "youtube": "PaKr9gWqwl4",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S701": {
     "spotify": "0xzI1KAr0Yd9tv8jlIk3sn"
@@ -1201,7 +1390,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "3kUq4sBcmxhnOtNysZ9yrp"
   },
   "S708": {
-    "spotify": "2K7xn816oNHJZ0aVqdQsha"
+    "spotify": "2K7xn816oNHJZ0aVqdQsha",
+    "youtube": "ggG9ySCChYw",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S709": {
     "spotify": "003vvx7Niy0yvhvHt4a68B"
@@ -1225,7 +1417,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "0RDqNCRBGrSegk16Avfzuq"
   },
   "S716": {
-    "spotify": "3PpWCS95gDUDRPko3u1MZ9"
+    "spotify": "3PpWCS95gDUDRPko3u1MZ9",
+    "youtube": "P8_qEf14bGg",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S717": {
     "spotify": "3hUxzQpSfdDqwM3ZTFQY0K"
@@ -1237,7 +1432,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1r9xUipOqoNwggBpENDsvJ"
   },
   "S720": {
-    "spotify": "1JSTJqkT5qHq8MDJnJbRE1"
+    "spotify": "1JSTJqkT5qHq8MDJnJbRE1",
+    "youtube": "OMOGaugKpzs",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S721": {
     "spotify": "4qu63nuBpdn0qHUHuObEj1"
@@ -1252,10 +1450,16 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1WCEAGGRD066z2Q89ObXTq"
   },
   "S725": {
-    "spotify": "2qxmye6gAegTMjLKEBoR3d"
+    "spotify": "2qxmye6gAegTMjLKEBoR3d",
+    "youtube": "50VNCymT-Cs",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S726": {
-    "spotify": "04sN26COy28wTXYj3dMoiZ"
+    "spotify": "04sN26COy28wTXYj3dMoiZ",
+    "youtube": "cnGW8NR-toE",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S727": {
     "spotify": "1zi7xx7UVEFkmKfv06H8x0"
@@ -1291,14 +1495,22 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "5u5aVJKjSMJr4zesMPz7bL"
   },
   "S738": {
-    "spotify": "1SOClUWhOi8vHZYMz3GluK"
+    "spotify": "1SOClUWhOi8vHZYMz3GluK",
+    "youtube": "RY607kB2QiU",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S739": {
     "spotify": "3RiPr603aXAoi4GHyXx0uy",
-    "youtube": "YykjpeuMNEk"
+    "youtube": "YykjpeuMNEk",
+    "evidence": "LEGACY_UNVERIFIED",
+    "live_verified": false
   },
   "S740": {
-    "spotify": "1dGr1c8CrMLDpV6mPbImSI"
+    "spotify": "1dGr1c8CrMLDpV6mPbImSI",
+    "youtube": "-BjZmE2gtdo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S741": {
     "spotify": "1zB4vmk8tFRmM9UULNzbLB"
@@ -1316,7 +1528,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "31AOj9sFz2gM0O3hMARRBx"
   },
   "S746": {
-    "spotify": "4686eQ81DEswHa90bcdlC9"
+    "spotify": "4686eQ81DEswHa90bcdlC9",
+    "youtube": "QyapQFCHUlg",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S747": {
     "spotify": "3QGsuHI8jO1Rx4JWLUh9jd"
@@ -1343,7 +1558,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "2vWBUC9djv6BtiGlmKiQaH"
   },
   "S755": {
-    "spotify": "7w87IxuO7BDcJ3YUqCyMTT"
+    "spotify": "7w87IxuO7BDcJ3YUqCyMTT",
+    "youtube": "SDTZ7iX4vTQ",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S756": {
     "spotify": "69xohKu8C1fsflYAiSNbwM"
@@ -1355,19 +1573,34 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1VNvsvEsUpuUCbHpVop1vo"
   },
   "S759": {
-    "spotify": "4cluDES4hQEUhmXj6TXkSo"
+    "spotify": "4cluDES4hQEUhmXj6TXkSo",
+    "youtube": "QJO3ROT-A4E",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S760": {
-    "spotify": "3FAJ6O0NOHQV8Mc5Ri6ENp"
+    "spotify": "3FAJ6O0NOHQV8Mc5Ri6ENp",
+    "youtube": "uWRlisQu4fo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S761": {
-    "spotify": "2Y0iGXY6m6immVb2ktbseM"
+    "spotify": "2Y0iGXY6m6immVb2ktbseM",
+    "youtube": "rtL5oMyBHPs",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S762": {
-    "spotify": "7zwn1eykZtZ5LODrf7c0tS"
+    "spotify": "7zwn1eykZtZ5LODrf7c0tS",
+    "youtube": "jCSvOtUaI8s",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S763": {
-    "spotify": "4kbj5MwxO1bq9wjT5g9HaA"
+    "spotify": "4kbj5MwxO1bq9wjT5g9HaA",
+    "youtube": "6JCLY0Rlx6Q",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S764": {
     "spotify": "3khEEPRyBeOUabbmOPJzAG"
@@ -1406,7 +1639,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1RF02Cf80mTaeNXG2P2boR"
   },
   "S776": {
-    "spotify": "2grjqo0Frpf2okIBiifQKs"
+    "spotify": "2grjqo0Frpf2okIBiifQKs",
+    "youtube": "Gs069dndIYk",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S777": {
     "spotify": "3sa06xVNmLLYIxdNNmVQN8"
@@ -1418,13 +1654,19 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1aL9518P5G72N92b48tuKw"
   },
   "S780": {
-    "spotify": "08Isz2ETWSBhvIl8UpKYsp"
+    "spotify": "08Isz2ETWSBhvIl8UpKYsp",
+    "youtube": "6RrEQJNZwPQ",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S781": {
     "spotify": "6EtKlIQmGPB9SX8UjDJG5s"
   },
   "S782": {
-    "spotify": "3jjsRKEsF42ccXf8kWR3nu"
+    "spotify": "3jjsRKEsF42ccXf8kWR3nu",
+    "youtube": "3vjkh-acmTE",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S783": {
     "spotify": "6dBUzqjtbnIa1TwYbyw5CM"
@@ -1436,7 +1678,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "0sTlGEld0h8kIPZaKDYUf4"
   },
   "S786": {
-    "spotify": "2AT8iROs4FQueDv2c8q2KE"
+    "spotify": "2AT8iROs4FQueDv2c8q2KE",
+    "youtube": "VQH8ZTgna3Q",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S787": {
     "spotify": "1KIJclzEbNhSVw8tiHPWwE"
@@ -1460,7 +1705,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "2MSgFefjK0T7Iwjvr3OKqV"
   },
   "S794": {
-    "spotify": "4nVBt6MZDDP6tRVdQTgxJg"
+    "spotify": "4nVBt6MZDDP6tRVdQTgxJg",
+    "youtube": "W-TE_Ys4iwM",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S795": {
     "spotify": "6Z8R6UsFuGXGtiIxiD8ISb"
@@ -1470,20 +1718,30 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S797": {
     "spotify": "0GjEhVFGZW8afUYGChu3Rr",
-    "youtube": "xFrGuyw1V8s"
+    "youtube": "xFrGuyw1V8s",
+    "evidence": "LEGACY_UNVERIFIED",
+    "live_verified": false
   },
   "S798": {
     "spotify": "5vjLSffimiIP26QG5WcN2K"
   },
   "S799": {
     "spotify": "10nyNJ6zNy2YVYLrcwLccB",
-    "youtube": "u5CVsCnxyXg"
+    "youtube": "u5CVsCnxyXg",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S800": {
-    "spotify": "3Kkjo3cT83cw09VJyrLNwX"
+    "spotify": "3Kkjo3cT83cw09VJyrLNwX",
+    "youtube": "niG3YMU6jFk",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S801": {
-    "spotify": "6sxptembJVty4sNtcPMAVz"
+    "spotify": "6sxptembJVty4sNtcPMAVz",
+    "youtube": "ZJL4UGSbeFg",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S802": {
     "spotify": "200x8ONbPfFzByUr3fVz46"
@@ -1492,7 +1750,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "28n8z9IQKyjMPxmvYMBqZa"
   },
   "S804": {
-    "spotify": "3afkJSKX0EAMsJXTZnDXXJ"
+    "spotify": "3afkJSKX0EAMsJXTZnDXXJ",
+    "youtube": "Mw5mAozjC6M",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S805": {
     "spotify": "06KyNuuMOX1ROXRhj787tj"
@@ -1510,7 +1771,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "29m79w9xPMH4YCD6r8JSmV"
   },
   "S810": {
-    "spotify": "5NvOZCjZaGGGL597exlQWv"
+    "spotify": "5NvOZCjZaGGGL597exlQWv",
+    "youtube": "8JW6qzPCkE8",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S811": {
     "spotify": "6MpCaSIOfqBqbMED4kXgNY"
@@ -1537,10 +1801,16 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "0qOnSQQF0yzuPWsXrQ9paz"
   },
   "S819": {
-    "spotify": "2BgEsaKNfHUdlh97KmvFyo"
+    "spotify": "2BgEsaKNfHUdlh97KmvFyo",
+    "youtube": "Il-an3K9pjg",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S820": {
-    "spotify": "2m6Ko3CY1qXNNja8AlugNc"
+    "spotify": "2m6Ko3CY1qXNNja8AlugNc",
+    "youtube": "IR-6KE8C4VQ",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S821": {
     "spotify": "09CtPGIpYB4BrO8qb1RGsF"
@@ -1555,7 +1825,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "2GiJYvgVaD2HtM8GqD9EgQ"
   },
   "S825": {
-    "spotify": "2FY7b99s15jUprqC0M5NCT"
+    "spotify": "2FY7b99s15jUprqC0M5NCT",
+    "youtube": "0I647GU3Jsc",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S826": {
     "spotify": "0NlGoUyOJSuSHmngoibVAs"
@@ -1564,33 +1837,55 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "6FE2iI43OZnszFLuLtvvmg"
   },
   "S828": {
-    "spotify": "4HlFJV71xXKIGcU3kRyttv"
+    "spotify": "4HlFJV71xXKIGcU3kRyttv",
+    "youtube": "kVpv8-5XWOI",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S829": {
-    "spotify": "7EZC6E7UjZe63f1jRmkWxt"
+    "spotify": "7EZC6E7UjZe63f1jRmkWxt",
+    "youtube": "6Ejga4kJUts",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S830": {
     "spotify": "3vkQ5DAB1qQMYO4Mr9zJN6",
-    "youtube": "XEjLoHdbVeE"
+    "youtube": "XEjLoHdbVeE",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S831": {
-    "spotify": "77loZpT5Y5PRP1S451P9Yz"
+    "spotify": "77loZpT5Y5PRP1S451P9Yz",
+    "youtube": "fV4DiAyExN0",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S832": {
-    "spotify": "4EchqUKQ3qAQuRNKmeIpnf"
+    "spotify": "4EchqUKQ3qAQuRNKmeIpnf",
+    "youtube": "7iNbnineUCI",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S833": {
     "spotify": "0snQkGI5qnAmohLE7jTsTn",
-    "youtube": "iywaBOMvYLI"
+    "youtube": "iywaBOMvYLI",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S834": {
-    "spotify": "4w3tQBXhn5345eUXDGBWZG"
+    "spotify": "4w3tQBXhn5345eUXDGBWZG",
+    "youtube": "UbxUSsFXYo4",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S835": {
     "spotify": "7mjSHL2Eb0kAwiKbvNNyD9"
   },
   "S836": {
-    "spotify": "3YRCqOhFifThpSRFJ1VWFM"
+    "spotify": "3YRCqOhFifThpSRFJ1VWFM",
+    "youtube": "8SbUC-UaAxE",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S837": {
     "spotify": "5sICkBXVmaCQk5aISGR3x1"
@@ -1608,13 +1903,19 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "7B3z0ySL9Rr0XvZEAjWZzM"
   },
   "S842": {
-    "spotify": "2enPRFda84VE2wtI8c86Uf"
+    "spotify": "2enPRFda84VE2wtI8c86Uf",
+    "youtube": "Gqk7DocjQ3w",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S843": {
     "spotify": "0snQrp1VaY5Pj1YIHRJpRJ"
   },
   "S844": {
-    "spotify": "6jgkEbmQ2F2onEqsEhiliL"
+    "spotify": "6jgkEbmQ2F2onEqsEhiliL",
+    "youtube": "wIuBcb2T55Q",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S845": {
     "spotify": "5fdp9rXfEixCGLM1Og4EN1"
@@ -1626,26 +1927,37 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "0TK2YIli7K1leLovkQiNik"
   },
   "S848": {
-    "spotify": "6lanRgr6wXibZr8KgzXxBl"
+    "spotify": "6lanRgr6wXibZr8KgzXxBl",
+    "youtube": "rtOvBOTyX00",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S849": {
     "spotify": "6i0V12jOa3mr6uu4WYhUBr"
   },
   "S850": {
-    "spotify": "1rqqCSm0Qe4I9rUvWncaom"
+    "spotify": "1rqqCSm0Qe4I9rUvWncaom",
+    "youtube": "IPXIgEAGe4U",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S851": {
     "spotify": "37Tmv4NnfQeb0ZgUC4fOJj"
   },
   "S852": {
     "spotify": "2aibwv5hGXSgw7Yru8IYTO",
-    "youtube": "yuFI5KSPAt4"
+    "youtube": "yuFI5KSPAt4",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S853": {
     "spotify": "3di5hcvxxciiqwMH1jarhY"
   },
   "S854": {
-    "spotify": "2rxQMGVafnNaRaXlRMWPde"
+    "spotify": "2rxQMGVafnNaRaXlRMWPde",
+    "youtube": "rItv9i6c7AY",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S855": {
     "spotify": "69AIpwGNLxr4qS1X5ynx60"
@@ -1654,16 +1966,28 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "2Fs18NaCDuluPG1DHGw1XG"
   },
   "S857": {
-    "spotify": "5ubvP9oKmxLUVq506fgLhk"
+    "spotify": "5ubvP9oKmxLUVq506fgLhk",
+    "youtube": "fNFzfwLM72c",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S858": {
-    "spotify": "4cOdK2wGLETKBW3PvgPWqT"
+    "spotify": "4cOdK2wGLETKBW3PvgPWqT",
+    "youtube": "dQw4w9WgXcQ",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S859": {
-    "spotify": "0ikz6tENMONtK6qGkOrU3c"
+    "spotify": "0ikz6tENMONtK6qGkOrU3c",
+    "youtube": "pIgZ7gMze7A",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S860": {
-    "spotify": "2ihCaVdNZmnHZWt0fvAM7B"
+    "spotify": "2ihCaVdNZmnHZWt0fvAM7B",
+    "youtube": "ghb6eDopW8I",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S861": {
     "spotify": "1QbOvACeYanja5pbnJbAmk"
@@ -1699,13 +2023,19 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "0tBbt8CrmxbjRP0pueQkyU"
   },
   "S872": {
-    "spotify": "2Bs4jQEGMycglOfWPBqrVG"
+    "spotify": "2Bs4jQEGMycglOfWPBqrVG",
+    "youtube": "UpsKGvPjAgw",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S873": {
     "spotify": "1Xi84slp6FryDSCbzq4UCD"
   },
   "S874": {
-    "spotify": "1TQXIltqoZ5XXyfCbAeSQQ"
+    "spotify": "1TQXIltqoZ5XXyfCbAeSQQ",
+    "youtube": "Qzc_aX8c8g4",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S875": {
     "spotify": "6habFhsOp2NvshLv26DqMb"
@@ -1717,7 +2047,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "55n9yjI6qqXh5F2mYvUc2y"
   },
   "S878": {
-    "spotify": "57iDDD9N9tTWe75x6qhStw"
+    "spotify": "57iDDD9N9tTWe75x6qhStw",
+    "youtube": "1lyu1KKwC74",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S879": {
     "spotify": "5UBonaClAZVfzxJNn8nnhh"
@@ -1726,7 +2059,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "5BKKy9fIJL5uM9fz1SnqyP"
   },
   "S881": {
-    "spotify": "1zNXF2svmdlNxfS5XeNUgr"
+    "spotify": "1zNXF2svmdlNxfS5XeNUgr",
+    "youtube": "tO4dxvguQDk",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S882": {
     "spotify": "6O5TrlFWTYvznd9fMC0VvU"
@@ -1738,10 +2074,16 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "0iOZM63lendWRTTeKhZBSC"
   },
   "S885": {
-    "spotify": "6IBcOGPsniK3Pso1wHIhew"
+    "spotify": "6IBcOGPsniK3Pso1wHIhew",
+    "youtube": "TDpOcp98b5k",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S886": {
-    "spotify": "4y1LsJpmMti1PfRQV9AWWe"
+    "spotify": "4y1LsJpmMti1PfRQV9AWWe",
+    "youtube": "PIb6AZdTr-A",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S887": {
     "spotify": "3koCCeSaVUyrRo3N2gHrd8"
@@ -1753,13 +2095,19 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1K3LRUEcUz5FMtPYyg0F45"
   },
   "S890": {
-    "spotify": "2ixsaeFioXJmMgkkbd4uj1"
+    "spotify": "2ixsaeFioXJmMgkkbd4uj1",
+    "youtube": "VHrLPs3_1Fs",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S891": {
     "spotify": "7GAaTpSoTWUTbP2Yxlt4Hd"
   },
   "S892": {
-    "spotify": "28cnXtME493VX9NOw9cIUh"
+    "spotify": "28cnXtME493VX9NOw9cIUh",
+    "youtube": "8AHCfZTRGiI",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S893": {
     "spotify": "5ZduaRci3iNUiDfJbBfAaf"
@@ -1774,10 +2122,16 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "5YaskwnGDZFDRipaqzbwQx"
   },
   "S897": {
-    "spotify": "3ovjw5HZZv43SxTwApooCM"
+    "spotify": "3ovjw5HZZv43SxTwApooCM",
+    "youtube": "n4RjJKxsamQ",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S898": {
-    "spotify": "0eu4C55hL6x29mmeAjytzC"
+    "spotify": "0eu4C55hL6x29mmeAjytzC",
+    "youtube": "8F2s8ivKXNY",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S899": {
     "spotify": "7n2FZQsaLb7ZRfRPfEeIvr"
@@ -1786,7 +2140,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1oen3GpTcA486fTHaT7neg"
   },
   "S901": {
-    "spotify": "3lSOZb5rruEnFbe9xWELF6"
+    "spotify": "3lSOZb5rruEnFbe9xWELF6",
+    "youtube": "fsDZqNLBfNo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S902": {
     "spotify": "1Nr46gjiP50uPsz30gYhAd"
@@ -1798,7 +2155,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "3zHq9ouUJQFQRf3cm1rRLu"
   },
   "S905": {
-    "spotify": "0Cy7wt6IlRfBPHXXjmZbcP"
+    "spotify": "0Cy7wt6IlRfBPHXXjmZbcP",
+    "youtube": "AJtDXIazrMo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S906": {
     "spotify": "0Aqi7ArnBrGblW5T6p2jmD"
@@ -1807,7 +2167,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1v1oIWf2Xgh54kIWuKsDf6"
   },
   "S908": {
-    "spotify": "18uwL0vNUanqZH0ro2QcOP"
+    "spotify": "18uwL0vNUanqZH0ro2QcOP",
+    "youtube": "jO2viLEW-1A",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S909": {
     "spotify": "3C0nOe05EIt1390bVABLyN"
@@ -1828,29 +2191,43 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "5SuOikwiRyPMVoIQDJUgSV"
   },
   "S915": {
-    "spotify": "6jGnykaS6TkWp15utXSAeI"
+    "spotify": "6jGnykaS6TkWp15utXSAeI",
+    "youtube": "lbjZPFBD6JU",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S916": {
     "spotify": "2wrJq5XKLnmhRXHIAf9xBa"
   },
   "S917": {
-    "spotify": "1wb4P4F0sxAQ2KXrRvsx6n"
+    "spotify": "1wb4P4F0sxAQ2KXrRvsx6n",
+    "youtube": "KNZH-emehxA",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S918": {
-    "spotify": "0ZUo4YjG4saFnEJhdWp9Bt"
+    "spotify": "0ZUo4YjG4saFnEJhdWp9Bt",
+    "youtube": "WaSy8yy-mr8",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S919": {
     "spotify": "49X0LAl6faAusYq02PRAY6"
   },
   "S920": {
-    "spotify": "1MqzIgGsHP4cNjPboevsfq"
+    "spotify": "1MqzIgGsHP4cNjPboevsfq",
+    "youtube": "vtNJMAyeP0s",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S921": {
     "spotify": "0z3bi63SNZ5ylyHOzb81Uq"
   },
   "S922": {
     "spotify": "10Nmj3JCNoMeBQ87uw5j8k",
-    "youtube": "Sb5aq5HcS1A"
+    "youtube": "Sb5aq5HcS1A",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S923": {
     "spotify": "0oA9wBGDY4uyILLg4GymWP"
@@ -1892,13 +2269,19 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "2rOnSn2piaqLAlYjtfUBlY"
   },
   "S936": {
-    "spotify": "3B4etxytImrRKQgV3XHjnR"
+    "spotify": "3B4etxytImrRKQgV3XHjnR",
+    "youtube": "sQEgklEwhSo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S937": {
     "spotify": "27SdWb2rFzO6GWiYDBTD9j"
   },
   "S938": {
-    "spotify": "2MLHyLy5z5l5YRp7momlgw"
+    "spotify": "2MLHyLy5z5l5YRp7momlgw",
+    "youtube": "erG5rgNYSdk",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S939": {
     "spotify": "2aTKrdenCq5qBOoJPFdn4P"
@@ -1910,7 +2293,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "7DfFc7a6Rwfi3YQMRbDMau"
   },
   "S942": {
-    "spotify": "6IwKcFdiRQZOWeYNhUiWIv"
+    "spotify": "6IwKcFdiRQZOWeYNhUiWIv",
+    "youtube": "rywUS-ohqeE",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S943": {
     "spotify": "7rWgGyRK7RAqAAXy4bLft9"
@@ -1928,16 +2314,25 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "4NaaF28BeO9WzjDrSS71Nz"
   },
   "S948": {
-    "spotify": "6Rqn2GFlmvmV4w9Ala0I1e"
+    "spotify": "6Rqn2GFlmvmV4w9Ala0I1e",
+    "youtube": "oHRNrgDIJfo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S949": {
     "spotify": "1qCQTy0fTXerET4x8VHyr9"
   },
   "S950": {
-    "spotify": "7zkLpY72g6lKQbiHDqri1S"
+    "spotify": "7zkLpY72g6lKQbiHDqri1S",
+    "youtube": "fd02pGJx0s0",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S951": {
-    "spotify": "7wuJGgpTNzbUyn26IOY6rj"
+    "spotify": "7wuJGgpTNzbUyn26IOY6rj",
+    "youtube": "lcOxhH8N3Bo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S952": {
     "spotify": "3UhmuWcFaLS3AO3kI9ynQ2"
@@ -1956,7 +2351,9 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S957": {
     "spotify": "48i1p3R9l9f7zjcHPJysZZ",
-    "youtube": "0RV_hthKxEE"
+    "youtube": "0RV_hthKxEE",
+    "evidence": "LEGACY_UNVERIFIED",
+    "live_verified": false
   },
   "S958": {
     "spotify": "3zLTPuucd3e6TxZnu2dlVS"
@@ -1971,7 +2368,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1Cv1YLb4q0RzL6pybtaMLo"
   },
   "S962": {
-    "spotify": "4esOae7i4rqTbAu9o5Pxco"
+    "spotify": "4esOae7i4rqTbAu9o5Pxco",
+    "youtube": "J91ti_MpdHA",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S963": {
     "spotify": "5LxvwujISqiB8vpRYv887S"
@@ -1995,7 +2395,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "3898C4AbdbptwYet6547e5"
   },
   "S970": {
-    "spotify": "30QD4VRP9yEneOh0eGTrtJ"
+    "spotify": "30QD4VRP9yEneOh0eGTrtJ",
+    "youtube": "xiU-O8arVa8",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S971": {
     "spotify": "33jt3kYWjQzqn3xyYQ5ZEh"
@@ -2049,7 +2452,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "0F845nujLVqCb0XMZCh5Pc"
   },
   "S988": {
-    "spotify": "1Fhb9iJPufNMZSwupsXiRe"
+    "spotify": "1Fhb9iJPufNMZSwupsXiRe",
+    "youtube": "aMyO6GNkfpo",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S989": {
     "spotify": "3wz2vWhYnnBoFmgMkqtzLy"
@@ -2085,7 +2491,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "2xhGZ3WzOa3tir28y7Cb88"
   },
   "S1000": {
-    "spotify": "4KlL5Bwlm4yHYxr0B2rHci"
+    "spotify": "4KlL5Bwlm4yHYxr0B2rHci",
+    "youtube": "prsRiVTKqYg",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S1001": {
     "spotify": "2uThc9fZx2BEL3t6uuRMO1"
@@ -2127,7 +2536,10 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "3lUOzabhWYyRImRszpJGOU"
   },
   "S1014": {
-    "spotify": "7qOsSOpiL3R8RKyiBtIYNQ"
+    "spotify": "7qOsSOpiL3R8RKyiBtIYNQ",
+    "youtube": "C9vAUfSEh8Q",
+    "evidence": "HISTORICAL_CANDIDATE",
+    "live_verified": false
   },
   "S1015": {
     "spotify": "1zd35Y44Blc1CwwVbW3Qnk"

@@ -1,0 +1,30 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const vm=require("node:vm");
+const bridge=require("../scripts/mer-shadow-bridge.js");
+const root=path.resolve(__dirname,"..");
+const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+const paths=["data/v3/research_readiness.csv","data/v3/source_match_manifest.csv","research/HILL_AND_STILL_genre_balance_additions.csv","data/v3/mer_pmemo_spotify_candidates.csv"];
+const rows=bridge.createShadowCatalog(...paths.map(p=>bridge.parseCSV(read(p))));
+assert.equal(rows.length,1516);
+assert.equal(new Set(rows.map(r=>r.HS_ID)).size,1516);
+assert.equal(rows.filter(r=>r.automatic_ranking_allowed).length,0);
+const window={localStorage:{getItem:()=>null,setItem:()=>{throw Error("unexpected write")}}};
+vm.runInNewContext(read("ai/recommender.js"),{window});
+const rec=window.HSRecommender;
+const library=bridge.parseCSV(read("data/v3/library_clean_audit.csv")).map(r=>({ID:r.ID,Title:r.Title,Artist:r.Artist,Genre:r.Genre,Subgenre:r.Subgenre,BPM:r.BPM_legacy,Energy_1_5:r.Energy_1_5_legacy,Valence_0_1:r.Valence_0_1_legacy,Mood:r.Mood_legacy,Goal:r.Goal_legacy,Confidence:r.Confidence_legacy}));
+assert.equal(library.length,1040);
+const users=[{mood:"sad",goal:"UPLIFT",energy:1,stress:6,genre:"classical"},{mood:"anxious",goal:"RELAX",energy:4,stress:9,genre:"pop"},{mood:"neutral",goal:"FOCUS",energy:3,stress:5,genre:"any"},{mood:"happy",goal:"MAINTAIN",energy:4,stress:2,genre:"rock"}];
+let checks=0,total=0;
+for(const user of users)for(const condition of ["A","B","C","D"]){
+ const a=rec.recommendByCondition(library,user,condition);
+ const b=bridge.shadowRecommend(rec,library,user,condition,rows);
+ assert.equal(JSON.stringify(a),JSON.stringify(b.map(x=>x.baseline)));
+ assert.ok(b.every(x=>x.shadow&&!x.automatic_ranking_allowed));
+ assert.equal(b.length,condition==="D"?0:condition==="A"?5:1040);
+ checks++;total+=b.length;
+}
+assert.equal(checks,16);assert.equal(total,8340);
+console.log(JSON.stringify({checks,total,active_catalog:library.length,shadow_catalog:rows.length}));

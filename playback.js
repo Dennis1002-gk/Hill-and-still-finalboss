@@ -15,6 +15,7 @@
     const entry = window.HS_PLAYBACK_LINKS?.[id] || {};
     const yt = valid(entry.youtube, 11) ? entry.youtube : null;
     const sp = valid(entry.spotify, 22) ? entry.spotify : null;
+    const tier = entry.evidence || 'LEGACY_UNVERIFIED';
     const title = String(sound.title || sound.Title || '');
     const artist = String(sound.artist || sound.Artist || '');
     const query = encodeURIComponent(title + ' ' + artist + ' official');
@@ -31,7 +32,7 @@
     close.addEventListener('click', stop);
     header.append(heading, close);
     const notice = document.createElement('p');
-    notice.textContent = 'Trình phát của bên thứ ba; có thể có quảng cáo, giới hạn vùng hoặc bản nghe thử. Bản thu chưa được kiểm tra phát trực tiếp.';
+    notice.textContent = yt ? (tier === 'ARTIST_SOURCE' ? 'Mã video có bằng chứng từ trang nghệ sĩ hoặc hãng đĩa; chưa kiểm tra phát trực tiếp.' : 'Mã video ứng viên chưa xác minh bản thu; kiểm tra đúng bài trước khi nghe.') : 'Chưa có video YouTube đối chiếu. Spotify có thể chỉ phát đoạn nghe thử.';
     notice.style.fontSize = '0.85rem';
     const frameHost = document.createElement('div');
     const controls = document.createElement('div');
@@ -45,7 +46,7 @@
       iframe.allowFullscreen = true;
       iframe.style.cssText = 'display:block;width:100%;border:0;border-radius:12px;';
       if (provider === 'YouTube' && yt) {
-        iframe.src = 'https://www.youtube-nocookie.com/embed/' + yt;
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=0&playsinline=1';
         iframe.style.aspectRatio = '16/9';
         iframe.style.minHeight = '200px';
       } else if (provider === 'Spotify' && sp) {
@@ -56,18 +57,18 @@
     }
     for (const provider of [yt && 'YouTube', sp && 'Spotify'].filter(Boolean)) {
       const button = document.createElement('button');
-      button.type = 'button'; button.className = 'secondary'; button.textContent = 'Nghe bằng ' + provider;
+      button.type = 'button'; button.className = 'secondary'; button.textContent = provider === 'YouTube' && tier !== 'ARTIST_SOURCE' ? 'Thử video YouTube (chưa xác minh)' : 'Nghe bằng ' + provider;
       button.addEventListener('click', () => embed(provider)); controls.append(button);
     }
     const fallback = document.createElement('div');
     fallback.append(link('Tìm trên YouTube', 'https://www.youtube.com/results?search_query=' + query));
-    if (yt) fallback.append(link('Mở video YouTube', 'https://www.youtube.com/watch?v=' + yt));
+    if (yt) fallback.append(link(tier === 'ARTIST_SOURCE' ? 'Mở video YouTube' : 'Mở video ứng viên trên YouTube', 'https://www.youtube.com/watch?v=' + yt));
     if (sp) fallback.append(link('Mở Spotify', 'https://open.spotify.com/track/' + sp));
     else fallback.append(link('Tìm trên Spotify', 'https://open.spotify.com/search/' + query));
     if (!yt && !sp) notice.textContent = 'Chưa có mã bản thu đối chiếu. Hãy chọn đúng bài và nghệ sĩ trên nền tảng gốc; không tự phát một kết quả tìm kiếm.';
     panel.append(header, notice, controls, frameHost, fallback);
     card.after(panel);
-    if (yt) embed('YouTube'); else if (sp) embed('Spotify');
+    // Wait for explicit provider selection; no remote frame on opening the panel.
     panel.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
   window.HSPlayback = { open, stop };
