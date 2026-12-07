@@ -38,3 +38,12 @@ Each agent should append a dated entry (agent, branch, commit/PR, completed work
 - Work branch `codex/full-catalog-listening`, [draft PR #14](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/pull/14), initial commit `5eb47db164ba7d38d5f0ae148181f6155f38ed2e`.
 - [Preview](https://hillandstillfinalbosssiuu-6ql8olqr3-dennis1002-gk.vercel.app/) → **My Music** → **Thư viện nghe nhạc**. 1,516 entries, 1,224 initially mapped, with actual playback still unverified per track.
 - Chat: use the [unmapped queue](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/codex/full-catalog-listening/data/v3/listening_unmapped.csv) for independent official-source verification. Put evidence in a separate audit PR and leave player/catalog files to Work. Follow the [Work log](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/codex/full-catalog-listening/docs/V3_PLAYBACK_HANDOFF.md) for the latest counts.
+
+## Mandatory start-of-task synchronization (owner instruction, 2026-12-07)
+Applies to BOTH Chat and Work/Codex on every resumed task:
+1. Read this shared progress file and the latest handoff files on active branches.
+2. Inspect current open PRs, relevant recent commits and actual changed files before editing; the file may lag behind actual work.
+3. Identify what the other agent has completed, what is verified versus unresolved, and any overlapping ownership. Reuse existing evidence and avoid duplicate work.
+4. Continue only the assigned work on a separate branch; do not overwrite or merge another agent's work without approval.
+5. Before finishing, record the actual changes, verification results, blockers, branch/commit/PR links and next steps in a dated handoff. Check for concurrent updates before writing.
+6. Treat GitHub as asynchronous handoff, not a live chat. Do not claim the other agent has read the update until there is evidence.
