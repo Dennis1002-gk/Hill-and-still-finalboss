@@ -1,63 +1,193 @@
+<div align="center">
+
 # HILL AND STILL
 
-**Find Your Own Rhythm**
+### Find Your Own Rhythm
 
-*Ứng dụng âm nhạc cá nhân hóa giúp hỗ trợ điều hòa cảm xúc ở học sinh trung học phổ thông.*
+**Ứng dụng âm nhạc cá nhân hóa giúp hỗ trợ điều hòa cảm xúc ở học sinh trung học phổ thông**
 
-STEMPETITION 2026–2027 · THPT FPT Quy Nhơn · Nghiên cứu khoa học
+STEMPETITION 2026–2027 · THPT FPT Quy Nhơn
 
-[**Trải nghiệm website**](https://hillandstillfinalbosssiuu-d304fxshk-dennis1002-gk.vercel.app/) · [**Phương pháp nghiên cứu**](#phương-pháp-nghiên-cứu) · [**Kết-quả-và-minh-chứng**](#kết-quả-và-minh-chứng)
+[**TRẢI NGHIỆM WEBSITE**](https://hillandstillfinalbosssiuu-d304fxshk-dennis1002-gk.vercel.app/) · [Thuật toán](#3-mô-hình-thuật-toán) · [Thực nghiệm](#5-mô-hình-thực-nghiệm) · [Minh chứng](#7-minh-chứng)
 
-> Bản trình diễn ngày 07/12/2026. Nghe nhạc và khám phá tự do; chức năng thu thập dữ liệu của đợt nghiên cứu mới chưa mở. Không phải công cụ chẩn đoán hoặc điều trị.
+</div>
 
-## 1. Vấn đề và giải pháp
+---
 
-Nghe nhạc theo sở thích không nhất thiết đáp ứng trạng thái cảm xúc mà người nghe mong muốn. HILL AND STILL kết hợp trạng thái hiện tại, mục tiêu cảm xúc và sở thích để xếp hạng bài hát; đồng thời thiết kế quy trình tự đánh giá trước và sau trải nghiệm nhằm kiểm chứng giả thuyết nghiên cứu.
+## 1. Giới thiệu
+
+**HILL AND STILL** là một đề tài nghiên cứu khoa học và ứng dụng web, được xây dựng nhằm khám phá khả năng sử dụng âm nhạc cá nhân hóa để hỗ trợ học sinh hướng đến trạng thái cảm xúc mong muốn.
+
+Thay vì chỉ đề xuất những bài hát mà người dùng yêu thích, hệ thống xem xét đồng thời ba yếu tố: **họ đang cảm thấy thế nào, họ muốn cảm thấy thế nào và họ thích nghe loại nhạc nào**.
+
+Câu hỏi nghiên cứu: liệu cách lựa chọn âm nhạc dựa trên cả ba yếu tố có đem lại trải nghiệm phù hợp hơn so với chỉ chọn theo sở thích, nghe danh sách cố định hoặc nghỉ yên tĩnh?
+
+**Mục tiêu:** xây dựng hệ thống gợi ý có thể giải thích, chuẩn hóa dữ liệu âm nhạc và kiểm chứng giả thuyết bằng đánh giá trước–sau trải nghiệm.
+
+| 1.524 | 1.040 | 1.802 | 520 |
+| :---: | :---: | :---: | :---: |
+| Bản thu có nguồn phát | Bài trong kho gợi ý V2 | Mẫu dữ liệu DEAM | Đặc trưng âm thanh DEAM |
+
+*Các con số thuộc những tập dữ liệu khác nhau, không phải số lượng người tham gia hay tỷ lệ hiệu quả.*
+
+## 2. Phương thức hoạt động
+
+```mermaid
+flowchart TD
+    U["NGƯỜI DÙNG"] --> W["HILL AND STILL"]
+    W --> M["MAIN<br/>Không gian âm nhạc"]
+    W --> D["DISCOVER<br/>Khám phá theo cảm xúc"]
+    W --> L["MY MUSIC<br/>Thư viện 1.524 bản thu"]
+    D --> I["Check-in<br/>Căng thẳng · Năng lượng · Tâm trạng"]
+    I --> G["Mục tiêu cảm xúc và thể loại yêu thích"]
+    G --> R["Bộ gợi ý V2"]
+    K["Kho nghiên cứu 1.040 bài"] --> R
+    R --> T["Top 5 và lý do gợi ý"]
+    T --> P["Trình phát nhạc"]
+    L --> P
+    P --> F["Tự đánh giá sau trải nghiệm"]
+    F -.-> S["Nghiên cứu tự nguyện<br/>API và Supabase — chưa mở đợt mới"]
+    classDef user fill:#e7f3ef,stroke:#367a68,color:#173d33;
+    classDef engine fill:#e9e5fa,stroke:#7561ae,color:#302653;
+    classDef result fill:#fdf0d9,stroke:#b68b42,color:#654415;
+    classDef pending fill:#f1f2f4,stroke:#788390,color:#303846,stroke-dasharray:5 4;
+    class U,W,I,G user;
+    class K,R engine;
+    class T,P,F result;
+    class S pending;
+```
+
+Người dùng có thể vào trang chủ, khám phá và nghe nhạc mà không cần đăng nhập. Phần nghiên cứu tự nguyện là luồng riêng; bản trình diễn hiện không gửi dữ liệu nghiên cứu mới. Trình phát sử dụng các nguồn YouTube/Spotify đã được ánh xạ theo bản thu, tùy khả năng phát của từng nền tảng.
+
+## 3. Mô hình thuật toán
+
+### 3.1. Cá nhân hóa bằng ba thành phần
+
+```mermaid
+flowchart TD
+    A["Trạng thái hiện tại<br/>Stress · Energy · Mood"] --> S["StateFit<br/>30%"]
+    B["Mục tiêu cảm xúc<br/>Thư giãn · Tập trung · Nâng tâm trạng…"] --> G["GoalFit<br/>45%"]
+    C["Thể loại yêu thích"] --> P["PreferenceFit<br/>25%"]
+    K["Metadata bản nhạc<br/>Energy · Mood · Goal · Genre · Valence nếu có"] --> S
+    K --> G
+    K --> P
+    S --> T["Tổng điểm phù hợp"]
+    G --> T
+    P --> T
+    T --> X["Sắp xếp điểm giảm dần<br/>Confidence dùng khi đồng điểm"]
+    X --> Y["Danh sách tối đa 5 bài"]
+    classDef input fill:#e7f3ef,stroke:#367a68,color:#173d33;
+    classDef calc fill:#e9e5fa,stroke:#7561ae,color:#302653;
+    classDef output fill:#fdf0d9,stroke:#b68b42,color:#654415;
+    class A,B,C,K input;
+    class S,G,P,T,X calc;
+    class Y output;
+```
+
+<div align="center">
+
+```math
+Score = 0.30S + 0.45G + 0.25P
+```
+
+</div>
+
+| Thành phần | Trọng số | Ý nghĩa |
+| --- | ---: | --- |
+| StateFit (S) | 30% | Mức phù hợp với tâm trạng và năng lượng hiện tại; xét căng thẳng trong quy tắc phù hợp |
+| GoalFit (G) | 45% | Mức phù hợp với mục tiêu, mood và năng lượng; valence là đặc trưng tùy chọn |
+| PreferenceFit (P) | 25% | Mức phù hợp với thể loại hoặc thể loại phụ yêu thích |
+
+Mỗi thành phần có thang điểm 0–100. Đây là trọng số thiết kế trong V2, chưa được chứng minh tối ưu. BPM được lưu làm metadata, không trực tiếp tính điểm. Thông tin thiếu không được tự suy ra như số đo. Điểm phù hợp không phải xác suất cải thiện cảm xúc.
+
+**Ví dụ minh họa phép tính** (điểm giả định, không phải kết quả đo của một bài cụ thể): S = 70, G = 90, P = 80 → điểm phù hợp = 81,5/100.
+
+[Mã nguồn](ai/recommender.js) · [Đặc tả kỹ thuật V2](docs/ALGORITHM_SPEC_V2.md)
+
+### 3.2. Hai kho nhạc, hai mục đích
 
 ```mermaid
 flowchart LR
-    A["Trạng thái hiện tại"] --> D["Thuật toán V2"]
-    B["Mục tiêu cảm xúc"] --> D
-    C["Sở thích âm nhạc"] --> D
-    E["Kho nhạc nghiên cứu"] --> D
-    D --> F["Gợi ý Top 5"]
-    F --> G["Trải nghiệm"]
-    G --> H["Đánh giá sau"]
+    A["Dữ liệu và nguồn đối chiếu"] --> B["Kho gợi ý V2<br/>1.040 bài cố định"]
+    A --> C["Thư viện nghe V3<br/>1.524 bản thu"]
+    B --> D["Thuật toán A/B/C/D"]
+    C --> E["My Music và trình phát"]
+    classDef input fill:#e7f3ef,stroke:#367a68,color:#173d33;
+    classDef store fill:#e9e5fa,stroke:#7561ae,color:#302653;
+    classDef output fill:#fdf0d9,stroke:#b68b42,color:#654415;
+    class A input;
+    class B,C store;
+    class D,E output;
 ```
 
-**Điểm riêng của đề tài:** đưa mục tiêu cảm xúc vào cơ chế lựa chọn âm nhạc, thay vì chỉ dựa trên sở thích. Hiệu quả trên người nghe là giả thuyết cần kiểm chứng, không phải kết luận đã được chứng minh.
+Kho nghiên cứu được giữ riêng để tránh thay đổi đầu vào thuật toán giữa các phiên. Bản thu thay thế hoặc mới thêm được cấp ID mới, không kế thừa tùy tiện thông số của bản cũ.
 
-## Phương pháp nghiên cứu
+## 4. Mô hình học máy — hướng phát triển
 
-### Thuật toán V2
-Điểm phù hợp = **30% trạng thái + 45% mục tiêu + 25% sở thích**.
+Bên cạnh thuật toán V2 theo luật, nhóm nghiên cứu mô hình dự đoán **valence** (sắc thái dễ chịu/khó chịu) và **arousal** (mức kích hoạt) được người nghe đánh giá ở bản nhạc, sử dụng bộ DEAM.
 
-Các thành phần có thang 0–100. Đây là trọng số thiết kế, không phải trọng số tối ưu đã được xác thực. Nhãn nhạc có nguồn và mức tin cậy khác nhau; thông tin thiếu không được tự điền thành dữ liệu đo.
+```mermaid
+flowchart TD
+    A["DEAM<br/>1.802 mẫu · 520 đặc trưng"] --> B["Kiểm tra dữ liệu<br/>Nhóm vector trùng"]
+    B --> C["Tập huấn luyện 1.440 mẫu"]
+    B --> H["Tập kiểm tra giữ riêng 362 mẫu"]
+    C --> D["Kiểm định chéo 4 fold<br/>So sánh các mô hình"]
+    D --> E["Extra Trees V1"]
+    H --> F["Đánh giá V1"]
+    E --> F
+    F --> G["MAE · RMSE · R²"]
+    C --> I["Tối ưu LightGBM V2<br/>Chỉ trên tập huấn luyện"]
+    I -.-> J["Kiểm định ngoài DEAM<br/>Chưa thực hiện"]
+    classDef input fill:#e7f3ef,stroke:#367a68,color:#173d33;
+    classDef model fill:#e9e5fa,stroke:#7561ae,color:#302653;
+    classDef output fill:#fdf0d9,stroke:#b68b42,color:#654415;
+    classDef pending fill:#f1f2f4,stroke:#788390,color:#303846,stroke-dasharray:5 4;
+    class A,B,C,H input;
+    class D,E,I model;
+    class F,G output;
+    class J pending;
+```
 
-| Điều kiện | Phương pháp |
-| --- | --- |
-| A | Danh sách tham chiếu cố định |
-| B | Gợi ý theo thể loại yêu thích |
-| C | Trạng thái + mục tiêu cảm xúc + sở thích |
-| D | Nghỉ yên tĩnh, không nghe nhạc |
+Mô hình học máy là mô-đun nghiên cứu độc lập, chưa tích hợp vào V2 hoặc dự đoán cho toàn bộ thư viện HILL AND STILL. Dự đoán sắc thái của nhạc không đồng nghĩa với dự đoán thay đổi cảm xúc của người nghe.
 
-Phiên bản lịch sử cho A/B/C nghe tự chọn thời lượng, D nghỉ 2 phút. Quy trình mới dự kiến chuẩn hóa 120 giây cho cả bốn nhóm, phân nhóm có kiểm soát và ghi nhận gián đoạn; chưa mở thu thập chính thức. Không gộp hai quy trình như một thử nghiệm đồng nhất.
+## 5. Mô hình thực nghiệm
 
-[Mã nguồn thuật toán](ai/recommender.js) · [Đặc tả V2 (lịch sử)](docs/ALGORITHM_SPEC_V2.md) · [Quy trình thực nghiệm mới](docs/RESEARCH_PILOT.md)
+```mermaid
+flowchart TD
+    A["Tham gia tự nguyện"] --> B["Đánh giá trước<br/>Stress 0–10 · Energy 1–5"]
+    B --> C["Phân nhóm theo quy trình nghiên cứu"]
+    C --> D["A<br/>Nhạc tham chiếu cố định"]
+    C --> E["B<br/>Theo sở thích"]
+    C --> F["C<br/>Theo trạng thái + mục tiêu + sở thích"]
+    C --> G["D<br/>Nghỉ yên tĩnh"]
+    D --> H["Đánh giá sau trải nghiệm"]
+    E --> H
+    F --> H
+    G --> H
+    H --> I["So sánh mức thay đổi<br/>và mức đạt mục tiêu"]
+    classDef input fill:#e7f3ef,stroke:#367a68,color:#173d33;
+    classDef group fill:#e9e5fa,stroke:#7561ae,color:#302653;
+    classDef focus fill:#d9ebfb,stroke:#4079b4,color:#173d64;
+    classDef output fill:#fdf0d9,stroke:#b68b42,color:#654415;
+    class A,B,C input;
+    class D,E,G group;
+    class F focus;
+    class H,I output;
+```
 
-## Kết quả và minh chứng
+Nhóm C kiểm tra giả thuyết cá nhân hóa theo mục tiêu cảm xúc. Nhóm B giúp so sánh với cách chỉ xét sở thích; nhóm D giúp đánh giá vai trò của nghỉ ngơi. Nhóm A là danh sách tham chiếu, không phải danh sách trung tính đã được kiểm định.
 
-| Hạng mục | Kết quả đến 07/12/2026 | Diễn giải |
-| --- | ---: | --- |
-| Thư viện nghe nhạc | 1.524 bài | Có mã nguồn phát; không đồng nghĩa phát đầy đủ từng bài |
-| Kho gợi ý nghiên cứu | 1.040 bài | Cố định riêng trên bản preview V2 |
-| Bản ghi Supabase lịch sử | 43 lượt | Đánh dấu đồng ý gửi; cần xác minh nguồn gốc và tính hợp lệ |
-| Dữ liệu huấn luyện DEAM | 1.802 mẫu | 520 đặc trưng âm thanh |
-| Tập kiểm tra AI V1 | 362 mẫu | Giữ riêng khi huấn luyện V1 |
+Quy trình mới đề xuất phân nhóm có kiểm soát và chuẩn hóa thời lượng 120 giây cho cả bốn nhóm. Phiên bản lịch sử dùng thời lượng tự chọn cho A/B/C, 120 giây cho D. Không gộp hai quy trình như một thử nghiệm đồng nhất.
 
-### Nghiên cứu Machine Learning (mô-đun độc lập)
+**Chỉ số đề xuất:** mức giảm stress = stress trước − stress sau; mức thay đổi năng lượng = năng lượng sau − năng lượng trước; mức đạt mục tiêu và hài lòng là chỉ số bổ sung. Báo cáo kết quả theo từng nhóm và độ bất định, không loại kết quả bất lợi một cách tùy tiện.
 
-Extra Trees được chọn bằng kiểm định chéo trên tập huấn luyện. Kết quả ghi nhận trên 362 mẫu DEAM giữ riêng:
+[Quy trình nghiên cứu và điều kiện triển khai](docs/RESEARCH_PILOT.md)
+
+## 6. Kết quả hiện có
+
+*Cập nhật 07/12/2026; kết quả kỹ thuật và kết quả trên người tham gia được trình bày riêng.*
+
+### Kỹ thuật: kiểm tra Extra Trees V1 trên 362 mẫu DEAM giữ riêng
 
 | Chỉ số | Valence | Arousal |
 | --- | ---: | ---: |
@@ -65,43 +195,49 @@ Extra Trees được chọn bằng kiểm định chéo trên tập huấn luy�
 | RMSE | 0,8368 | 0,8337 |
 | R² | 0,4877 | 0,5878 |
 
-LightGBM V2 có MAE kiểm định chéo 0,6637 so với 0,6915 của Extra Trees (giảm khoảng 4,02%); chưa có kiểm tra độc lập mới. Mô hình dự đoán sắc thái cảm xúc được đánh giá của bản nhạc, không dự đoán hiệu quả điều hòa cảm xúc của từng người. Chưa áp dụng cho toàn bộ thư viện, chưa tích hợp vào thuật toán thực nghiệm.
+LightGBM V2 giảm MAE kiểm định chéo từ 0,6915 xuống 0,6637 (khoảng 4,02%); chưa có kiểm tra độc lập mới. Việc tách theo nghệ sĩ/bản thu gần trùng chưa được xác minh.
 
-[Code benchmark DEAM](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/4863f41743ff7cf9527e7ec4a84694a6199d670b/scripts/benchmark_deam_release1.py) · [Kết quả V1](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/4863f41743ff7cf9527e7ec4a84694a6199d670b/docs/results/deam_release1_benchmark.json) · [Kết quả tối ưu V2](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/4863f41743ff7cf9527e7ec4a84694a6199d670b/docs/results/deam_tuning_v2.json) · [Bộ dữ liệu DEAM](https://cvml.unige.ch/databases/DEAM/)
+### Thực nghiệm: tình trạng dữ liệu lịch sử
 
-### Danh mục minh chứng dành cho giám khảo
+| A | B | C | D | Tổng |
+| :---: | :---: | :---: | :---: | :---: |
+| 12 | 10 | 11 | 10 | 43 |
 
-| Câu hỏi | Mở minh chứng |
+43 lượt gửi có đánh dấu đồng ý, cần xác minh nguồn gốc và tính hợp lệ; không đồng nghĩa 43 học sinh đã được xác nhận. Một lượt B báo chưa nghe. Chưa đủ cơ sở kết luận nhóm C vượt trội. Đợt thu thập mới chưa mở.
+
+### Thư viện
+
+1.524 bản thu có ít nhất một mã nguồn phát: 1.109 YouTube, 1.283 Spotify, 868 có cả hai. Đây là kết quả đối chiếu nguồn, không phải chứng nhận phát đầy đủ hoặc thông số âm thanh chính xác của toàn bộ bài.
+
+## 7. Minh chứng
+
+| Minh chứng | Đường dẫn |
 | --- | --- |
-| Website hoạt động như thế nào? | [Bản trình diễn](https://hillandstillfinalbosssiuu-d304fxshk-dennis1002-gk.vercel.app/) |
-| Vì sao hệ thống chọn bài này? | [Đặc tả thuật toán](docs/ALGORITHM_SPEC_V2.md) |
-| Dữ liệu bài hát đến từ đâu? | [Báo cáo đối chiếu nguồn](docs/V3_FEATURE_COMPLETION_REPORT.md) |
-| Thư viện 1.524 bài được tạo như thế nào? | [Báo cáo phát nhạc](docs/V3_PLAYBACK_HANDOFF.md) · [Manifest bản thu](data/v3/listening_editions_1524.csv) |
-| AI được huấn luyện, kiểm tra ra sao? | [Code và kết quả DEAM (PR #16)](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/pull/16) |
-| Thử nghiệm A/B/C/D ra sao? | [Phương pháp và điều kiện phát hành](docs/RESEARCH_PILOT.md) |
-| Giới hạn nghiên cứu là gì? | [Giới hạn](docs/RESEARCH_LIMITATIONS.md) · [Giao thức kiểm định đề xuất](research/V3_ALGORITHM_VALIDATION_PROTOCOL.md) |
-
-## Công nghệ
-
-HTML · CSS · JavaScript · Python · scikit-learn · LightGBM · GitHub · Vercel · Supabase
+| Website | [Trải nghiệm MAIN, DISCOVER, MY MUSIC](https://hillandstillfinalbosssiuu-d304fxshk-dennis1002-gk.vercel.app/) |
+| Thuật toán | [Mã nguồn V2](ai/recommender.js) · [Đặc tả](docs/ALGORITHM_SPEC_V2.md) |
+| Nguồn dữ liệu | [Báo cáo kiểm chứng đặc trưng](docs/V3_FEATURE_COMPLETION_REPORT.md) · [Danh mục bản thu](data/v3/listening_editions_1524.csv) |
+| Trình phát | [Báo cáo kiểm thử và nguồn phát](docs/V3_PLAYBACK_HANDOFF.md) |
+| Học máy | [Script benchmark](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/4863f41743ff7cf9527e7ec4a84694a6199d670b/scripts/benchmark_deam_release1.py) · [Kết quả V1](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/4863f41743ff7cf9527e7ec4a84694a6199d670b/docs/results/deam_release1_benchmark.json) · [Kết quả V2](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/4863f41743ff7cf9527e7ec4a84694a6199d670b/docs/results/deam_tuning_v2.json) |
+| Phương pháp | [Giao thức thực nghiệm](docs/RESEARCH_PILOT.md) · [Giới hạn](docs/RESEARCH_LIMITATIONS.md) |
+| Cơ sở dữ liệu nghiên cứu nhạc | [DEAM](https://cvml.unige.ch/databases/DEAM/) · [Aljanaki et al., 2017](https://doi.org/10.1371/journal.pone.0173392) |
 
 <details>
-<summary><strong>Cấu trúc mã nguồn và hướng dẫn kỹ thuật</strong></summary>
+<summary><strong>Cấu trúc kỹ thuật và lịch sử phát triển</strong></summary>
 
-| Thư mục | Nội dung |
+HTML/CSS/JavaScript · Python · scikit-learn · LightGBM · GitHub · Vercel · Supabase
+
+| Thư mục | Vai trò |
 | --- | --- |
-| `ai/` | Thuật toán gợi ý |
-| `data/` | Kho nhạc, nguồn và đối chiếu dữ liệu |
-| `assets/` | Hình ảnh, giao diện |
-| `api/` | API thu thập nghiên cứu (đang khóa) |
-| `research/` | Giao thức và kiểm thử |
-| `scripts/` | Tái lập xử lý dữ liệu |
-| `tests/` | Bài kiểm thử |
-| `docs/` | Minh chứng và tài liệu |
- 
-Chạy thử cục bộ: `python -m http.server 8000`; mở localhost:8000. Máy chủ tĩnh không chạy API serverless.
-Tạo thư viện: `python scripts/build_listening_catalog.py`.
-Kiểm tra: `node tests/recommender.test.js`, `node tests/full-library-audit.test.js`, `node --test tests/research-pilot.test.js`, `python -m unittest discover -s tests`.
+| ai/ | Thuật toán gợi ý |
+| data/ | Kho nhạc, nguồn và đối chiếu |
+| assets/ | Giao diện và hình ảnh |
+| research/ | Quy trình, kiểm thử nghiên cứu |
+| api/ | API nghiên cứu đang khóa |
+| scripts/ | Xử lý dữ liệu và tái lập |
+| tests/ | Kiểm thử |
+| docs/ | Tài liệu và minh chứng |
+
+Chạy preview: `python -m http.server 8000` rồi mở localhost:8000. Máy chủ tĩnh không chạy API serverless. Tạo lại thư viện: `python scripts/build_listening_catalog.py`.
 
 [Nhật ký phát triển](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/codex/feature-completion-v3/PROJECT_PROGRESS.md) · [Lịch sử kỹ thuật](docs/archive/DEVELOPMENT_HISTORY.md) · [Lịch sử kho nhạc](data/LIBRARY_HISTORY.md).
 
@@ -109,4 +245,10 @@ Kiểm tra: `node tests/recommender.test.js`, `node tests/full-library-audit.tes
 
 ---
 
-**Nguyên tắc nghiên cứu:** tự nguyện, bảo mật, tách dữ liệu mô phỏng khỏi dữ liệu người thật; không công khai bản ghi cá nhân, không coi chỉ số tương thích hoặc sai số AI là bằng chứng hiệu quả trị liệu. Phiên bản này dùng để trình diễn và kiểm tra, không phải bản phát hành chính thức.
+<div align="center">
+
+**HILL AND STILL — Find Your Own Rhythm**
+
+Công cụ khám phá âm nhạc, không phải công cụ chẩn đoán hoặc điều trị. Tôn trọng quyền tự nguyện, bảo mật và tính trung thực của nghiên cứu.
+
+</div>
