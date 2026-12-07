@@ -128,7 +128,7 @@
     const host = $('playlist');
     host.replaceChildren();
     if (!items.length) {
-      host.textContent = 'Chưa có dữ liệu phù hợp để tạo gợi ý.';
+      host.textContent = 'Chưa có bài đáp ứng bộ lọc mục tiêu. Bạn có thể đổi mục tiêu hoặc tự chọn nhạc trong My Music.';
       return;
     }
     const favorites = safeRead(LIBRARY_KEY, []);
@@ -455,7 +455,7 @@
       $('startRest').disabled = false;
       show($('d-rest'));
       $('researchStatus').textContent = state.previewOnly
-        ? 'V2.2 preview — không gửi dữ liệu nghiên cứu.'
+        ? 'V2.3 preview — không gửi dữ liệu nghiên cứu.'
         : `Đã cấp mã tham gia ${state.participantCode}. Hoàn thành 2 phút nghỉ yên tĩnh rồi đánh giá sau.`;
     } else {
       const ranked = window.HSRecommender.recommendByCondition(window.SOUNDS, state.user, condition);
@@ -463,7 +463,7 @@
       state.top = (condition === 'B' ? refreshEligible(ranked, condition) : ranked).slice(0, 5);
       state.recommendationHistory.push(snapshotRecommendations(state.top, 'initial'));
       renderTop(state.top);
-      $('resultHint').textContent = `Điều kiện ${condition} · ${state.top.length} gợi ý`;
+      $('resultHint').textContent = `Điều kiện ${condition} · ${state.top.length} gợi ý${condition === 'C' ? ' · đã sàng lọc mục tiêu' : ''}`;
       if (condition === 'B' || condition === 'C') show($('refreshPlaylist'));
       show($('d-top5'));
       state.exposureStartedAt = new Date().toISOString();
@@ -529,7 +529,7 @@
   });
 
   const audit = window.HSRecommender && window.HSRecommender.auditData(window.SOUNDS || []);
-  $('libraryCount').textContent = audit ? `${audit.total} bài hát · V2.2` : 'Không tải được thư viện';
+  $('libraryCount').textContent = audit ? `${audit.total} bài hát · V2.3` : 'Không tải được thư viện';
   if (audit && audit.warnings.length) console.warn('[HILL AND STILL] Library audit warnings:', audit.warnings);
   const progress = $('scrollProgress');
   window.addEventListener('scroll', () => {

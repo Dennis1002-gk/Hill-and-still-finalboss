@@ -1,6 +1,6 @@
 # Research pilot — consolidated protocol and intake handoff
 
-Current status: gated preview, no live participant intake. The new engine 2.2.0 and protocol hs-pilot-2.2 supersede the archived 2.1 draft below. See [survey-weight decision](ALGORITHM_WEIGHTS_V22.md) and `research/pilot22-intake-reviewed.sql`. The new API gate `HS_PILOT22_ENABLED` defaults to closed. No SQL applied. Teacher consultation was reported by the owner; individual consent, school requirements, approved recordings, server configuration and isolated end-to-end tests remain release gates. The homepage now allows ordinary local music discovery without research registration. The original checklists below are dated snapshots; the later intake handoff supersedes the earlier QA-only implementation description.
+Current status: gated preview, no live participant intake. The new engine 2.3.0 and protocol hs-pilot-2.3 supersede the archived 2.1 draft below. See [survey-weight decision](ALGORITHM_WEIGHTS_V22.md) and `research/pilot23-intake-reviewed.sql`. The new API gate `HS_PILOT23_ENABLED` defaults to closed. No SQL applied. Teacher consultation was reported by the owner; individual consent, school requirements, approved recordings, server configuration and isolated end-to-end tests remain release gates. The homepage now allows ordinary local music discovery without research registration. The original checklists below are dated snapshots; the later intake handoff supersedes the earlier QA-only implementation description.
 
 ## Original file: `docs/RESEARCH_PILOT_RELEASE_CHECKLIST.md`
 

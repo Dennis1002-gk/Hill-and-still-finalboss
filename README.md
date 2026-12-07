@@ -40,9 +40,10 @@ flowchart TD
     W --> L["MY MUSIC<br/>Thư viện 1.524 bản thu"]
     D --> I["Check-in<br/>Căng thẳng · Năng lượng · Tâm trạng"]
     I --> G["Mục tiêu cảm xúc và thể loại yêu thích"]
-    G --> R["Bộ gợi ý V2.2"]
+    G --> R["Bộ gợi ý V2.3"]
+    R --> Q["Sàng lọc mục tiêu trước khi xếp hạng"]
     K["Kho nghiên cứu 1.040 bài"] --> R
-    R --> T["Top 5 và lý do gợi ý"]
+    Q --> T["Top 5 và lý do gợi ý"]
     T --> P["Trình phát nhạc"]
     L --> P
     P --> F["Tự đánh giá sau trải nghiệm"]
@@ -74,7 +75,7 @@ flowchart TD
     S --> T["Tổng điểm phù hợp"]
     G --> T
     P --> T
-    T --> X["Sắp xếp điểm giảm dần<br/>Confidence dùng khi đồng điểm"]
+    T --> X["Sắp xếp điểm giảm dần<br/>Chỉ ứng viên qua bộ lọc"]
     X --> Y["Danh sách tối đa 5 bài"]
     classDef input fill:#e7f3ef,stroke:#367a68,color:#173d33;
     classDef calc fill:#e9e5fa,stroke:#7561ae,color:#302653;
@@ -104,7 +105,11 @@ Mỗi thành phần có thang điểm 0–100. Đây là trọng số thiết k�
 
 [Mã nguồn](ai/recommender.js) · [Đặc tả kỹ thuật V2 (lịch sử)](docs/ALGORITHM_SPEC_V2.md)
 
-### 3.2. Hai kho nhạc, hai mục đích
+### 3.2. Sàng lọc mục tiêu (V2.3.0)
+
+Trước khi xếp hạng C, phiên bản mới loại các nhãn mâu thuẫn hoặc thiếu bằng chứng theo quy tắc thận trọng, tách nạp năng lượng và cải thiện tâm trạng. S009 tạm dừng gợi ý C do phản hồi không phù hợp; giữ nguyên metadata gốc. Đây là bộ lọc thử nghiệm dựa trên metadata lịch sử, chưa phải kiểm chứng ca từ hoặc hiệu quả. [Báo cáo rà soát](docs/GOAL_SCREEN_V23.md).
+
+### 3.3. Hai kho nhạc, hai mục đích
 
 ```mermaid
 flowchart LR
