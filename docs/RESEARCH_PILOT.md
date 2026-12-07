@@ -1,3 +1,11 @@
+# Research pilot — consolidated protocol and intake handoff
+
+Current status: gated preview, no live participant intake. The new engine 2.3.0 and protocol hs-pilot-2.3 supersede the archived 2.1 draft below. See [survey-weight decision](ALGORITHM_WEIGHTS_V22.md) and `research/pilot23-intake-reviewed.sql`. The new API gate `HS_PILOT23_ENABLED` defaults to closed. No SQL applied. Teacher consultation was reported by the owner; individual consent, school requirements, approved recordings, server configuration and isolated end-to-end tests remain release gates. The homepage now allows ordinary local music discovery without research registration. The original checklists below are dated snapshots; the later intake handoff supersedes the earlier QA-only implementation description.
+
+## Original file: `docs/RESEARCH_PILOT_RELEASE_CHECKLIST.md`
+
+[Original at pinned commit](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/0da243b76a8ffb4a0b147e60ad6818ef46056025/docs/RESEARCH_PILOT_RELEASE_CHECKLIST.md)
+
 # Research pilot 2.1 — release checklist (2026-12-07)
 Status: QA only, not authorized for human data collection. Based on Work commit fb410164d37611f2a165e61928d9cbe9c6108410. No changes to main, existing app.js, ai/recommender.js, catalog, Supabase, or prior records.
 
@@ -20,3 +28,19 @@ research-pilot.html runs a synthetic fixed input only; no audio, no actual parti
 2. Use a separate cohort/protocol and access-controlled intake, not merely restoring anonymous INSERT to old table. Current RLS observed allows anon/authenticated insert with consent flag; this is not participant verification. Implement server-side one-time assignment validation, idempotency, range/version validation and restricted write; separate synthetic QA from actual data. Do not publish service secrets. Adult-controlled read access, retention and withdrawal procedure.
 3. Test on isolated non-production data store with explicitly synthetic data; verify server rejects invalid group, duplicate, missing consent, unapproved version and invalid scores. Test all arms including interruption and cancellation. No production writes until approved.
 4. Verify actual playback/recordings and submit flow on the teacher-approved deployment, then release link. Do not recruit using QA or old unverified link.
+
+---
+
+## Original file: `docs/PILOT21_AUTOSAVE_HANDOFF.md`
+
+[Original at pinned commit](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/0da243b76a8ffb4a0b147e60ad6818ef46056025/docs/PILOT21_AUTOSAVE_HANDOFF.md)
+
+# Pilot 2.1 consent-once and completion autosave
+2026-12-07. Owner reports teacher consultation and approval. Individual informed voluntary assent/consent and applicable parent permission still required; adult teacher controls invitations, storage and withdrawal. No real data collection activated in this change.
+
+- QA page: moved synthetic confirmation to beginning; no repeat checkbox at finish.
+- New participant page research-study.html: single informed opt-in, baseline before assignment, teacher-issued one-time invitation, V2 frozen 1,040-track pool guard, timer, self-reported completion/interruption, post scales; completion button sends automatically with no second consent. Declining opens non-research preview. No names, emails or health history. No persistent client storage or analytics added. A/B/C/D unchanged.
+- Core validates consent/version/scales and locks payload during retry. 18 JS assertions on mocked transport executed; concurrent submissions only call transport once. Not a browser or database end-to-end test.
+- api/research-pilot.js is closed unless HS_PILOT_ENABLED=true and server-only URL/key configured. It hashes invitations before service-only RPCs. SQL draft research/pilot21-intake-reviewed.sql creates separate tables, RLS, no anon/authenticated grants, invoker functions executable only by service_role, server-assigned arm and idempotent receipt. No SQL applied, no key added, no invitation issued. Existing 43 submissions untouched.
+- Before live activation: adult teacher reviews exact playlist/rights and age suitability, protocol, retention/access and withdrawal process; confirm no actual data in QA. Review SQL and apply to isolated test DB, test correct/invalid/expired tokens, no consent, duplicate, mismatched group, too-early completion, range checks, retries, and all four arms; confirm no anonymous read/write. Configure server secrets in Vercel only through adult-controlled settings, never chat/repository; seed cryptographically random individual invitations (hash stored, teacher retains codes privately), approve real deployment and enable intake. Timer is not verification of listening. Current draft does not store mood/goal/genre or chosen recording ID; decide with teacher whether minimal additional metadata is necessary for reproducibility before release.
+- Do not publish invitation codes or participant data in GitHub. No change to main, Work catalog, research algorithm or historic data. The participant page is a gated preview, not yet a link for recruiting students.

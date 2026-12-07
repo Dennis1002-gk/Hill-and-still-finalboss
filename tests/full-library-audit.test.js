@@ -32,7 +32,8 @@ const a2 = HSRecommender.recommendByCondition(songs, userB, 'A').map(x => x.soun
 assert.deepEqual(a1, a2, 'A must be invariant to user input');
 assert.equal(a1.length, 5);
 assert.equal(HSRecommender.recommendByCondition(songs, userA, 'B').length, previewSize);
-assert.equal(HSRecommender.recommendByCondition(songs, userA, 'C').length, previewSize);
+assert.ok(HSRecommender.recommendByCondition(songs, userA, 'C').length > 0);
+assert.ok(HSRecommender.recommendByCondition(songs, userA, 'C').length < previewSize);
 assert.equal(HSRecommender.recommendByCondition(songs, userA, 'D').length, 0);
 assert.notDeepEqual(
   HSRecommender.recommendByCondition(songs, userA, 'C').slice(0,5).map(x => x.sound.id),

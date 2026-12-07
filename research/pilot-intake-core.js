@@ -1,9 +1,9 @@
 /* Explicit consent once, immutable submission, no silent analytics. */
 function makeIntake(){
  "use strict";
- const protocol="hs-pilot-2.1",notice="hs-consent-2026-12-07-v1";
+ const protocol="hs-pilot-2.3",notice="hs-consent-2026-12-07-v1";
  const validScale=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
- function validate(p){return !!p&&p.protocol===protocol&&p.notice===notice&&p.consent===true&&typeof p.token==="string"&&/^[a-f0-9]{64}$/.test(p.token)&&["A","B","C","D"].includes(p.arm)&&validScale(p.preStress,0,10)&&validScale(p.postStress,0,10)&&validScale(p.preEnergy,1,5)&&validScale(p.postEnergy,1,5)&&validScale(p.goalAchievement,1,5)&&validScale(p.satisfaction,1,5)&&validScale(p.elapsedSeconds,120,3600)&&["completed","interrupted","not_listened"].includes(p.exposure)&&validScale(p.interruptions,0,100)&&p.algorithm==="2.0.0"&&p.catalog==="fb41016-1040";}
+ function validate(p){return !!p&&p.protocol===protocol&&p.notice===notice&&p.consent===true&&typeof p.token==="string"&&/^[a-f0-9]{64}$/.test(p.token)&&["A","B","C","D"].includes(p.arm)&&validScale(p.preStress,0,10)&&validScale(p.postStress,0,10)&&validScale(p.preEnergy,1,5)&&validScale(p.postEnergy,1,5)&&validScale(p.goalAchievement,1,5)&&validScale(p.satisfaction,1,5)&&validScale(p.elapsedSeconds,120,3600)&&["completed","interrupted","not_listened"].includes(p.exposure)&&validScale(p.interruptions,0,100)&&p.algorithm==="2.3.0"&&p.catalog==="fb41016-1040";}
  function createSender(transport){let state="idle",pending=null,receipt=null,lockedPayload=null;
   return {get state(){return state;},get receipt(){return receipt;},async finish(p){
    if(!validate(p))throw Error("Invalid session or consent");
