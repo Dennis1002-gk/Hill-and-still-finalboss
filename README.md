@@ -8,7 +8,7 @@
 
 STEMPETITION 2026–2027 · THPT FPT Quy Nhơn
 
-[**TRẢI NGHIỆM WEBSITE**](https://hillandstillfinalbosssiuu-d304fxshk-dennis1002-gk.vercel.app/) · [Thuật toán](#3-mô-hình-thuật-toán) · [Thực nghiệm](#5-mô-hình-thực-nghiệm) · [Minh chứng](#7-minh-chứng)
+[**TRẢI NGHIỆM WEBSITE**](https://hillandstillfinalbosssiuu-jvx1yflyl-dennis1002-gk.vercel.app/) · [Thuật toán](#3-mô-hình-thuật-toán) · [Thực nghiệm](#5-mô-hình-thực-nghiệm) · [Minh chứng](#7-minh-chứng)
 
 </div>
 
@@ -102,7 +102,7 @@ Mỗi thành phần có thang điểm 0–100. Đây là trọng số thiết k�
 
 **Ví dụ minh họa phép tính** (điểm giả định, không phải kết quả đo của một bài cụ thể): S = 70, G = 90, P = 80 → điểm phù hợp = 82,2/100.
 
-[Mã nguồn](ai/recommender.js) · [Đặc tả kỹ thuật V2](docs/ALGORITHM_SPEC_V2.md)
+[Mã nguồn](ai/recommender.js) · [Đặc tả kỹ thuật V2 (lịch sử)](docs/ALGORITHM_SPEC_V2.md)
 
 ### 3.2. Hai kho nhạc, hai mục đích
 
@@ -215,8 +215,8 @@ LightGBM V2 giảm MAE kiểm định chéo từ 0,6915 xuống 0,6637 (khoảng
 
 | Minh chứng | Đường dẫn |
 | --- | --- |
-| Website | [Trải nghiệm MAIN, DISCOVER, MY MUSIC](https://hillandstillfinalbosssiuu-d304fxshk-dennis1002-gk.vercel.app/) |
-| Thuật toán | [Mã nguồn V2](ai/recommender.js) · [Đặc tả](docs/ALGORITHM_SPEC_V2.md) |
+| Website | [Trải nghiệm MAIN, DISCOVER, MY MUSIC](https://hillandstillfinalbosssiuu-jvx1yflyl-dennis1002-gk.vercel.app/) |
+| Thuật toán | [Mã nguồn V2.2](ai/recommender.js) · [Trọng số mới](docs/ALGORITHM_WEIGHTS_V22.md) · [Đặc tả V2 lịch sử](docs/ALGORITHM_SPEC_V2.md) |
 | Nguồn dữ liệu | [Báo cáo kiểm chứng đặc trưng](docs/V3_FEATURE_COMPLETION_REPORT.md) · [Danh mục bản thu](data/v3/listening_editions_1524.csv) |
 | Trình phát | [Báo cáo kiểm thử và nguồn phát](docs/V3_PLAYBACK_HANDOFF.md) |
 | Học máy | [Script benchmark](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/4863f41743ff7cf9527e7ec4a84694a6199d670b/scripts/benchmark_deam_release1.py) · [Kết quả V1](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/4863f41743ff7cf9527e7ec4a84694a6199d670b/docs/results/deam_release1_benchmark.json) · [Kết quả V2](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/4863f41743ff7cf9527e7ec4a84694a6199d670b/docs/results/deam_tuning_v2.json) |
