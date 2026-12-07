@@ -1,192 +1,40 @@
-HS_ID,Title,Artist
-S025,Thiên Đàng,Wowy ft. JoliPoli
-S026,They Said,Suboi
-S027,Lose Yourself,Eminem
-S028,The Real Slim Shady,Eminem
-S029,N.Y. State of Mind,Nas
-S030,Alright,Kendrick Lamar
-S031,HUMBLE.,Kendrick Lamar
-S033,See You Again,Wiz Khalifa ft. Charlie Puth
-S037,Người Đàn Bà Hóa Đá,Bức Tường
-S039,Chờ Người Nơi Ấy,Ưng Hoàng Phúc
-S047,Numb,Linkin Park
-S051,The New World,Hoaprox
-S052,I Can't Find You,K-ICM
-S068,Kiss the Rain,Yiruma
-S069,River Flows in You,Yiruma
-S071,Experience,Ludovico Einaudi
-S074,Clair de Lune,Claude Debussy
-S075,Gymnopédie No. 1,Erik Satie
-S076,"Nocturne in E-flat Major, Op. 9 No. 2",Frédéric Chopin
-S077,Moonlight Sonata: I. Adagio sostenuto,Ludwig van Beethoven
-S078,Canon in D,Johann Pachelbel
-S079,Air on the G String,J.S. Bach
-S080,"Concerto No. 1 in E Major, BWV 1052: I. Allegro",J.S. Bach
-S081,Merry-Go-Round of Life,Joe Hisaishi
-S082,One Summer's Day,Joe Hisaishi
-S083,Summer,Joe Hisaishi
-S084,1/1,Brian Eno
-S085,An Ending (Ascent),Brian Eno
-S087,A Walk,Tycho
-S088,Rhubarb,Aphex Twin
-S089,First Breath After Coma,Explosions in the Sky
-S091,We Move Lightly,Dustin O'Halloran
-S098,Your Hand in Mine,Explosions in the Sky
-S100,"We Played Some Open Chords and Rejoiced, for the Earth Had Circled the Sun Yet Another Year",Godspeed You! Black Emperor
-S102,Hồng Nhan,Jack
-S105,Yêu Đơn Phương,OnlyC
-S106,Nơi Này Có Anh,Sơn Tùng M-TP
-S107,Buồn Của Anh,Đạt G ft. K-ICM & Masew
-S109,Vết Mưa,Hồng Nhung
-S110,Cho Em Gần Anh Thêm Chút Nữa,Hồ Ngọc Hà
-S111,Em Đã Thấy Anh Cô Đơn,Hương Tràm
-S112,Một Đêm Say,ERIK
-S113,Nụ Cười Người Ấy,John Kim
-S114,Cô Đơn Không Muốn Về Nhà,K-ICM ft. Ailee
-S115,Tháng Năm,Bùi Anh Tuấn
-S116,Đừng Như Thói Quen,JayKii & Sara Lưu
-S118,Anh Ơi Ở Lại,Chi Pu
-S119,Không Thể Cùng Nhau Suốt Kiếp,Hòa Minzy
-S121,Ngày Chưa Giông Bão,Bùi Lan Hương
-S122,Cuộc Gọi Cuối,Tuấn Hưng
-S123,Giấc Mơ Tuyết Trắng,Thủy Tiên
-S124,Anh Rồi Sẽ Khác,Hà Anh Tuấn
-S125,Hoang Mang,Trung Quân Idol
-S126,Hẹn Yêu,MONO
-S127,Sầu Tím Thiệp Hồng,Dương Triệu Vũ
-S128,Người Lạ Thoáng Qua,Đinh Tùng Huy
-S129,Xin Đừng Ra Đi,Soobin Hoàng Sơn
-S130,Hạ Còn Vương Nắng,Hòa Minzy
-S131,Thật Bất Ngờ,Trúc Nhân
-S132,Có Khi,Nguyễn Đình Vũ
-S133,Nắm Bàn Tay Anh,Noo Phước Thịnh
-S134,Yêu Một Người Vô Tâm,Bảo Anh
-S135,Ai Mang Cô Đơn Đi,K-ICM & APJ
-S136,Hơi Ấm Mùa Đông,Tăng Phúc ft. Quang Đăng
-S137,Chạm Khẽ Tim Anh Một Chút Thôi,Noo Phước Thịnh
-S138,Chạy Ngay Đi,Sơn Tùng M-TP
-S140,Cầu Hôn,Văn Mai Hương
-S141,Baby Baby,MONSTAR
-S142,Tết Đong Đầy,"Khoa Vũ, Kay Trần"
-S143,Vì Yêu Cứ Đâm Đầu,MIN
-S144,Tạm Biệt Nhé,Lynk Lee & Phúc Bằng
-S146,Yêu,MIN
-S147,Người Lạ Ơi,Karik & Orange
-S150,HongKong1,Nguyễn Trọng Tài & San Ji
-S151,Shape of You,Ed Sheeran
-S152,Hello,Adele
-S153,Bad Guy,Billie Eilish
-S154,Counting Stars,OneRepublic
-S155,Firework,Katy Perry
-S157,Rolling in the Deep,Adele
-S158,Can't Stop the Feeling,Justin Timberlake
-S159,Blinding Lights,The Weeknd
-S160,Uptown Funk,Mark Ronson ft. Bruno Mars
-S161,Say You Won't Let Go,James Arthur
-S162,Just the Way You Are,Bruno Mars
-S163,Let Her Go,Passenger
-S164,Demons,Imagine Dragons
-S165,Stressed Out,Twenty One Pilots
-S166,Sugar,Maroon 5
-S167,Memories,Maroon 5
-S168,Stay,Zedd ft. Alessia Cara
-S169,Circles,Post Malone
-S170,Sunflower,Post Malone ft. Swae Lee
-S175,Crazy in Love,Beyoncé ft. Jay-Z
-S176,Shallow,Lady Gaga & Bradley Cooper
-S177,Old Town Road,Lil Nas X ft. Billy Ray Cyrus
-S179,Havana,Camila Cabello
-S180,Closer,The Chainsmokers ft. Halsey
-S181,Stan,Eminem ft. Dido
-S183,Rap God,Eminem
-S185,Love.,Kendrick Lamar
-S186,God's Plan,Drake
-S187,Hotline Bling,Drake
-S188,In My Feelings,Drake
-S189,Bad and Boujee,Migos
-S190,Mask Off,Future
-S193,Juice,Lizzo
-S194,Stand by Me,Ben E. King
-S195,Fly Me to the Moon,Frank Sinatra
-S197,Let It Be,The Beatles
-S198,Imagine,John Lennon
-S199,Hotel California,Eagles
-S201,Từ Ngày Em Đến,Da LAB
-S203,Gác Lại Âu Lo,Da LAB ft. Miu Lê
-S205,Nước Mắt Em Lau Bằng Tình Yêu Mới,Da LAB ft. Tóc Tiên
-S206,Cứ Chill Thôi,"Chillies, Suni Hạ Linh & Rhymastic"
-S207,Mascara,Chillies
-S209,Nếu Ngày Mai Không Đến,Chillies
-S210,Sau Lời Từ Khước,Phan Mạnh Quỳnh
-S211,Từ Đó,Phan Mạnh Quỳnh
-S212,Khi Người Mình Yêu Khóc,Phan Mạnh Quỳnh
-S215,Đi Đu Đưa Đi,Bích Phương
-S216,Đố Anh Đoán Được,Bích Phương
-S217,Hết Thương Cạn Nhớ,Đức Phúc
-S219,Còn Gì Đau Hơn Chữ Đã Từng,Quân A.P
-S221,Có Hẹn Với Thanh Xuân,MONSTAR
-S222,Tình Yêu Chậm Trễ,MONSTAR
-S223,Chúng Ta Của Hiện Tại,Sơn Tùng M-TP
-S224,Muộn Rồi Mà Sao Còn,Sơn Tùng M-TP
-S225,Có Chắc Yêu Là Đây,Sơn Tùng M-TP
-S226,Hãy Trao Cho Anh,Sơn Tùng M-TP ft. Snoop Dogg
-S228,Đừng Làm Trái Tim Anh Đau,Sơn Tùng M-TP
-S229,Chắc Ai Đó Sẽ Về,Sơn Tùng M-TP
-S230,Em Của Ngày Hôm Qua,Sơn Tùng M-TP
-S232,Cắt Đôi Nỗi Sầu,Tăng Duy Tân
-S234,Ngây Thơ,Tăng Duy Tân & Phong Max
-S235,Dễ Đến Dễ Đi,Quang Hùng MasterD
-S236,Thủy Triều,Quang Hùng MasterD
-S237,Tình Đầu Quá Chén,Quang Hùng MasterD
-S239,Từng Quen,Wren Evans
-S240,vaicaunoicokhiennguoithaydoi,GREY D
-S242,Lời Tạm Biệt Chưa Nói,GREY D & Orange
-S244,Nến Và Hoa,Rhymastic
-S245,Mình Cùng Nhau Đóng Băng,Thùy Chi
-S246,Giữ Em Đi,Thùy Chi
-S247,Xe Đạp,Thùy Chi & M4U
-S249,Ngày Mai,Tóc Tiên
-S252,Bốn Chữ Lắm,Trúc Nhân & Trương Thảo Nhi
-S253,Phía Sau Một Cô Gái,Soobin Hoàng Sơn
-S254,Anh Đã Quen Với Cô Đơn,Soobin Hoàng Sơn
-S255,Xin Đừng Lặng Im,Soobin Hoàng Sơn
-S256,Tình Yêu Màu Nắng,Đoàn Thúy Trang ft. BigDaddy
-S258,Trên Tình Bạn Dưới Tình Yêu,MIN
-S259,Có Em Chờ,MIN ft. Mr A
-S260,Em Mới Là Người Yêu Anh,MIN
-S261,Đen Đá Không Đường,AMEE
-S263,Anh Đánh Rơi Người Yêu Này,Andiez ft. AMEE
-S264,Yêu Thì Yêu Không Yêu Thì Yêu,AMEE
-S266,Đâu Chỉ Riêng Em,Mỹ Tâm
-S267,Người Hãy Quên Em Đi,Mỹ Tâm
-S268,As It Was,Harry Styles
-S269,Watermelon Sugar,Harry Styles
-S270,Golden,Harry Styles
-S272,Cruel Summer,Taylor Swift
-S274,cardigan,Taylor Swift
-S276,Before You Go,Lewis Capaldi
-S277,lovely,Billie Eilish & Khalid
-S279,Happier Than Ever,Billie Eilish
-S284,vampire,Olivia Rodrigo
-S285,Levitating,Dua Lipa
-S286,Don't Start Now,Dua Lipa
-S287,New Rules,Dua Lipa
-S288,Dance the Night,Dua Lipa
-S289,STAY,The Kid LAROI & Justin Bieber
-S290,Peaches,Justin Bieber ft. Daniel Caesar & Giveon
-S291,Golden Hour,JVKE
-S292,Heat Waves,Glass Animals
-S294,Photograph,Ed Sheeran
-S295,Thinking Out Loud,Ed Sheeran
-S298,The Scientist,Coldplay
-S301,Bước Qua Nhau,Vũ.
-S302,Đôi Mươi,Hoàng Dũng
-S304,Shake It Off,Taylor Swift
-S305,Style,Taylor Swift
-S307,Easy On Me,Adele
-S308,Don't Stop Me Now,Queen
-S601,Flowers,Miley Cyrus
-S602,Ella Baila Sola,"Eslabon Armado, Peso Pluma"
-S603,Super Shy,NewJeans
-S604,Something in the Orange,Zach Bryan
-S605,Baby Don't Hurt Me,"David Guetta, Anne-Marie, Coi Leray"
+HS_ID,Title,Artist,review_status
+S025,Thiên Đàng,Wowy ft. JoliPoli,EDITION_OR_TITLE_ALIAS_UNCONFIRMED
+S026,They Said,Suboi,NO_CONFIRMED_SOURCE_FOUND
+S037,Người Đàn Bà Hóa Đá,Bức Tường,EDITION_OR_TITLE_ALIAS_UNCONFIRMED
+S039,Chờ Người Nơi Ấy,Ưng Hoàng Phúc,CANDIDATE_CREDIT_CONFLICT
+S052,I Can't Find You,K-ICM,NO_CONFIRMED_SOURCE_FOUND
+S074,Clair de Lune,Claude Debussy,PERFORMER_UNSPECIFIED
+S075,Gymnopédie No. 1,Erik Satie,PERFORMER_UNSPECIFIED
+S076,"Nocturne in E-flat Major, Op. 9 No. 2",Frédéric Chopin,PERFORMER_UNSPECIFIED
+S077,Moonlight Sonata: I. Adagio sostenuto,Ludwig van Beethoven,PERFORMER_UNSPECIFIED
+S078,Canon in D,Johann Pachelbel,PERFORMER_UNSPECIFIED
+S079,Air on the G String,J.S. Bach,PERFORMER_UNSPECIFIED
+S080,"Concerto No. 1 in E Major, BWV 1052: I. Allegro",J.S. Bach,PERFORMER_UNSPECIFIED
+S084,1/1,Brian Eno,EDITION_OR_TITLE_ALIAS_UNCONFIRMED
+S085,An Ending (Ascent),Brian Eno,EDITION_OR_TITLE_ALIAS_UNCONFIRMED
+S088,Rhubarb,Aphex Twin,EDITION_OR_TITLE_ALIAS_UNCONFIRMED
+S100,"We Played Some Open Chords and Rejoiced, for the Earth Had Circled the Sun Yet Another Year",Godspeed You! Black Emperor,CANDIDATE_CREDIT_CONFLICT
+S109,Vết Mưa,Hồng Nhung,CANDIDATE_CREDIT_CONFLICT
+S110,Cho Em Gần Anh Thêm Chút Nữa,Hồ Ngọc Hà,CANDIDATE_CREDIT_CONFLICT
+S111,Em Đã Thấy Anh Cô Đơn,Hương Tràm,NO_CONFIRMED_SOURCE_FOUND
+S112,Một Đêm Say,ERIK,CANDIDATE_CREDIT_CONFLICT
+S113,Nụ Cười Người Ấy,John Kim,NO_CONFIRMED_SOURCE_FOUND
+S114,Cô Đơn Không Muốn Về Nhà,K-ICM ft. Ailee,CANDIDATE_CREDIT_CONFLICT
+S115,Tháng Năm,Bùi Anh Tuấn,CANDIDATE_CREDIT_CONFLICT
+S122,Cuộc Gọi Cuối,Tuấn Hưng,CANDIDATE_CREDIT_CONFLICT
+S123,Giấc Mơ Tuyết Trắng,Thủy Tiên,CANDIDATE_CREDIT_CONFLICT
+S124,Anh Rồi Sẽ Khác,Hà Anh Tuấn,NO_CONFIRMED_SOURCE_FOUND
+S125,Hoang Mang,Trung Quân Idol,CANDIDATE_CREDIT_CONFLICT
+S126,Hẹn Yêu,MONO,NO_CONFIRMED_SOURCE_FOUND
+S127,Sầu Tím Thiệp Hồng,Dương Triệu Vũ,CANDIDATE_CREDIT_CONFLICT
+S128,Người Lạ Thoáng Qua,Đinh Tùng Huy,EDITION_OR_TITLE_ALIAS_UNCONFIRMED
+S129,Xin Đừng Ra Đi,Soobin Hoàng Sơn,NO_CONFIRMED_SOURCE_FOUND
+S130,Hạ Còn Vương Nắng,Hòa Minzy,CANDIDATE_CREDIT_CONFLICT
+S132,Có Khi,Nguyễn Đình Vũ,CANDIDATE_CREDIT_CONFLICT
+S133,Nắm Bàn Tay Anh,Noo Phước Thịnh,NO_CONFIRMED_SOURCE_FOUND
+S136,Hơi Ấm Mùa Đông,Tăng Phúc ft. Quang Đăng,NO_CONFIRMED_SOURCE_FOUND
+S142,Tết Đong Đầy,"Khoa Vũ, Kay Trần",CANDIDATE_CREDIT_CONFLICT
+S216,Đố Anh Đoán Được,Bích Phương,NO_CONFIRMED_SOURCE_FOUND
+S242,Lời Tạm Biệt Chưa Nói,GREY D & Orange,CANDIDATE_CREDIT_CONFLICT
+S247,Xe Đạp,Thùy Chi & M4U,CANDIDATE_CREDIT_CONFLICT
