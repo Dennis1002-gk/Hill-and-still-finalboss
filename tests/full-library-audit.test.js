@@ -1,4 +1,6 @@
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 global.window = global;
 global.localStorage = { getItem() { return null; }, setItem() {}, removeItem() {} };
 require('../ai/recommender.js');
@@ -64,5 +66,8 @@ const mapped = Object.keys(global.HS_PLAYBACK_LINKS).length;
 assert.equal(providerCounts.spotify + providerCounts.youtube - providerCounts.both, mapped);
 assert.ok(providerCounts.spotify >= 1203, 'legacy and staged Spotify links must be present');
 assert.ok(providerCounts.youtube >= 32, 'legacy and reviewed Vietnamese YouTube links must be present');
+const unresolvedIds = readFileSync(join(__dirname, '../data/v3/listening_unmapped.csv'), 'utf8')
+  .split('\n').slice(1).filter(Boolean).map(row => row.split(',')[0]);
+assert.deepEqual(unresolvedIds, [...trackIds].filter(id => !global.HS_PLAYBACK_LINKS[id]));
 console.log('PASS: 1,040 recommendation tracks, 1,516 listening tracks, and A/B/C/D behavior.');
 console.log({ ...providerCounts, mapped, searchOnly: listening.length - mapped });

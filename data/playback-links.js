@@ -1,5 +1,6 @@
 // Provider mappings. Spotify uses stored recording IDs; YouTube additions are documented in data/v3/listening_youtube_evidence.csv.
 // Embedding metadata and recording matches do not establish full playback.
+// Additional Spotify page checks are documented in data/v3/listening_spotify_evidence.csv.
 window.HS_PLAYBACK_LINKS = {
   "S309": {
     "spotify": "0kHgteR4TV4LO80wrasDSR"
@@ -1866,7 +1867,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "7GAaTpSoTWUTbP2Yxlt4Hd"
   },
   "S892": {
-    "spotify": "28cnXtME493VX9NOw9cIUh"
+    "spotify": "28cnXtME493VX9NOw9cIUh",
+    "youtube": "8AHCfZTRGiI"
   },
   "S893": {
     "spotify": "5ZduaRci3iNUiDfJbBfAaf"
@@ -1881,10 +1883,12 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "5YaskwnGDZFDRipaqzbwQx"
   },
   "S897": {
-    "spotify": "3ovjw5HZZv43SxTwApooCM"
+    "spotify": "3ovjw5HZZv43SxTwApooCM",
+    "youtube": "n4RjJKxsamQ"
   },
   "S898": {
-    "spotify": "0eu4C55hL6x29mmeAjytzC"
+    "spotify": "0eu4C55hL6x29mmeAjytzC",
+    "youtube": "8F2s8ivKXNY"
   },
   "S899": {
     "spotify": "7n2FZQsaLb7ZRfRPfEeIvr"
@@ -1893,7 +1897,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1oen3GpTcA486fTHaT7neg"
   },
   "S901": {
-    "spotify": "3lSOZb5rruEnFbe9xWELF6"
+    "spotify": "3lSOZb5rruEnFbe9xWELF6",
+    "youtube": "fsDZqNLBfNo"
   },
   "S902": {
     "spotify": "1Nr46gjiP50uPsz30gYhAd"
@@ -1905,7 +1910,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "3zHq9ouUJQFQRf3cm1rRLu"
   },
   "S905": {
-    "spotify": "0Cy7wt6IlRfBPHXXjmZbcP"
+    "spotify": "0Cy7wt6IlRfBPHXXjmZbcP",
+    "youtube": "AJtDXIazrMo"
   },
   "S906": {
     "spotify": "0Aqi7ArnBrGblW5T6p2jmD"
@@ -1914,7 +1920,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1v1oIWf2Xgh54kIWuKsDf6"
   },
   "S908": {
-    "spotify": "18uwL0vNUanqZH0ro2QcOP"
+    "spotify": "18uwL0vNUanqZH0ro2QcOP",
+    "youtube": "jO2viLEW-1A"
   },
   "S909": {
     "spotify": "3C0nOe05EIt1390bVABLyN"
@@ -1935,22 +1942,26 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "5SuOikwiRyPMVoIQDJUgSV"
   },
   "S915": {
-    "spotify": "6jGnykaS6TkWp15utXSAeI"
+    "spotify": "6jGnykaS6TkWp15utXSAeI",
+    "youtube": "lbjZPFBD6JU"
   },
   "S916": {
     "spotify": "2wrJq5XKLnmhRXHIAf9xBa"
   },
   "S917": {
-    "spotify": "1wb4P4F0sxAQ2KXrRvsx6n"
+    "spotify": "1wb4P4F0sxAQ2KXrRvsx6n",
+    "youtube": "KNZH-emehxA"
   },
   "S918": {
-    "spotify": "0ZUo4YjG4saFnEJhdWp9Bt"
+    "spotify": "0ZUo4YjG4saFnEJhdWp9Bt",
+    "youtube": "WaSy8yy-mr8"
   },
   "S919": {
     "spotify": "49X0LAl6faAusYq02PRAY6"
   },
   "S920": {
-    "spotify": "1MqzIgGsHP4cNjPboevsfq"
+    "spotify": "1MqzIgGsHP4cNjPboevsfq",
+    "youtube": "vtNJMAyeP0s"
   },
   "S921": {
     "spotify": "0z3bi63SNZ5ylyHOzb81Uq"
@@ -1999,7 +2010,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "2rOnSn2piaqLAlYjtfUBlY"
   },
   "S936": {
-    "spotify": "3B4etxytImrRKQgV3XHjnR"
+    "spotify": "3B4etxytImrRKQgV3XHjnR",
+    "youtube": "sQEgklEwhSo"
   },
   "S937": {
     "spotify": "27SdWb2rFzO6GWiYDBTD9j"
@@ -2328,72 +2340,13 @@ window.HS_PLAYBACK_LINKS = {
   "S293": {
     "youtube": "MYSVMgRr6pw"
   },
-  "S001": {
-    "youtube": "Zzn9-ATB9aU"
-  },
-  "S002": {
-    "youtube": "n6Pnzi6r9NU"
-  },
-  "S003": {
-    "youtube": "EUEUZDV-in0"
-  },
-  "S004": {
-    "youtube": "On81-1xvt8o"
-  },
-  "S006": {
-    "youtube": "Y29OrOVJUKs"
-  },
-  "S007": {
-    "youtube": "__kGJZ-kPno"
-  },
-  "S008": {
-    "youtube": "UCXao7aTDQM"
-  },
-  "S011": {
-    "youtube": "EYJimpsoE3g"
-  },
-  "S012": {
-    "youtube": "OpeqQ_G-Edk"
-  },
-  "S013": {
-    "youtube": "DcCISK3sCYg"
-  },
-  "S014": {
-    "youtube": "okz5RIZRT0U"
-  },
-  "S018": {
-    "youtube": "5e7e_KZINA4"
-  },
-  "S019": {
-    "youtube": "Ws-QlpSltr8"
-  },
-  "S020": {
-    "youtube": "UVbv-PJXm14"
-  },
-  "S021": {
-    "youtube": "KKc_RMln5UY"
-  },
-  "S022": {
-    "youtube": "LSMDNL4n0kM"
-  },
-  "S023": {
-    "youtube": "ddaEtFOsFeM"
-  },
-  "S024": {
-    "youtube": "vTJdVE_gjI0"
-  },
-  "S036": {
-    "youtube": "IMWGj1wr8_A"
-  },
-  "S101": {
-    "youtube": "Llw9Q6akRo4"
-  },
   "S1041": {
     "spotify": "4RCWB3V8V0dignt99LZ8vH",
     "youtube": "h_m-BjrxmgI"
   },
   "S1042": {
-    "spotify": "44AyOl4qVkzS48vBsbNXaC"
+    "spotify": "44AyOl4qVkzS48vBsbNXaC",
+    "youtube": "vGJTaP6anOU"
   },
   "S1043": {
     "spotify": "2NXYLpZdCZ6qaqZlaMpDMd"
@@ -2417,7 +2370,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "0RmVOYcLjUN0ZHTLmRxIf8"
   },
   "S1050": {
-    "spotify": "6f3Slt0GbA2bPZlz0aIFXN"
+    "spotify": "6f3Slt0GbA2bPZlz0aIFXN",
+    "youtube": "nCg3ufihKyU"
   },
   "S1051": {
     "spotify": "6ft4hAq6yde8jPZY2i5zLr"
@@ -2456,7 +2410,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "2prnn41CblB8B4yWACDljP"
   },
   "S1063": {
-    "spotify": "2P4OICZRVAQcYAV2JReRfj"
+    "spotify": "2P4OICZRVAQcYAV2JReRfj",
+    "youtube": "cHHLHGNpCSA"
   },
   "S1064": {
     "spotify": "4cG7HUWYHBV6R6tHn1gxrl"
@@ -2555,7 +2510,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "5OLfObog5za3O71jQgZFsB"
   },
   "S1096": {
-    "spotify": "3IqcBL5yjJK3ri0TGaL3MC"
+    "spotify": "3IqcBL5yjJK3ri0TGaL3MC",
+    "youtube": "mtoeTzYKyaQ"
   },
   "S1097": {
     "spotify": "4xlpJ99yL9xYQtzG6c3hwk"
@@ -2654,7 +2610,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "3zksbXteOCeSusJ5Xltr3t"
   },
   "S1129": {
-    "spotify": "01TyFEZu6mHbffsVfxgrFn"
+    "spotify": "01TyFEZu6mHbffsVfxgrFn",
+    "youtube": "OZRYzH0Q0pU"
   },
   "S1130": {
     "spotify": "0wr1v0WSbEnmOm0B22yYHz"
@@ -2666,10 +2623,12 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "0I1eFRytp4XRhLCjT6tZm7"
   },
   "S1133": {
-    "spotify": "0NdTUS4UiNYCNn5FgVqKQY"
+    "spotify": "0NdTUS4UiNYCNn5FgVqKQY",
+    "youtube": "H8tLS_NOWLs"
   },
   "S1134": {
-    "spotify": "0kYMwaQWABTkFff8AZjmYI"
+    "spotify": "0kYMwaQWABTkFff8AZjmYI",
+    "youtube": "v8ZAVruZ63M"
   },
   "S1135": {
     "spotify": "0MnTkIEP4zZN1IUSu8MvIz"
@@ -2693,7 +2652,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "4sNG6zQBmtq7M8aeeKJRMQ"
   },
   "S1142": {
-    "spotify": "3pANfZVFdtuVnJsE6xa5Ox"
+    "spotify": "3pANfZVFdtuVnJsE6xa5Ox",
+    "youtube": "AGCL3icu9dk"
   },
   "S1143": {
     "spotify": "0zMAvsQmaQ4DGsmXtKixpn"
@@ -2744,7 +2704,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "3sslYZcFKtUvIEWN9lADgr"
   },
   "S1159": {
-    "spotify": "2IVsRhKrx8hlQBOWy4qebo"
+    "spotify": "2IVsRhKrx8hlQBOWy4qebo",
+    "youtube": "DPn1jwz3Wqk"
   },
   "S1160": {
     "spotify": "2fGRJzoiYJYAzlQAyBONMb"
@@ -2771,7 +2732,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "1170VohRSx6GwE6QDCHPPH"
   },
   "S1168": {
-    "spotify": "3DamFFqW32WihKkTVlwTYQ"
+    "spotify": "3DamFFqW32WihKkTVlwTYQ",
+    "youtube": "psuRGfAaju4"
   },
   "S1169": {
     "spotify": "6UFivO2zqqPFPoQYsEMuCc"
@@ -2795,7 +2757,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "7vNl93pqG0xXo4HE2jpj2S"
   },
   "S1176": {
-    "spotify": "3aauaXWRgwCMoykMbI0Jq1"
+    "spotify": "3aauaXWRgwCMoykMbI0Jq1",
+    "youtube": "i_WTHkBuqbg"
   },
   "S1177": {
     "spotify": "4qbEaaJ29p32GI8EWQmm6R"
@@ -3884,5 +3847,311 @@ window.HS_PLAYBACK_LINKS = {
   "S1516": {
     "spotify": "5lN1EH25gdiqT1SFALMAq1",
     "youtube": "6yCIDkFI7ew"
+  },
+  "S001": {
+    "youtube": "Zzn9-ATB9aU"
+  },
+  "S002": {
+    "youtube": "n6Pnzi6r9NU"
+  },
+  "S003": {
+    "youtube": "EUEUZDV-in0"
+  },
+  "S004": {
+    "youtube": "On81-1xvt8o"
+  },
+  "S006": {
+    "youtube": "Y29OrOVJUKs"
+  },
+  "S007": {
+    "youtube": "__kGJZ-kPno"
+  },
+  "S008": {
+    "youtube": "UCXao7aTDQM"
+  },
+  "S011": {
+    "youtube": "EYJimpsoE3g"
+  },
+  "S012": {
+    "youtube": "OpeqQ_G-Edk"
+  },
+  "S013": {
+    "youtube": "DcCISK3sCYg"
+  },
+  "S014": {
+    "youtube": "okz5RIZRT0U"
+  },
+  "S018": {
+    "youtube": "5e7e_KZINA4"
+  },
+  "S019": {
+    "youtube": "Ws-QlpSltr8"
+  },
+  "S020": {
+    "youtube": "UVbv-PJXm14"
+  },
+  "S021": {
+    "youtube": "KKc_RMln5UY"
+  },
+  "S022": {
+    "youtube": "LSMDNL4n0kM"
+  },
+  "S023": {
+    "youtube": "ddaEtFOsFeM"
+  },
+  "S024": {
+    "youtube": "vTJdVE_gjI0"
+  },
+  "S036": {
+    "youtube": "IMWGj1wr8_A"
+  },
+  "S101": {
+    "youtube": "Llw9Q6akRo4"
+  },
+  "S005": {
+    "youtube": "wHF3Jv6Gk2o"
+  },
+  "S010": {
+    "youtube": "Y7nkqZvQcBQ"
+  },
+  "S015": {
+    "youtube": "TD7hBpbF83s"
+  },
+  "S016": {
+    "youtube": "2Vv-BfVoq4g"
+  },
+  "S017": {
+    "youtube": "m_IhEz2sxDw"
+  },
+  "S034": {
+    "youtube": "K2JCYeZA92M"
+  },
+  "S035": {
+    "youtube": "YHyaDL-Zn10"
+  },
+  "S038": {
+    "youtube": "JQwLF3fsGY0"
+  },
+  "S041": {
+    "youtube": "Soa3gO7tL-c"
+  },
+  "S042": {
+    "youtube": "0J2QdDbelmY"
+  },
+  "S043": {
+    "youtube": "bpOSxM0rNPM"
+  },
+  "S044": {
+    "youtube": "yKNxeF4KMsY"
+  },
+  "S032": {
+    "spotify": "2xLMifQCjDGFmkHkpNLD9h"
+  },
+  "S045": {
+    "spotify": "1mea3bSkSGXuIRvnydlB5b"
+  },
+  "S060": {
+    "spotify": "4kJWtxDDNb9oAk3h7sX3N4"
+  },
+  "S061": {
+    "spotify": "6dfXwa0dI1sBm4CIePuOYM"
+  },
+  "S070": {
+    "spotify": "3weNRklVDqb4Rr5MhKBR3D"
+  },
+  "S072": {
+    "spotify": "0Dkibk70FDp6t7eOZNemNQ"
+  },
+  "S073": {
+    "spotify": "14rZjW3RioG7WesZhYESso"
+  },
+  "S086": {
+    "spotify": "6kkwzB6hXLIONkEk9JciA6"
+  },
+  "S090": {
+    "spotify": "5626KdflSKfeDK7RJQfSrE"
+  },
+  "S092": {
+    "spotify": "6Xajr512QEGAZ20bqAWkyT"
+  },
+  "S093": {
+    "spotify": "5RqKo9P4DLA0bVyY70cWkr"
+  },
+  "S094": {
+    "spotify": "25zykbJGBYXYjnq5VyhO3N"
+  },
+  "S095": {
+    "spotify": "6wMTeVootJ8RdCLNOZy5Km"
+  },
+  "S096": {
+    "spotify": "2MZSXhq4XDJWu6coGoXX1V"
+  },
+  "S097": {
+    "spotify": "4wajJ1o7jWIg62YqpkHC7S"
+  },
+  "S099": {
+    "spotify": "4Y2W4zKa3q72ztbkA0r8Va"
+  },
+  "S103": {
+    "spotify": "7oX6qKTnKeVG6iT0qG1i29"
+  },
+  "S104": {
+    "spotify": "2IRMoSVwaDxBw0huQabuKY"
+  },
+  "S108": {
+    "spotify": "2bxZcLEdwoyzrlm39Uqtmd"
+  },
+  "S117": {
+    "spotify": "5wOpabdhyumRX782o8J4rS"
+  },
+  "S120": {
+    "spotify": "6qtrL9Np30qyQpy1Od4AmG"
+  },
+  "S139": {
+    "spotify": "5vODf231esazyTFBRN6Tdc"
+  },
+  "S145": {
+    "spotify": "0UteIV1FFEZ2OS4ZpWaVc2"
+  },
+  "S148": {
+    "spotify": "7lcMYc7wmSNnSR2AKAE6h2"
+  },
+  "S149": {
+    "spotify": "1ZrADntHAYV84R2y1Op3Eg"
+  },
+  "S156": {
+    "spotify": "6F5c58TMEs1byxUstkzVeM"
+  },
+  "S171": {
+    "spotify": "50kpGaPAhYJ3sGmk6vplg0"
+  },
+  "S172": {
+    "spotify": "273dCMFseLcVsoSWx59IoE"
+  },
+  "S173": {
+    "spotify": "1u8c2t2Cy7UBoG4ArRcF5g"
+  },
+  "S174": {
+    "spotify": "2dLLR6qlu5UJ5gk0dKz0h3"
+  },
+  "S178": {
+    "spotify": "3U4isOIWM3VvDubwSI3y7a"
+  },
+  "S182": {
+    "spotify": "7Ie9W94M7OjPoZVV216Xus"
+  },
+  "S184": {
+    "spotify": "6HZILIRieu8S0iqY8kIKhj"
+  },
+  "S191": {
+    "spotify": "0nbXyq5TXYPCO7pr3N8S4I"
+  },
+  "S192": {
+    "spotify": "1OmcAT5Y8eg5bUPv9qJT4R"
+  },
+  "S196": {
+    "spotify": "1k1Bqnv2R0uJXQN4u6LKYt"
+  },
+  "S200": {
+    "spotify": "3z8h0TU7ReDPLIbEnYhWZb"
+  },
+  "S202": {
+    "spotify": "3b34161QoxLwsqhWSPy9i5"
+  },
+  "S204": {
+    "spotify": "1MiJk3dXC5jzhvLFP0dUM7"
+  },
+  "S208": {
+    "spotify": "1503Da6qbgNifRnRwIjtZe"
+  },
+  "S213": {
+    "spotify": "7oBUoEbCDF748UkHnLusUB"
+  },
+  "S214": {
+    "spotify": "16YX7SfThwFHdSYYWO6VaL"
+  },
+  "S218": {
+    "spotify": "2lW1OBxXD3QbRw1LpodvoA"
+  },
+  "S220": {
+    "spotify": "2vi7mKwVAYDM4OkiTOn8Ng"
+  },
+  "S227": {
+    "spotify": "6HGOxrNik4iPurqStawTFQ"
+  },
+  "S231": {
+    "spotify": "0Cy7uOfTjJrmHkNEPBBZxf"
+  },
+  "S233": {
+    "spotify": "1jtrGtWxnZUeKtSN4Xxh1e"
+  },
+  "S238": {
+    "spotify": "45Mswno1F7FoZkcmQkp7fi"
+  },
+  "S241": {
+    "spotify": "7bFFUPBiF15n8m8RziqS4o"
+  },
+  "S243": {
+    "spotify": "5U30iZBlmxkpHqzb1OSnBS"
+  },
+  "S248": {
+    "spotify": "7AD5F85waSb3yZxZxEXhJM"
+  },
+  "S250": {
+    "spotify": "3um9XWTQKYoNUgwkywCRJ8"
+  },
+  "S251": {
+    "spotify": "04bm7NsIhRfTlLGDoKMEw8"
+  },
+  "S257": {
+    "spotify": "4tjWbnuqRtd1VIdPqiSSkn"
+  },
+  "S262": {
+    "spotify": "0vB6E5gTZtnpodQCCW29JN"
+  },
+  "S265": {
+    "spotify": "2PspjfdPnw78FIkUypoluk"
+  },
+  "S271": {
+    "spotify": "0V3wPSX9ygBnCm8psDIegu"
+  },
+  "S273": {
+    "spotify": "1D4PL9B8gOg78jiHg3FvBb"
+  },
+  "S275": {
+    "spotify": "7qEHsqek33rTcFNT9PFqLf"
+  },
+  "S278": {
+    "spotify": "3ZCTVFBt2Brf31RLEnCkWJ"
+  },
+  "S280": {
+    "spotify": "7hDVYcQq6MxkdJGweuCtl9"
+  },
+  "S281": {
+    "spotify": "5wANPM4fQCJwkGd4rN57mH"
+  },
+  "S282": {
+    "spotify": "4ZtFanR9U6ndgddUvNcjcG"
+  },
+  "S283": {
+    "spotify": "5CZ40GBx1sQ9agT82CLQCT"
+  },
+  "S296": {
+    "spotify": "1euRAecw6xEwkt6lPXMbFP"
+  },
+  "S297": {
+    "spotify": "7LVHVU3tWfcxj5aiPFEW4Q"
+  },
+  "S299": {
+    "spotify": "0BCPKOYdS2jbQ8iyB56Zns"
+  },
+  "S300": {
+    "spotify": "0FDzzruyVECATHXKHFs9eJ"
+  },
+  "S303": {
+    "spotify": "3A66xi3aLPuqAFvkRNrpry"
+  },
+  "S306": {
+    "spotify": "55h7vJchibLdUkxdlX3fK7"
   }
 };

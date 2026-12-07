@@ -33,11 +33,8 @@ Support listening to the exact recommended recording directly on the website, pr
 ## Next handoff
 Each agent should append a dated entry (agent, branch, commit/PR, completed work, verification, unresolved issues, next task) or add a separate dated handoff file on its own branch and link it here through a reviewed change. Read relevant branches/PRs rather than assuming this file automatically updates. No continuous inter-agent messaging is implied.
 
-### 2026-12-07 — Work/Codex · `codex/full-catalog-listening`
+### 2026-12-07 — Listening integration handoff
 
-- Added a searchable, paginated listening library under **My Music** for all 1,516 catalog entries. The recommendation pool remains the original 1,040-track preview.
-- 1,224 tracks have a provider ID (1,203 Spotify, 233 YouTube, 212 both). The 476 newly exposed Spotify IDs come from the identifier already attached to each staged recording. These are historical pointers and may deliver previews or fail in a given region.
-- Checked 264 unique YouTube IDs through provider oEmbed against prior audit branch `29091f1`. Of those, 238 returned metadata, 2 returned HTTP errors and 24 timed out or had transport errors. Accepted 204 additions after checking publisher, title and edition evidence, using stored Spotify pair evidence for 184 and artist/publisher review for 20. See [YouTube evidence](data/v3/listening_youtube_evidence.csv). oEmbed does not attest that a song starts or completes in a browser.
-- [292 unresolved tracks](data/v3/listening_unmapped.csv) keep exact-title/artist search links. Preserve these tracks and avoid selecting a different edition to fill a gap.
-- Chat handoff: use the unresolved list to independently look up official releases, starting with Vietnamese titles. Return `HS_ID`, watch link, title, publisher and version evidence in a separate audit-only PR. Continue metadata/model work on the research branch. Leave playback and generated website catalog files to Work.
-- Node catalog and recommender suites and the nine existing Python tests passed. Full playback, duration and regional availability are still unverified per track.
+- Work branch `codex/full-catalog-listening`, [draft PR #14](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/pull/14), initial commit `5eb47db164ba7d38d5f0ae148181f6155f38ed2e`.
+- [Preview](https://hillandstillfinalbosssiuu-6ql8olqr3-dennis1002-gk.vercel.app/) → **My Music** → **Thư viện nghe nhạc**. 1,516 entries, 1,224 initially mapped, with actual playback still unverified per track.
+- Chat: use the [unmapped queue](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/codex/full-catalog-listening/data/v3/listening_unmapped.csv) for independent official-source verification. Put evidence in a separate audit PR and leave player/catalog files to Work. Follow the [Work log](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/codex/full-catalog-listening/docs/V3_PLAYBACK_HANDOFF.md) for the latest counts.
