@@ -4666,5 +4666,26 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S140": {
     "youtube": "kJAOuy8y4cE"
+  },
+  "S084": {
+    "youtube": "fcwNdkqDJys"
+  },
+  "S085": {
+    "youtube": "OlaTeXX3uH8"
+  },
+  "S088": {
+    "youtube": "BiGMDCV3VbU"
+  },
+  "S128": {
+    "youtube": "O6CBBcaIcm4"
+  },
+  "S216": {
+    "youtube": "9yNEi6WBVFk"
+  },
+  "S242": {
+    "youtube": "rTBisJn155Q"
+  },
+  "S025": {
+    "spotify": "0b3N9S5FHJ4h9k7IsKDVSy"
   }
 };
