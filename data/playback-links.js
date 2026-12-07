@@ -1,4 +1,5 @@
-// Historical source ID matches; availability and embedding not live-tested. See data/v3 audit files.
+// Historical source ID matches; availability and embedding not live-tested.
+// Official Hozier channel matches added 2026-12-07: S293, S566, S580.
 window.HS_PLAYBACK_LINKS = {
   "S309": {
     "spotify": "0kHgteR4TV4LO80wrasDSR"
@@ -789,7 +790,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "4PwWESSlTwzvw9B7bmtTLS"
   },
   "S566": {
-    "spotify": "5TgEJ62DOzBpGxZ7WRsrqb"
+    "spotify": "5TgEJ62DOzBpGxZ7WRsrqb",
+    "youtube": "ag_szgUZPyU"
   },
   "S567": {
     "spotify": "2nYeyMeqYDiFSYYtl2BWD6"
@@ -831,7 +833,8 @@ window.HS_PLAYBACK_LINKS = {
     "spotify": "0tMSssfxAL2oV8Vri0mFHE"
   },
   "S580": {
-    "spotify": "37zuIvk4KBkAxxLJsxJaHq"
+    "spotify": "37zuIvk4KBkAxxLJsxJaHq",
+    "youtube": "fsu5ZZwzFyk"
   },
   "S581": {
     "spotify": "5KqldkCunQ2rWxruMEtGh0"
@@ -2206,5 +2209,8 @@ window.HS_PLAYBACK_LINKS = {
   },
   "S1040": {
     "spotify": "7xfSCgVOkQJhVxnqzepATH"
+  },
+  "S293": {
+    "youtube": "MYSVMgRr6pw"
   }
 };
