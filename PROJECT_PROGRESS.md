@@ -90,3 +90,6 @@ Applies to BOTH Chat and Work/Codex on every resumed task:
 
 ### 2026-12-07 — Judge-facing GitHub landing page
 - Owner clarified cleanup is for judging/demo. Updated README on PR #18 branch `chat/repository-cleanup-v1` at `e602d83ae4a2a1b016c2a33716c5b40e74bde67b`: Vietnamese project overview, demo link, Mermaid method flow, A/B/C/D, exact V2 weights, aggregate catalog and historical submission counts, DEAM benchmark limitations, direct evidence links and collapsible technical appendix. No individual data added. Main/default branch and website runtime unchanged; judge entry is https://github.com/Dennis1002-gk/Hill-and-still-finalboss/tree/chat/repository-cleanup-v1 . Do not present gated intake as live.
+
+### 2026-12-07 — Chat: visual judge README revision
+- Updated PR #18 `chat/repository-cleanup-v1` README at `d67e32d131c6f029a9834a7982724befc756cf37`: Vietnamese introduction, research question, five Mermaid diagrams (website flow, weighted V2 algorithm, separate catalogs, DEAM training/test, A/B/C/D), worked hypothetical example 81.5/100, dated evidence and technical appendix. Checked relative links against commit tree and arithmetic. Mermaid rendering not browser-tested. No runtime or data changes, main unchanged; research intake still closed.
