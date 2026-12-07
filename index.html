@@ -68,7 +68,7 @@
           <h1>Every feeling<br>has its <em>own rhythm.</em></h1>
           <p class="hero-lead">Có những lúc ta khó gọi tên cảm xúc của mình. HILL AND STILL giúp bạn khám phá những gợi ý âm nhạc dựa trên trạng thái hiện tại, mục tiêu cảm xúc và sở thích cá nhân.</p>
           <button class="primary" data-go="discover" type="button">Bắt đầu khám phá <span aria-hidden="true">↗</span></button>
-          <p class="micro-note">Không chẩn đoán · Không điều trị · Không phát nhạc trực tiếp</p>
+          <p class="micro-note">Không chẩn đoán · Không điều trị</p>
         </div>
         <div class="hero-visual">
           <div class="hero-art" aria-label="Phong cảnh theo cảm xúc">
@@ -223,6 +223,18 @@
         <div id="myLibrary" class="playlist library-list"><p class="empty-library">Bạn chưa lưu bài hát nào. Hãy khám phá Top 5 và lưu bài hát bạn muốn giữ lại.</p></div>
         <p class="disclaimer">Bộ sưu tập chỉ lưu trên trình duyệt hiện tại; không đồng bộ lên Supabase.</p>
       </section>
+      <section class="panel settings-panel">
+        <div class="panel-heading"><div><h2>Thư viện nghe nhạc</h2></div></div>
+        <label class="search-label" for="listeningSearch">Tìm bài hát hoặc nghệ sĩ
+          <input id="listeningSearch" type="search" placeholder="Nhập tên bài hát hoặc nghệ sĩ…">
+        </label>
+        <p id="listeningCount" class="status-line" role="status"></p>
+        <div id="listeningTracks" class="playlist library-list"></div>
+        <div class="listening-pagination">
+          <button id="listeningPrev" class="secondary" type="button" disabled>Trang trước</button>
+          <button id="listeningNext" class="secondary" type="button" disabled>Trang sau</button>
+        </div>
+      </section>
     </section>
 
     <section class="main-view" id="view-settings" data-view="settings">
@@ -243,6 +255,7 @@
   <script src="ai/recommender.js"></script>
   <!-- Isolated preview: no Supabase configuration loaded. -->
   <script src="data/playback-links.js"></script>
+  <script src="data/listening-catalog.js"></script>
   <script src="playback.js"></script>
   <script src="app.js"></script>
 

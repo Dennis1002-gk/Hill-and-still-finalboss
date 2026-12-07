@@ -61,7 +61,10 @@
     document.querySelectorAll('.nav-tab').forEach((button) => {
       button.classList.toggle('active', button.dataset.tab === name);
     });
-    if (name === 'mymusic') renderLibrary();
+    if (name === 'mymusic') {
+      renderLibrary();
+      renderListeningCatalog();
+    }
     window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   document.querySelectorAll('.nav-tab').forEach((button) => {
@@ -198,6 +201,64 @@
     });
     return button;
   }
+
+  const listeningPageSize = 24;
+  let listeningPage = 0;
+  const listeningCatalog = (window.HS_LISTENING_CATALOG || []).map(([id, title, artist]) => ({
+    id, title, artist, search: normalize(title + ' ' + artist)
+  }));
+
+  function renderListeningCatalog() {
+    const host = $('listeningTracks');
+    const terms = normalize($('listeningSearch').value).split(' ').filter(Boolean);
+    const matches = listeningCatalog.filter(track => terms.every(term => track.search.includes(term)));
+    const offset = listeningPage * listeningPageSize;
+    const pageCount = Math.ceil(matches.length / listeningPageSize);
+    $('listeningCount').textContent = pageCount
+      ? `${matches.length} bài · Trang ${listeningPage + 1}/${pageCount}`
+      : 'Không tìm thấy bài hát.';
+    $('listeningPrev').disabled = listeningPage === 0;
+    $('listeningNext').disabled = listeningPage + 1 >= pageCount;
+
+    if (host.querySelector('.hs-playback')) window.HSPlayback?.stop();
+    const cards = matches.slice(offset, offset + listeningPageSize).map(track => {
+      const card = document.createElement('article');
+      card.className = 'catalog-track listening-track';
+      const details = document.createElement('div');
+      details.className = 'track-info';
+      const title = document.createElement('strong');
+      title.textContent = track.title;
+      const artist = document.createElement('div');
+      artist.className = 'artist';
+      artist.textContent = track.artist;
+      details.append(title, artist);
+      const actions = document.createElement('div');
+      actions.className = 'track-actions';
+      const button = makeListenButton(track, card);
+      const sources = window.HS_PLAYBACK_LINKS?.[track.id];
+      if (!sources?.youtube && !sources?.spotify) button.textContent = 'Tìm nguồn nghe';
+      actions.append(button);
+      card.append(details, actions);
+      return card;
+    });
+    host.replaceChildren(...cards);
+  }
+
+  $('listeningSearch').addEventListener('input', () => {
+    listeningPage = 0;
+    renderListeningCatalog();
+  });
+  $('listeningPrev').addEventListener('click', () => {
+    if (listeningPage === 0) return;
+    listeningPage -= 1;
+    renderListeningCatalog();
+    $('listeningCount').scrollIntoView({block: 'nearest'});
+  });
+  $('listeningNext').addEventListener('click', () => {
+    listeningPage += 1;
+    renderListeningCatalog();
+    $('listeningCount').scrollIntoView({block: 'nearest'});
+  });
 
   function renderLibrary() {
     const host = $('myLibrary');
