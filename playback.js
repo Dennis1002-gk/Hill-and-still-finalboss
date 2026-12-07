@@ -48,9 +48,11 @@
         iframe.src = 'https://www.youtube-nocookie.com/embed/' + yt;
         iframe.style.aspectRatio = '16/9';
         iframe.style.minHeight = '200px';
+        notice.textContent = 'YouTube có thể phát toàn bài nếu video cho phép nhúng. Có thể có quảng cáo hoặc giới hạn vùng; bản thu chưa được kiểm tra phát trực tiếp.';
       } else if (provider === 'Spotify' && sp) {
         iframe.src = 'https://open.spotify.com/embed/track/' + sp;
         iframe.height = '152';
+        notice.textContent = 'Nếu Spotify chỉ phát Preview, hãy đăng nhập Spotify và kiểm tra trình duyệt cho phép phát nội dung được bảo vệ. ' + (yt ? 'Bạn cũng có thể chọn Nghe bằng YouTube.' : 'Bạn có thể mở đúng bài trên Spotify hoặc tìm trên YouTube.') + ' Thời lượng phát phụ thuộc nền tảng; chưa được kiểm chứng.';
       } else return;
       frameHost.append(iframe);
     }
