@@ -137,7 +137,7 @@ flowchart TD
     E --> F
     F --> G["MAE · RMSE · R²"]
     C --> I["Tối ưu LightGBM V2<br/>Chỉ trên tập huấn luyện"]
-    I -.-> J["Kiểm định ngoài DEAM<br/>Chưa thực hiện"]
+    I -.-> J["Kiểm định ngoài DEAM của V1/V2<br/>Chưa hoàn tất"]
     classDef input fill:#e7f3ef,stroke:#367a68,color:#173d33;
     classDef model fill:#e9e5fa,stroke:#7561ae,color:#302653;
     classDef output fill:#fdf0d9,stroke:#b68b42,color:#654415;
@@ -149,6 +149,8 @@ flowchart TD
 ```
 
 Mô hình học máy là mô-đun nghiên cứu độc lập, chưa tích hợp vào V2 hoặc dự đoán cho toàn bộ thư viện HILL AND STILL. Dự đoán sắc thái của nhạc không đồng nghĩa với dự đoán thay đổi cảm xúc của người nghe.
+
+**Minh chứng bổ sung:** các mô hình HS-MER trước đây đã có đánh giá thăm dò trên MERP. Kết quả được tính lại từ bảng dự đoán lưu trữ, gồm 149 đoạn từ 43 bản thu và 3.463 cặp thời điểm từ 50 bản thu. Đây không phải kiểm định độc lập của hai mô hình 520 đặc trưng hiện tại; độ tương thích nhãn và độc lập bản thu còn cần xác minh. [Báo cáo đối chiếu MERP](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/1216e95182e06d79888fd8955130f942f4bf9c4f/docs/results/MERP_ARCHIVE_AUDIT.md).
 
 ## 5. Mô hình thực nghiệm
 
