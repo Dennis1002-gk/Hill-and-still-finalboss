@@ -68,7 +68,7 @@
           <h1>Every feeling<br>has its <em>own rhythm.</em></h1>
           <p class="hero-lead">Có những lúc ta khó gọi tên cảm xúc của mình. HILL AND STILL giúp bạn khám phá những gợi ý âm nhạc dựa trên trạng thái hiện tại, mục tiêu cảm xúc và sở thích cá nhân.</p>
           <button class="primary" data-go="discover" type="button">Bắt đầu khám phá <span aria-hidden="true">↗</span></button>
-          <p class="micro-note">Không chẩn đoán · Không điều trị · Không phát nhạc trực tiếp</p>
+          <p class="micro-note">Không chẩn đoán · Không điều trị · Có thể mở trình phát bên thứ ba</p>
         </div>
         <div class="hero-visual">
           <div class="hero-art" aria-label="Phong cảnh theo cảm xúc">
@@ -176,7 +176,7 @@
       <section class="panel results-panel hidden" id="d-top5">
         <div class="panel-heading"><div><span class="step-number">02</span><div><p class="section-kicker">MATCHED TO YOUR INPUT</p><h2>Top 5 recommendations</h2></div></div><span class="pill" id="resultHint">Chưa tạo gợi ý</span></div>
         <p class="section-copy">Danh sách được xếp hạng theo quy tắc thuật toán. Điểm tương thích không phải xác suất hay cam kết về thay đổi cảm xúc.</p>
-        <p class="section-copy">Bạn có thể tìm và nghe bài hát trên nền tảng nhạc quen thuộc, sau đó quay lại đánh giá. Không giới hạn thời gian.</p>
+        <p class="section-copy">Chọn “Nghe nhạc” để mở trình phát khi có mã bản thu, hoặc tìm bài trên YouTube hay Spotify. Bạn có thể chuyển đến đánh giá khi sẵn sàng.</p>
         <div id="playlist" class="playlist"></div>
         <div class="result-actions"><button id="refreshPlaylist" class="secondary hidden" type="button">↻ Tạo lại gợi ý</button><button class="text-button" id="finishExplore" data-show-research type="button">Chuyển đến đánh giá sau trải nghiệm ↓</button></div>
       </section>
@@ -197,8 +197,8 @@
           <label>Điều kiện<input id="researchConditionLabel" type="text" readonly value="Chưa chọn"></label>
           <label class="range-field" for="postStress">Mức căng thẳng hiện tại <output id="postStressOut">5/10</output><input id="postStress" type="range" min="0" max="10" value="5"></label>
           <label class="range-field" for="postEnergy">Mức năng lượng hiện tại <output id="postEnergyOut">3/5</output><input id="postEnergy" type="range" min="1" max="5" value="3"></label>
-          <label id="listeningReportField" for="listeningReport">Bạn đã tự nghe ít nhất một bài được gợi ý chưa?
-            <select id="listeningReport"><option value="" selected disabled>Chọn câu trả lời</option><option value="listened">Đã nghe</option><option value="not_listened">Chưa nghe, chỉ xem gợi ý</option></select>
+          <label id="listeningReportField" for="listeningReport">Bạn đã thực sự nghe ít nhất một bài được gợi ý chưa?
+            <select id="listeningReport"><option value="" selected disabled>Chọn câu trả lời</option><option value="listened">Đã nghe</option><option value="not_listened">Chưa nghe</option></select>
           </label>
           <label for="goalAchievement">Mức độ phù hợp với mục tiêu
             <select id="goalAchievement"><option value="1">1 — Không phù hợp</option><option value="2">2 — Ít phù hợp</option><option value="3" selected>3 — Bình thường</option><option value="4">4 — Khá phù hợp</option><option value="5">5 — Rất phù hợp</option></select>
