@@ -3944,6 +3944,63 @@ window.HS_PLAYBACK_LINKS = {
   "S044": {
     "youtube": "yKNxeF4KMsY"
   },
+  "S009": {
+    "youtube": "jHGfiKtZk9o"
+  },
+  "S040": {
+    "youtube": "hTWKbfoikeg"
+  },
+  "S046": {
+    "youtube": "3YxaaGgTQYM"
+  },
+  "S048": {
+    "youtube": "YlUKcNNmywk"
+  },
+  "S049": {
+    "youtube": "gnhXHvRoUd0"
+  },
+  "S050": {
+    "youtube": "7wtfhZwyrcc"
+  },
+  "S053": {
+    "youtube": "161uyQgt2n8"
+  },
+  "S054": {
+    "youtube": "vBGiFtb8Rpw"
+  },
+  "S055": {
+    "youtube": "60ItHLz5WEA"
+  },
+  "S056": {
+    "youtube": "1-xGerv5FOk"
+  },
+  "S057": {
+    "youtube": "n8X9_MgEdCg"
+  },
+  "S058": {
+    "youtube": "B7xai5u_tnk"
+  },
+  "S059": {
+    "youtube": "KBtk5FUeJbk"
+  },
+  "S062": {
+    "youtube": "IcrbM1l_BoI"
+  },
+  "S063": {
+    "youtube": "dX3k_QDnzHE"
+  },
+  "S064": {
+    "youtube": "JRfuAukYTKg"
+  },
+  "S065": {
+    "youtube": "ebXbLfLACGM"
+  },
+  "S066": {
+    "youtube": "IPYTxAHeR_o"
+  },
+  "S067": {
+    "youtube": "m-M1AtrxztU"
+  },
   "S032": {
     "spotify": "2xLMifQCjDGFmkHkpNLD9h"
   },
