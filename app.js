@@ -22,10 +22,29 @@
     previewOnly: false
   };
 
-  const displayGenre = {
-    pop: 'Pop', ballad: 'Pop / Ballad', rap: 'Hip-Hop', rock: 'Rock',
-    electronic: 'Electronic', instrumental: 'Classical', nature: 'Ambient / Nature', other: 'Other'
+  const genreLabels = {
+    pop: 'Pop', ballad: 'Ballad', rap: 'Rap / Hip-hop', hiphop: 'Hip-hop', rock: 'Rock',
+    electronic: 'Nhạc điện tử', instrumental: 'Nhạc không lời', classical: 'Nhạc cổ điển',
+    nature: 'Âm thanh thiên nhiên', ambient: 'Nhạc nền', 'ambient / nature': 'Nhạc nền / Âm thanh thiên nhiên',
+    country: 'Nhạc đồng quê', indie: 'Nhạc độc lập', jazz: 'Jazz', rnb: 'R&B / Soul',
+    'r&b / soul': 'R&B / Soul', 'hip-hop': 'Hip-hop', 'pop / ballad': 'Pop / Ballad', other: 'Thể loại khác'
   };
+  const moodLabels = { CALM: 'Bình yên', NEUTRAL: 'Trung tính', UPLIFTING: 'Phấn chấn', INTENSE: 'Mạnh', SAD: 'Trầm buồn' };
+  const goalLabels = { RELAX: 'Thư giãn', FOCUS: 'Tập trung', UPLIFT: 'Cải thiện tâm trạng', RELEASE: 'Giải tỏa', MAINTAIN: 'Giữ trạng thái hiện tại' };
+  const confidenceLabels = { HIGH: 'Cao', MEDIUM: 'Trung bình', LOW: 'Thấp' };
+
+  function displayGenre(sound) {
+    const category = String(sound.category || '').toLowerCase();
+    return genreLabels[sound.canonicalGenre] || genreLabels[category] || genreLabels[sound.genre] || 'Chưa phân loại';
+  }
+
+  function displayTempo(bpm) {
+    return bpm == null ? 'Nhịp độ chưa rõ' : `${bpm} nhịp/phút`;
+  }
+
+  function displayEnergy(energy) {
+    return energy == null ? 'Năng lượng chưa rõ' : `Năng lượng ${energy}/5`;
+  }
   const safeRead = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; }
     catch (_) { return fallback; }
@@ -103,16 +122,14 @@
   }
 
   function metaHTML(sound) {
-    const bpm = sound.bpm == null ? 'BPM: chưa có' : `${sound.bpm} BPM`;
-    const energy = sound.energy == null ? 'Energy: chưa có' : `Energy ${sound.energy}/5`;
-    const mood = sound.moodTag || 'Chưa phân loại';
-    const goal = sound.goal || 'Chưa phân loại';
-    const confidence = sound.confidenceLabel || sound.confidence || 'Chưa xác định';
+    const mood = moodLabels[sound.moodTag] || 'Chưa phân loại';
+    const goal = goalLabels[sound.goal] || 'Chưa phân loại';
+    const confidence = confidenceLabels[sound.confidence] || 'Chưa xác định';
     return `<div class="track-meta">
-      <span>${escapeHTML(sound.category || displayGenre[sound.genre] || 'Other')}</span>
-      <span>${escapeHTML(bpm)}</span><span>${escapeHTML(energy)}</span>
-      <span>Mood: ${escapeHTML(mood)}</span><span>Goal: ${escapeHTML(goal)}</span>
-      <span>Confidence: ${escapeHTML(confidence)}</span>
+      <span>${escapeHTML(displayGenre(sound))}</span>
+      <span>${escapeHTML(displayTempo(sound.bpm))}</span><span>${escapeHTML(displayEnergy(sound.energy))}</span>
+      <span>Sắc thái: ${mood}</span><span>Mục tiêu: ${goal}</span>
+      <span>Độ tin cậy: ${confidence}</span>
     </div>`;
   }
 
@@ -194,7 +211,7 @@
     if (!items.length) {
       const empty = document.createElement('p');
       empty.className = 'empty-library';
-      empty.textContent = all.length ? 'Không tìm thấy bài hát phù hợp.' : 'Bạn chưa lưu bài hát nào. Hãy khám phá Top 5 và lưu bài hát bạn muốn giữ lại.';
+      empty.textContent = all.length ? 'Không tìm thấy bài hát phù hợp.' : 'Bạn chưa lưu bài hát nào. Bạn có thể lưu bài hát từ danh sách gợi ý.';
       host.append(empty);
       return;
     }
@@ -213,7 +230,7 @@
       artist.textContent = song.artist || 'Nghệ sĩ chưa cập nhật';
       const meta = document.createElement('div');
       meta.className = 'track-meta';
-      [displayGenre[song.genre] || song.category || 'Chưa phân loại', song.bpm == null ? 'BPM: chưa có' : `${song.bpm} BPM`, song.energy == null ? 'Energy: chưa có' : `Energy ${song.energy}/5`].forEach((value) => {
+      [displayGenre(song), displayTempo(song.bpm), displayEnergy(song.energy)].forEach((value) => {
         const tag = document.createElement('span'); tag.textContent = value; meta.append(tag);
       });
       info.append(title, artist, meta);
@@ -237,7 +254,7 @@
     const config = window.HS_SUPABASE_CONFIG || {};
     if (!config.url || !config.anonKey || config.url.includes('YOUR_PROJECT') || config.anonKey.includes('YOUR_PUBLISHABLE')) {
       state.previewOnly = true;
-      state.participantCode = `PREVIEW-${Date.now().toString().slice(-6)}`;
+      state.participantCode = `XEM-TRƯỚC-${Date.now().toString().slice(-6)}`;
       $('participantCode').value = state.participantCode;
       return;
     }
@@ -349,7 +366,8 @@
       if (!state.participantCode || state.submitted) await allocateParticipantCode();
     } catch (error) {
       button.disabled = false;
-      $('researchStatus').textContent = `${error.message} Bạn có thể thử lại; chưa có dữ liệu nào được gửi.`;
+      console.warn('[HILL AND STILL] Không cấp được mã tham gia:', error);
+      $('researchStatus').textContent = 'Chưa cấp được mã tham gia. Bạn có thể thử lại.';
       return;
     }
     button.disabled = false;
@@ -448,7 +466,7 @@
 
   async function submitResearch() {
     const status = $('submitStatus');
-    if (!state.pre || !state.condition) { status.textContent = 'Bạn cần hoàn thành phần check-in trước.'; return; }
+    if (!state.pre || !state.condition) { status.textContent = 'Bạn cần hoàn thành phần tự đánh giá trước trải nghiệm.'; return; }
     if (state.submitted) { status.textContent = 'Phiên này đã được gửi.'; return; }
     if (!state.restCompleted) { status.textContent = state.condition === 'D' ? 'Bạn cần hoàn thành 2 phút nghỉ yên tĩnh.' : 'Hãy chuyển đến đánh giá sau trải nghiệm.'; return; }
     if (state.condition !== 'D' && !['listened','not_listened'].includes($('listeningReport').value)) { status.textContent = 'Hãy cho biết bạn đã tự nghe bài gợi ý hay chưa.'; return; }
@@ -520,7 +538,8 @@
       $('researchCondition').value = '';
       toast('Đã gửi dữ liệu nghiên cứu.');
     } catch (error) {
-      status.textContent = `Chưa gửi được dữ liệu: ${error.message}. Bạn có thể thử lại.`;
+      console.warn('[HILL AND STILL] Không gửi được câu trả lời:', error);
+      status.textContent = 'Chưa gửi được câu trả lời. Bạn có thể thử lại.';
     } finally {
       submit.disabled = state.submitted;
     }

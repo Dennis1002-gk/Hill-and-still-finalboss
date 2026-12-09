@@ -3,60 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101426">
+  <meta name="theme-color" content="#191e1a">
   <meta name="description" content="HILL AND STILL — khám phá gợi ý âm nhạc theo trạng thái, mục tiêu và sở thích cá nhân.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <title>HILL AND STILL — Find Your Own Rhythm</title>
+  <title>HILL AND STILL — Tìm nhịp điệu của riêng bạn</title>
   <link rel="stylesheet" href="style.css">
 
   <style>
     /* Main mood artwork only; no changes to research state or recommendation scoring. */
     .hero-visual{min-width:0;display:grid;gap:15px;align-content:center}
-    .mood-picker{padding:15px 16px 16px;border:1px solid rgba(185,182,228,.22);border-radius:20px;background:rgba(21,26,46,.78);color:#f5f2ff}
+    .mood-picker{padding:15px 16px 16px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:#f1eee4}
     .mood-picker-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px}
-    .mood-picker-heading strong{font-size:14px;letter-spacing:.02em}
-    .mood-picker-heading span{font-size:11px;color:#cbc6df}
+    .mood-picker-heading strong{font-size:14px;letter-spacing:.01em}
+    .mood-picker-heading span{font-size:11px;color:#c1c8bb}
     .mood-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-    .mood-choice{display:flex;align-items:center;gap:7px;min-height:42px;padding:7px 9px;border:1px solid rgba(185,182,228,.25);border-radius:11px;background:#20243d;color:#efedf9;cursor:pointer;text-align:left;font:inherit;font-size:12px;line-height:1.4;transition:border-color .15s,background .15s;min-width:0;white-space:normal}
-    .mood-choice[aria-pressed="true"]{background:#383657;border-color:#d3c7ff;box-shadow:inset 0 0 0 1px #d3c7ff}
-    .mood-choice:hover{border-color:#bcb4e8}
+    .mood-choice{display:flex;align-items:center;gap:7px;min-height:42px;padding:7px 9px;border:1px solid var(--line);border-radius:11px;background:#222923;color:#f1eee4;cursor:pointer;text-align:left;font:inherit;font-size:12px;line-height:1.4;transition:border-color .15s,background .15s;min-width:0;white-space:normal}
+    .mood-choice[aria-pressed="true"]{background:#333f30;border-color:#b8c99f;box-shadow:inset 0 0 0 1px var(--accent)}
+    .mood-choice:hover{border-color:#b8c99f}
     .mood-choice:focus-visible{outline:2px solid #fff;outline-offset:3px}
     .mood-dot{width:13px;height:13px;flex:0 0 13px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:var(--mood-swatch)}
-    .mood-note{font-size:11px;line-height:1.6;color:#cbc6df;margin:10px 0 0}
-    #view-intro{--scene-accent:#c6b7fc}
-    #view-intro .hero h1 em{color:var(--scene-accent);transition:color .25s ease}
-    #view-intro .hero-art{border-color:var(--scene-accent)}
+    .mood-note{font-size:11px;line-height:1.6;color:#c1c8bb;margin:10px 0 0}
     #view-intro .hero-art img{aspect-ratio:16/10;min-height:0;height:auto;object-fit:cover}
-    #view-intro .hero-art .art-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;position:absolute;bottom:14px;left:14px;right:14px;padding:9px 12px;border-radius:13px;background:rgba(12,18,32,.70);color:#fff;backdrop-filter:blur(8px)}
+    #view-intro .hero-art .art-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;position:absolute;bottom:14px;left:14px;right:14px;padding:9px 12px;border-radius:13px;background:rgba(22,27,23,.88);color:#fff}
     #heroSceneName{font-size:13px;letter-spacing:.04em;font-weight:600}
     #heroFullscreen{border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.2);color:#fff;border-radius:9px;min-width:36px;min-height:34px;cursor:pointer;font-size:19px}
     #heroFullscreen:focus-visible{outline:2px solid #fff}
-    #view-intro .hero-art:fullscreen{border:0;border-radius:0;background:#0b101e;display:grid;place-items:center}
+    #view-intro .hero-art:fullscreen{border:0;border-radius:0;background:#191e1a;display:grid;place-items:center}
     #view-intro .hero-art:fullscreen img{width:100%;height:100%;max-height:100vh;object-fit:contain;aspect-ratio:auto}
     #view-intro .hero-art img.scene-enter{animation:hsSceneFade .35s ease both}
     @keyframes hsSceneFade{from{opacity:.35}to{opacity:1}}
-    @media(prefers-reduced-motion:reduce){#view-intro .hero-art img.scene-enter{animation:none}#view-intro .hero h1 em{transition:none}}
+    @media(prefers-reduced-motion:reduce){#view-intro .hero-art img.scene-enter{animation:none}}
     @media(max-width:420px){.mood-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(prefers-reduced-motion:reduce){.mood-choice{transition:none}}
   </style>
 </head>
 <body>
-  <div class="ambient ambient-a" aria-hidden="true"></div>
-  <div class="ambient ambient-b" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <header class="topbar">
     <a class="brand" href="#top" aria-label="HILL AND STILL - trang chủ">
       <span class="brand-mark">H</span>
-      <span class="brand-word"><strong>HILL AND STILL</strong><small>FIND YOUR OWN RHYTHM</small></span>
+      <span class="brand-word"><strong>HILL AND STILL</strong><small>Tìm nhịp điệu của riêng bạn</small></span>
     </a>
     <nav class="nav-links" aria-label="Điều hướng chính">
-      <button class="nav-tab active" data-tab="intro" type="button">MAIN</button>
-      <button class="nav-tab" data-tab="discover" type="button">DISCOVER</button>
-      <button class="nav-tab" data-tab="mymusic" type="button">MY MUSIC</button>
-      <button class="nav-tab" data-tab="settings" type="button">SETTING</button>
+      <button class="nav-tab active" data-tab="intro" type="button">Trang chủ</button>
+      <button class="nav-tab" data-tab="discover" type="button">Khám phá</button>
+      <button class="nav-tab" data-tab="mymusic" type="button">Nhạc đã lưu</button>
+      <button class="nav-tab" data-tab="settings" type="button">Cài đặt</button>
     </nav>
   </header>
 
@@ -64,41 +59,41 @@
     <section class="main-view active" id="view-intro" data-view="intro">
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> A SPACE TO CHECK IN WITH YOURSELF</p>
-          <h1>Every feeling<br>has its <em>own rhythm.</em></h1>
+          <p class="eyebrow"><span></span> Một khoảng lặng cho bạn</p>
+          <h1>Mỗi cảm xúc có<br><em>một nhịp riêng.</em></h1>
           <p class="hero-lead">Có những lúc ta khó gọi tên cảm xúc của mình. HILL AND STILL giúp bạn khám phá những gợi ý âm nhạc dựa trên trạng thái hiện tại, mục tiêu cảm xúc và sở thích cá nhân.</p>
-          <button class="primary" data-go="discover" type="button">Bắt đầu khám phá <span aria-hidden="true">↗</span></button>
+          <button class="primary" data-go="discover" type="button">Khám phá nhạc</button>
           <p class="micro-note">Không chẩn đoán · Không điều trị · Không phát nhạc trực tiếp</p>
         </div>
         <div class="hero-visual">
           <div class="hero-art" aria-label="Phong cảnh theo cảm xúc">
             <img id="heroMoodImage" src="assets/hero-soundscape.svg" alt="Bờ biển lúc chạng vạng — ảnh tạo bằng AI">
-            <div class="art-caption"><span id="heroSceneName">Somewhere in Between</span><button id="heroFullscreen" type="button" aria-label="Mở rộng ảnh">⛶</button></div>
+            <div class="art-caption"><span id="heroSceneName">Bờ biển lúc chạng vạng</span><button id="heroFullscreen" type="button" aria-label="Mở rộng ảnh">⛶</button></div>
           </div>
           <section class="mood-picker" aria-labelledby="moodPickerTitle">
             <div class="mood-picker-heading"><strong id="moodPickerTitle">Chọn khung cảnh theo cảm xúc</strong><span id="heroMoodStatus" role="status" aria-live="polite">Bình thường</span></div>
             <div class="mood-options" role="group" aria-label="Nền cảm xúc">
-              <button type="button" class="mood-choice" data-hero-mood="neutral" aria-pressed="true"><span class="mood-dot" style="--mood-swatch:#9b8bd5" aria-hidden="true"></span><span>Bình thường</span></button>
-              <button type="button" class="mood-choice" data-hero-mood="calm" aria-pressed="false"><span class="mood-dot" style="--mood-swatch:#70c8b3" aria-hidden="true"></span><span>Bình yên</span></button>
-              <button type="button" class="mood-choice" data-hero-mood="positive" aria-pressed="false"><span class="mood-dot" style="--mood-swatch:#f7bd6a" aria-hidden="true"></span><span>Vui vẻ</span></button>
-              <button type="button" class="mood-choice" data-hero-mood="low" aria-pressed="false"><span class="mood-dot" style="--mood-swatch:#83a1dc" aria-hidden="true"></span><span>Trầm / buồn</span></button>
-              <button type="button" class="mood-choice" data-hero-mood="tense" aria-pressed="false"><span class="mood-dot" style="--mood-swatch:#d9a9b7" aria-hidden="true"></span><span>Căng thẳng</span></button>
-              <button type="button" class="mood-choice" data-hero-mood="restless" aria-pressed="false"><span class="mood-dot" style="--mood-swatch:#a6c6a0" aria-hidden="true"></span><span>Bồn chồn</span></button>
+              <button type="button" class="mood-choice" data-hero-mood="neutral" aria-pressed="true"><span class="mood-dot" style="--mood-swatch:#a7b4a6" aria-hidden="true"></span><span>Bình thường</span></button>
+              <button type="button" class="mood-choice" data-hero-mood="calm" aria-pressed="false"><span class="mood-dot" style="--mood-swatch:#9bbd9d" aria-hidden="true"></span><span>Bình yên</span></button>
+              <button type="button" class="mood-choice" data-hero-mood="positive" aria-pressed="false"><span class="mood-dot" style="--mood-swatch:#e4bd85" aria-hidden="true"></span><span>Vui vẻ</span></button>
+              <button type="button" class="mood-choice" data-hero-mood="low" aria-pressed="false"><span class="mood-dot" style="--mood-swatch:#94aec2" aria-hidden="true"></span><span>Trầm / buồn</span></button>
+              <button type="button" class="mood-choice" data-hero-mood="tense" aria-pressed="false"><span class="mood-dot" style="--mood-swatch:#c9a29b" aria-hidden="true"></span><span>Căng thẳng</span></button>
+              <button type="button" class="mood-choice" data-hero-mood="restless" aria-pressed="false"><span class="mood-dot" style="--mood-swatch:#bccb9c" aria-hidden="true"></span><span>Bồn chồn</span></button>
             </div>
-            <p class="mood-note">Tùy chỉnh không gian của bạn. Lựa chọn này chỉ thay đổi hình nền Main, không ảnh hưởng đến kết quả nghiên cứu.</p>
+            <p class="mood-note">Khung cảnh chỉ thay đổi ảnh trên trang chủ.</p>
           </section>
         </div>
       </section>
 
       <section class="panel how-card">
         <div class="how-heading">
-          <p class="section-kicker">HOW IT WORKS</p>
+          <p class="section-kicker">Cách sử dụng</p>
           <h2>Một hành trình khám phá, <span class="keep-together">bắt&nbsp;đầu</span> từ chính bạn.</h2>
         </div>
         <div class="how-steps">
-          <div class="how-step"><b>01</b><span><strong>Check in</strong><small>Stress · Energy · Mood</small></span></div>
-          <div class="how-step"><b>02</b><span><strong>Set your direction</strong><small>Goal · Genre preference</small></span></div>
-          <div class="how-step"><b>03</b><span><strong>Explore recommendations</strong><small>Top 5 · Explanation · Fit score</small></span></div>
+          <div class="how-step"><b>01</b><span><strong>Tự đánh giá</strong><small>Căng thẳng · Năng lượng · Tâm trạng</small></span></div>
+          <div class="how-step"><b>02</b><span><strong>Chọn mục tiêu</strong><small>Mục tiêu · Thể loại yêu thích</small></span></div>
+          <div class="how-step"><b>03</b><span><strong>Xem gợi ý</strong><small>Danh sách và lý do đề xuất</small></span></div>
         </div>
       </section>
     </section>
@@ -106,34 +101,33 @@
     <section class="main-view" id="view-discover" data-view="discover">
       <section class="page-heading discover-heading">
         <div class="discover-heading-main">
-          <p class="section-kicker">DISCOVER / YOUR PERSONAL SESSION</p>
-          <h1>Find your <em>next rhythm.</em></h1>
-          <p>Check in với trạng thái hiện tại, chọn hướng bạn muốn đến và khám phá những gợi ý phù hợp.</p>
+          <p class="section-kicker">Phiên nghe của bạn</p>
+          <h1>Khám phá <em>âm nhạc.</em></h1>
+          <p>Chọn tâm trạng và mục tiêu để tìm bài hát phù hợp.</p>
         </div>
         <div class="discover-flow" aria-label="Ba bước trong phiên khám phá">
-          <div class="flow-step active"><span>01</span><strong>Check in</strong></div>
+          <div class="flow-step active"><span>01</span><strong>Tự đánh giá</strong></div>
           <span class="flow-connector" aria-hidden="true"></span>
-          <div class="flow-step"><span>02</span><strong>Discover</strong></div>
+          <div class="flow-step"><span>02</span><strong>Xem gợi ý</strong></div>
           <span class="flow-connector" aria-hidden="true"></span>
-          <div class="flow-step"><span>03</span><strong>Reflect</strong></div>
+          <div class="flow-step"><span>03</span><strong>Đánh giá sau</strong></div>
         </div>
       </section>
 
       <section class="panel checkin-panel discover-checkin" id="d-checkin">
         <div class="discover-panel-intro">
           <div>
-            <p class="section-kicker">01 / PERSONAL CHECK-IN</p>
+            <p class="section-kicker">Trước trải nghiệm</p>
             <h2>Hôm nay bạn đang cảm thấy thế nào?</h2>
             <p>Chọn câu trả lời gần nhất với mình. Không có đáp án đúng hay sai.</p>
           </div>
-          <span class="pill">Tự đánh giá</span>
         </div>
 
         <div class="discover-input-grid">
           <section class="input-card state-card" aria-labelledby="stateCardTitle">
             <div class="input-card-heading">
               <span class="input-card-index">A</span>
-              <div><p class="section-kicker">CURRENT STATE</p><h3 id="stateCardTitle">Trạng thái hiện tại</h3></div>
+              <h3 id="stateCardTitle">Trạng thái hiện tại</h3>
             </div>
             <div class="form-grid state-fields">
               <label class="range-field" for="stress">Mức căng thẳng <output id="stressOut">5/10</output><input id="stress" type="range" min="0" max="10" value="5"><span class="range-ends"><span>Thấp</span><span>Cao</span></span></label>
@@ -147,7 +141,7 @@
           <section class="input-card direction-card" aria-labelledby="directionCardTitle">
             <div class="input-card-heading">
               <span class="input-card-index">B</span>
-              <div><p class="section-kicker">YOUR DIRECTION</p><h3 id="directionCardTitle">Bạn muốn hướng đến đâu?</h3></div>
+              <h3 id="directionCardTitle">Bạn muốn cảm thấy thế nào?</h3>
             </div>
             <div class="form-grid direction-fields">
               <label for="goal">Mục tiêu cảm xúc
@@ -155,7 +149,7 @@
               </label>
               <label for="genre">Thể loại bạn yêu thích
                 <select id="genre">
-                  <option value="any">Không giới hạn</option><option value="ballad">Ballad</option><option value="pop">Pop</option><option value="rap">Rap / Hip-Hop</option><option value="rock">Rock</option><option value="electronic">Electronic / EDM</option><option value="instrumental">Instrumental / Classical</option><option value="nature">Ambient / Nature</option><option value="rnb">R&amp;B / Soul</option><option value="jazz">Jazz</option><option value="country">Country</option><option value="indie">Indie</option>
+                  <option value="any">Không giới hạn</option><option value="ballad">Ballad</option><option value="pop">Pop</option><option value="rap">Rap / Hip-Hop</option><option value="rock">Rock</option><option value="electronic">Nhạc điện tử</option><option value="instrumental">Nhạc không lời / Cổ điển</option><option value="nature">Nhạc nền / Âm thanh thiên nhiên</option><option value="rnb">R&amp;B / Soul</option><option value="jazz">Jazz</option><option value="country">Nhạc đồng quê</option><option value="indie">Nhạc độc lập</option>
                 </select>
               </label>
               <label class="wide-field" for="researchCondition">Điều kiện nghiên cứu được nhóm phân công
@@ -167,22 +161,22 @@
         </div>
 
         <div class="discover-submit-row">
-          <div class="submit-copy"><span>READY WHEN YOU ARE</span><p>Thông tin của bạn được dùng để tạo danh sách theo điều kiện đã phân công.</p></div>
-          <button id="makePlaylist" class="primary" type="button">Bắt đầu khám phá <span aria-hidden="true">↗</span></button>
+          <div class="submit-copy"><span>Khi bạn sẵn sàng</span><p>Thông tin của bạn được dùng để tạo danh sách theo điều kiện đã phân công.</p></div>
+          <button id="makePlaylist" class="primary" type="button">Xem gợi ý</button>
         </div>
         <p id="researchStatus" class="status-line" role="status" aria-live="polite"></p>
       </section>
 
       <section class="panel results-panel hidden" id="d-top5">
-        <div class="panel-heading"><div><span class="step-number">02</span><div><p class="section-kicker">MATCHED TO YOUR INPUT</p><h2>Top 5 recommendations</h2></div></div><span class="pill" id="resultHint">Chưa tạo gợi ý</span></div>
+        <div class="panel-heading"><div><span class="step-number">02</span><div><p class="section-kicker">Kết quả</p><h2>Bài hát gợi ý</h2></div></div><span class="pill" id="resultHint">Chưa tạo gợi ý</span></div>
         <p class="section-copy">Danh sách được xếp hạng theo quy tắc thuật toán. Điểm tương thích không phải xác suất hay cam kết về thay đổi cảm xúc.</p>
         <p class="section-copy">Bạn có thể tìm và nghe bài hát trên nền tảng nhạc quen thuộc, sau đó quay lại đánh giá. Không giới hạn thời gian.</p>
         <div id="playlist" class="playlist"></div>
-        <div class="result-actions"><button id="refreshPlaylist" class="secondary hidden" type="button">↻ Tạo lại gợi ý</button><button class="text-button" id="finishExplore" data-show-research type="button">Chuyển đến đánh giá sau trải nghiệm ↓</button></div>
+        <div class="result-actions"><button id="refreshPlaylist" class="secondary hidden" type="button">↻ Tạo lại gợi ý</button><button class="text-button" id="finishExplore" data-show-research type="button">Đánh giá sau trải nghiệm</button></div>
       </section>
 
       <section class="panel rest-panel hidden" id="d-rest">
-        <div class="panel-heading"><div><span class="step-number">02</span><div><p class="section-kicker">CONDITION D</p><h2>Khoảng nghỉ yên tĩnh</h2></div></div><span class="pill">Không phát nhạc</span></div>
+        <div class="panel-heading"><div><span class="step-number">02</span><div><p class="section-kicker">Điều kiện D</p><h2>Khoảng nghỉ yên tĩnh</h2></div></div><span class="pill">Không phát nhạc</span></div>
         <p class="section-copy">Dành 2 phút nghỉ ngơi trong không gian yên tĩnh, không mở nhạc. Khi hoàn tất, bạn có thể chuyển sang đánh giá sau trải nghiệm.</p>
         <div class="timer" id="restTimer">02:00</div>
         <p class="timer-status" id="restStatus">Sẵn sàng bắt đầu khoảng nghỉ 2 phút.</p>
@@ -190,7 +184,7 @@
       </section>
 
       <section class="panel research-panel hidden" id="d-research">
-        <div class="panel-heading"><div><span class="step-number">03</span><div><p class="section-kicker">POST-SESSION CHECK-IN</p><h2>Đánh giá sau trải nghiệm</h2></div></div><span class="pill">Không có đáp án đúng sai</span></div>
+        <div class="panel-heading"><div><span class="step-number">03</span><div><p class="section-kicker">Sau trải nghiệm</p><h2>Đánh giá sau trải nghiệm</h2></div></div><span class="pill">Không có đáp án đúng sai</span></div>
         <p class="section-copy">Với A/B/C, hãy đánh giá trải nghiệm của bạn sau khi xem hoặc tự nghe bài hát gợi ý. Với D, hãy đánh giá sau khoảng nghỉ yên tĩnh.</p>
         <div class="form-grid">
           <label>Mã người tham gia<input id="participantCode" type="text" readonly value="Đang chờ cấp mã"></label>
@@ -214,29 +208,29 @@
     </section>
 
     <section class="main-view" id="view-mymusic" data-view="mymusic">
-      <section class="page-heading"><p class="section-kicker">MY MUSIC / YOUR COLLECTION</p><h1>Keep your <em>favourites.</em></h1><p>Những bài hát bạn lưu trong quá trình khám phá được giữ trên trình duyệt của thiết bị này.</p></section>
+      <section class="page-heading"><p class="section-kicker">Thư viện cá nhân</p><h1>Nhạc <em>đã lưu.</em></h1><p>Những bài hát bạn lưu trong quá trình khám phá được giữ trên trình duyệt của thiết bị này.</p></section>
       <section class="panel settings-panel">
-        <div class="panel-heading"><div><span class="step-number">♪</span><div><p class="section-kicker">PERSONAL COLLECTION</p><h2>Bộ sưu tập của bạn</h2></div></div><span class="pill" id="myMusicCount">0 bài đã lưu</span></div>
+        <div class="panel-heading"><div><span class="step-number">♪</span><div><p class="section-kicker">Đã lưu trên thiết bị</p><h2>Bộ sưu tập của bạn</h2></div></div><span class="pill" id="myMusicCount">0 bài đã lưu</span></div>
         <label class="search-label" for="myLibrarySearch">Tìm bài hát hoặc nghệ sĩ
           <input id="myLibrarySearch" type="search" placeholder="Nhập tên bài hát hoặc nghệ sĩ...">
         </label>
-        <div id="myLibrary" class="playlist library-list"><p class="empty-library">Bạn chưa lưu bài hát nào. Hãy khám phá Top 5 và lưu bài hát bạn muốn giữ lại.</p></div>
-        <p class="disclaimer">Bộ sưu tập chỉ lưu trên trình duyệt hiện tại; không đồng bộ lên Supabase.</p>
+        <div id="myLibrary" class="playlist library-list"><p class="empty-library">Bạn chưa lưu bài hát nào. Bạn có thể lưu bài hát từ danh sách gợi ý.</p></div>
+        <p class="disclaimer">Bài hát đã lưu chỉ có trên trình duyệt này.</p>
       </section>
     </section>
 
     <section class="main-view" id="view-settings" data-view="settings">
-      <section class="page-heading"><p class="section-kicker">SETTINGS / PRIVACY</p><h1>Your space, <em>your rules.</em></h1><p>Quản lý dữ liệu lưu trên trình duyệt và xem thông tin kỹ thuật của phiên bản nghiên cứu.</p></section>
+      <section class="page-heading"><p class="section-kicker">Dữ liệu và quyền riêng tư</p><h1>Cài đặt <em>của bạn.</em></h1><p>Quản lý dữ liệu lưu trên trình duyệt và xem thông tin kỹ thuật của phiên bản nghiên cứu.</p></section>
       <section class="panel settings-panel">
-        <div class="setting-row"><div><strong>Recommendation profile</strong><p>Xóa các tín hiệu yêu thích và phản hồi được lưu trên thiết bị này.</p></div><button id="resetProfile" class="secondary" type="button">Đặt lại hồ sơ</button></div>
-        <div class="setting-row"><div><strong>Music library</strong><p>Thư viện metadata đang được nhúng trong website.</p></div><span class="setting-value" id="libraryCount">300 tracks</span></div>
-        <div class="setting-row"><div><strong>Research privacy</strong><p>Không thu thập tên, email hay mã học sinh. Bản ghi được gửi bằng mã tham gia tự động.</p></div><span class="setting-value">ANONYMOUS CODE</span></div>
-        <p class="disclaimer">HILL AND STILL là công cụ khám phá âm nhạc dựa trên tự đánh giá và metadata. Hệ thống không phải công cụ chẩn đoán, tư vấn hoặc điều trị sức khỏe.</p>
+        <div class="setting-row"><div><strong>Hồ sơ gợi ý</strong><p>Xóa các tín hiệu yêu thích và phản hồi được lưu trên thiết bị này.</p></div><button id="resetProfile" class="secondary" type="button">Đặt lại hồ sơ</button></div>
+        <div class="setting-row"><div><strong>Thư viện nhạc</strong><p>Thông tin về các bài hát có trong thư viện.</p></div><span class="setting-value" id="libraryCount">Đang tải thư viện…</span></div>
+        <div class="setting-row"><div><strong>Quyền riêng tư trong nghiên cứu</strong><p>Không thu thập tên, email hay mã học sinh. Bản ghi được gửi bằng mã tham gia tự động.</p></div><span class="setting-value">Mã ẩn danh</span></div>
+        <p class="disclaimer">HILL AND STILL là công cụ khám phá âm nhạc dựa trên tự đánh giá và thông tin về bài hát. Hệ thống không phải công cụ chẩn đoán, tư vấn hoặc điều trị sức khỏe.</p>
       </section>
     </section>
   </main>
 
-  <footer class="footer"><span class="footer-mark">H</span><strong>HILL AND STILL</strong><small>FIND YOUR OWN RHYTHM</small><p>Music discovery, not diagnosis or treatment.</p></footer>
+  <footer class="footer"><span class="footer-mark">H</span><strong>HILL AND STILL</strong><small>Tìm nhịp điệu của riêng bạn</small><p>Khám phá âm nhạc theo tâm trạng.</p></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data/sounds.js"></script>
@@ -249,7 +243,7 @@
     "use strict";
     const key = "hs_main_mood_background_v1";
     const backgrounds = {"neutral":"assets/hero-soundscape.svg","calm":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20620%22%20role%3D%22img%22%20aria-label%3D%22Abstract%20sound%20landscape%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23224e59%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23183e46%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238fcec3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23488b92%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23428d82%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b4a50%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22900%22%20height%3D%22620%22%20fill%3D%22url(%23sky)%22%2F%3E%3Ccircle%20cx%3D%22650%22%20cy%3D%22175%22%20r%3D%2290%22%20fill%3D%22%23e4dbb4%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22650%22%20cy%3D%22175%22%20r%3D%22118%22%20fill%3D%22none%22%20stroke%3D%22%23e4dbb4%22%20opacity%3D%22.22%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M0%20420%20Q180%20250%20360%20390%20T900%20330%20V620%20H0Z%22%20fill%3D%22url(%23hill1)%22%2F%3E%3Cpath%20d%3D%22M0%20480%20Q210%20330%20420%20470%20T900%20400%20V620%20H0Z%22%20fill%3D%22url(%23hill2)%22%2F%3E%3Cpath%20d%3D%22M0%20530%20Q180%20430%20360%20520%20T900%20480%20V620%20H0Z%22%20fill%3D%22%2317383c%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e0f5ec%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22%3E%3Cpath%20d%3D%22M80%20240%20C160%20190%20230%20290%20310%20240%20S460%20190%20540%20240%20S690%20290%20770%20240%22%2F%3E%3Cpath%20d%3D%22M105%20270%20C185%20220%20255%20320%20335%20270%20S485%20220%20565%20270%20S715%20320%20795%20270%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M145%20300%20C225%20250%20295%20350%20375%20300%20S525%20250%20605%20300%20S755%20350%20835%20300%22%20opacity%3D%22.35%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23b2e3d8%22%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%22140%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22100%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22155%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22105%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22790%22%20cy%3D%2295%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E","positive":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20620%22%20role%3D%22img%22%20aria-label%3D%22Abstract%20sound%20landscape%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23633c66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a95f56%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f0aa89%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ad708f%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23cb8e74%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23664a65%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22900%22%20height%3D%22620%22%20fill%3D%22url(%23sky)%22%2F%3E%3Ccircle%20cx%3D%22650%22%20cy%3D%22175%22%20r%3D%2290%22%20fill%3D%22%23fff0b0%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22650%22%20cy%3D%22175%22%20r%3D%22118%22%20fill%3D%22none%22%20stroke%3D%22%23fff0b0%22%20opacity%3D%22.22%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M0%20420%20Q180%20250%20360%20390%20T900%20330%20V620%20H0Z%22%20fill%3D%22url(%23hill1)%22%2F%3E%3Cpath%20d%3D%22M0%20480%20Q210%20330%20420%20470%20T900%20400%20V620%20H0Z%22%20fill%3D%22url(%23hill2)%22%2F%3E%3Cpath%20d%3D%22M0%20530%20Q180%20430%20360%20520%20T900%20480%20V620%20H0Z%22%20fill%3D%22%2351364e%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffe7ca%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22%3E%3Cpath%20d%3D%22M80%20240%20C160%20190%20230%20290%20310%20240%20S460%20190%20540%20240%20S690%20290%20770%20240%22%2F%3E%3Cpath%20d%3D%22M105%20270%20C185%20220%20255%20320%20335%20270%20S485%20220%20565%20270%20S715%20320%20795%20270%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M145%20300%20C225%20250%20295%20350%20375%20300%20S525%20250%20605%20300%20S755%20350%20835%20300%22%20opacity%3D%22.35%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffda9e%22%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%22140%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22100%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22155%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22105%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22790%22%20cy%3D%2295%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E","low":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20620%22%20role%3D%22img%22%20aria-label%3D%22Abstract%20sound%20landscape%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23222e4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23304864%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%237a94c6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234c648c%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23526f99%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23263b59%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22900%22%20height%3D%22620%22%20fill%3D%22url(%23sky)%22%2F%3E%3Ccircle%20cx%3D%22650%22%20cy%3D%22175%22%20r%3D%2290%22%20fill%3D%22%23d7e3ef%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22650%22%20cy%3D%22175%22%20r%3D%22118%22%20fill%3D%22none%22%20stroke%3D%22%23d7e3ef%22%20opacity%3D%22.22%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M0%20420%20Q180%20250%20360%20390%20T900%20330%20V620%20H0Z%22%20fill%3D%22url(%23hill1)%22%2F%3E%3Cpath%20d%3D%22M0%20480%20Q210%20330%20420%20470%20T900%20400%20V620%20H0Z%22%20fill%3D%22url(%23hill2)%22%2F%3E%3Cpath%20d%3D%22M0%20530%20Q180%20430%20360%20520%20T900%20480%20V620%20H0Z%22%20fill%3D%22%23192a43%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23dae8ff%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22%3E%3Cpath%20d%3D%22M80%20240%20C160%20190%20230%20290%20310%20240%20S460%20190%20540%20240%20S690%20290%20770%20240%22%2F%3E%3Cpath%20d%3D%22M105%20270%20C185%20220%20255%20320%20335%20270%20S485%20220%20565%20270%20S715%20320%20795%20270%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M145%20300%20C225%20250%20295%20350%20375%20300%20S525%20250%20605%20300%20S755%20350%20835%20300%22%20opacity%3D%22.35%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23a6b8df%22%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%22140%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22100%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22155%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22105%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22790%22%20cy%3D%2295%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E","tense":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20620%22%20role%3D%22img%22%20aria-label%3D%22Abstract%20sound%20landscape%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23513c55%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23362d49%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23bd91ab%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23826988%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23937c9c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2353455f%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22900%22%20height%3D%22620%22%20fill%3D%22url(%23sky)%22%2F%3E%3Ccircle%20cx%3D%22650%22%20cy%3D%22175%22%20r%3D%2290%22%20fill%3D%22%23f5d8ca%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22650%22%20cy%3D%22175%22%20r%3D%22118%22%20fill%3D%22none%22%20stroke%3D%22%23f5d8ca%22%20opacity%3D%22.22%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M0%20420%20Q180%20250%20360%20390%20T900%20330%20V620%20H0Z%22%20fill%3D%22url(%23hill1)%22%2F%3E%3Cpath%20d%3D%22M0%20480%20Q210%20330%20420%20470%20T900%20400%20V620%20H0Z%22%20fill%3D%22url(%23hill2)%22%2F%3E%3Cpath%20d%3D%22M0%20530%20Q180%20430%20360%20520%20T900%20480%20V620%20H0Z%22%20fill%3D%22%2330283c%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f6dae5%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22%3E%3Cpath%20d%3D%22M80%20240%20C160%20190%20230%20290%20310%20240%20S460%20190%20540%20240%20S690%20290%20770%20240%22%2F%3E%3Cpath%20d%3D%22M105%20270%20C185%20220%20255%20320%20335%20270%20S485%20220%20565%20270%20S715%20320%20795%20270%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M145%20300%20C225%20250%20295%20350%20375%20300%20S525%20250%20605%20300%20S755%20350%20835%20300%22%20opacity%3D%22.35%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23e3c5db%22%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%22140%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22100%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22155%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22105%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22790%22%20cy%3D%2295%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E","restless":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20620%22%20role%3D%22img%22%20aria-label%3D%22Abstract%20sound%20landscape%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2334484e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23253d3a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23a5bf98%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23688e80%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23748e86%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23344e50%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22900%22%20height%3D%22620%22%20fill%3D%22url(%23sky)%22%2F%3E%3Ccircle%20cx%3D%22650%22%20cy%3D%22175%22%20r%3D%2290%22%20fill%3D%22%23f0dfad%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22650%22%20cy%3D%22175%22%20r%3D%22118%22%20fill%3D%22none%22%20stroke%3D%22%23f0dfad%22%20opacity%3D%22.22%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M0%20420%20Q180%20250%20360%20390%20T900%20330%20V620%20H0Z%22%20fill%3D%22url(%23hill1)%22%2F%3E%3Cpath%20d%3D%22M0%20480%20Q210%20330%20420%20470%20T900%20400%20V620%20H0Z%22%20fill%3D%22url(%23hill2)%22%2F%3E%3Cpath%20d%3D%22M0%20530%20Q180%20430%20360%20520%20T900%20480%20V620%20H0Z%22%20fill%3D%22%2324383a%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e2edd3%22%20stroke-width%3D%223%22%20opacity%3D%22.8%22%3E%3Cpath%20d%3D%22M80%20240%20C160%20190%20230%20290%20310%20240%20S460%20190%20540%20240%20S690%20290%20770%20240%22%2F%3E%3Cpath%20d%3D%22M105%20270%20C185%20220%20255%20320%20335%20270%20S485%20220%20565%20270%20S715%20320%20795%20270%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M145%20300%20C225%20250%20295%20350%20375%20300%20S525%20250%20605%20300%20S755%20350%20835%20300%22%20opacity%3D%22.35%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23c9e0bc%22%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%22140%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22100%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22155%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22105%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22790%22%20cy%3D%2295%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"};
-    const scenes = {"neutral":["Somewhere in Between","Bờ biển lúc chạng vạng","#c6b7fc"],"calm":["Inner Peace","Dòng suối trong rừng xanh","#b4e4b7"],"positive":["Golden Days","Đồng hoa dưới bình minh","#ffce86"],"low":["Rainy Memories","Bờ hồ thành phố trong mưa","#b8caef"],"tense":["Through the Storm","Ánh sáng xuyên qua mây trên biển","#c1dbf4"],"restless":["Wandering Mind","Con đường uốn lượn giữa đồng cỏ","#dfc5eb"]};
+    const scenes = {"neutral":["Bờ biển lúc chạng vạng","Bờ biển lúc chạng vạng"],"calm":["Suối giữa rừng","Dòng suối trong rừng xanh"],"positive":["Đồng hoa lúc bình minh","Đồng hoa dưới bình minh"],"low":["Mưa bên hồ","Bờ hồ thành phố trong mưa"],"tense":["Nắng xuyên mây","Ánh sáng xuyên qua mây trên biển"],"restless":["Lối qua đồng cỏ","Con đường uốn lượn giữa đồng cỏ"]};
     const buttons = Array.from(document.querySelectorAll("[data-hero-mood]"));
     const image = document.getElementById("heroMoodImage");
     const status = document.getElementById("heroMoodStatus");
@@ -257,7 +251,6 @@
     const hasMood = value => Object.prototype.hasOwnProperty.call(backgrounds, value);
     let pendingImage = 0;
     const sceneName = document.getElementById("heroSceneName");
-    const intro = document.getElementById("view-intro");
     const fullscreen = document.getElementById("heroFullscreen");
     const art = image.closest(".hero-art");
     if (fullscreen) {
@@ -273,9 +266,8 @@
       const mood = hasMood(value) ? value : "neutral";
       const selected = buttons.find(button => button.dataset.heroMood === mood);
       const label = selected.querySelector("span:last-child").textContent;
-      const [name, description, accent] = scenes[mood];
+      const [name, description] = scenes[mood];
       if (sceneName) sceneName.textContent = name;
-      if (intro) intro.style.setProperty("--scene-accent", accent);
       const token = ++pendingImage;
       const photo = new Image();
       photo.onload = () => {
