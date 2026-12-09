@@ -427,7 +427,7 @@
   function show(el) { el.classList.remove('hidden'); }
   function hide(el) { el.classList.add('hidden'); }
 
-  async function allocateParticipantCode() {
+  function allocateParticipantCode() {
     state.previewOnly = true;
     state.participantCode = 'PREVIEW-LOCAL';
     $('participantCode').value = state.participantCode;
@@ -506,7 +506,7 @@
         checkin.focus({ preventScroll: true });
         checkin.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
       }
-      error.textContent = 'Không thể tạo gợi ý. Vui lòng chọn lại.';
+      error.textContent = 'Không có bài phù hợp với lựa chọn này. Vui lòng chọn lại.';
       return false;
     }
     error.textContent = '';
@@ -601,7 +601,7 @@
     toast('Đã cập nhật gợi ý phù hợp. Một số bài có thể lặp lại.');
   }
 
-  async function createPlaylist() {
+  function createPlaylist() {
     window.HSPlayback?.stop();
     const condition = $('researchCondition').value;
     if (!['A', 'B', 'C', 'D'].includes(condition)) {
@@ -618,19 +618,24 @@
     button.textContent = 'Đang chuẩn bị…';
     button.setAttribute('aria-busy', 'true');
     $('discoveryError').textContent = '';
-    $('researchStatus').textContent = 'Đang chuẩn bị gợi ý…';
+    $('researchStatus').textContent = '';
     try {
-      if (!state.participantCode || state.submitted) await allocateParticipantCode();
+      if (!state.participantCode || state.submitted) allocateParticipantCode();
+      renderPlaylistForCondition(condition);
     } catch (error) {
-      console.warn('[HILL AND STILL] Không cấp được mã tham gia:', error);
-      $('researchStatus').textContent = 'Chưa cấp được mã tham gia. Bạn có thể thử lại.';
-      return;
+      console.warn('[HILL AND STILL] Không thể tạo gợi ý:', error);
+      hide($('d-top5'));
+      $('d-checkin').classList.remove('completed');
+      setDiscoverStep(0);
+      $('discoveryError').textContent = 'Đã xảy ra lỗi khi tạo gợi ý. Vui lòng thử lại.';
     } finally {
       button.disabled = false;
       button.textContent = buttonLabel;
       button.removeAttribute('aria-busy');
     }
+  }
 
+  function renderPlaylistForCondition(condition) {
     state.condition = condition;
     state.user = getUser();
     const context = JSON.stringify(state.user);
