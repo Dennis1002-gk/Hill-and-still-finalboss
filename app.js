@@ -2,6 +2,11 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const scrollBehavior = () => reducedMotion.matches ? 'auto' : 'smooth';
+  const views = Array.from(document.querySelectorAll('.main-view'));
+  const navButtons = document.querySelectorAll('.nav-tab');
+  const discoverSteps = document.querySelectorAll('.discover-flow .flow-step');
   const PROFILE_KEY = 'hs_mvp01_profile';
   const LIBRARY_KEY = 'hs_v2_personal_collection';
   const state = {
@@ -69,23 +74,42 @@
     toast.timer = setTimeout(() => el.classList.remove('show'), 2800);
   }
 
-  function showMain(name) {
+  function showMain(name, focusHeading = false) {
     if (name !== 'discover') stopRestTimer();
-    document.querySelectorAll('.main-view').forEach((view) => {
-      view.classList.toggle('active', view.dataset.view === name);
+    const target = views.find((view) => view.dataset.view === name);
+    views.forEach((view) => {
+      view.classList.toggle('active', view === target);
     });
-    document.querySelectorAll('.nav-tab').forEach((button) => {
-      button.classList.toggle('active', button.dataset.tab === name);
+    navButtons.forEach((button) => {
+      const active = button.dataset.tab === name;
+      button.classList.toggle('active', active);
+      if (active) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
     });
     if (name === 'mymusic') renderLibrary();
-    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    updateScrollProgress();
+    if (focusHeading) target.querySelector('h1').focus({ preventScroll: true });
   }
-  document.querySelectorAll('.nav-tab').forEach((button) => {
+  navButtons.forEach((button) => {
     button.addEventListener('click', () => showMain(button.dataset.tab));
   });
   document.querySelectorAll('[data-go]').forEach((button) => {
-    button.addEventListener('click', () => showMain(button.dataset.go));
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      showMain(button.dataset.go, true);
+    });
   });
+
+  function setDiscoverStep(currentIndex) {
+    discoverSteps.forEach((step, index) => {
+      const active = index === currentIndex;
+      step.classList.toggle('active', active);
+      if (active) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    });
+  }
+
   document.querySelectorAll('[data-show-research]').forEach((button) => {
     button.addEventListener('click', () => {
       if (state.pre && ['A','B','C'].includes(state.condition) && !state.restCompleted) {
@@ -93,8 +117,9 @@
         state.exposureCompletedAt = new Date().toISOString();
         hide($('refreshPlaylist'));
         show($('d-research'));
+        setDiscoverStep(2);
       }
-      if (state.restCompleted) $('d-research').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (state.restCompleted) $('d-research').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     });
   });
 
@@ -133,8 +158,11 @@
     </div>`;
   }
 
+  let pendingResultsReveal;
   function renderTop(items) {
     const host = $('playlist');
+    pendingResultsReveal?.disconnect();
+    host.classList.remove('is-revealing');
     host.replaceChildren();
     if (!items.length) {
       host.textContent = 'Chưa có dữ liệu phù hợp để tạo gợi ý.';
@@ -145,6 +173,7 @@
       const sound = item.sound || item;
       const card = document.createElement('article');
       card.className = 'catalog-track';
+      card.style.setProperty('--result-order', index);
       const rank = document.createElement('div');
       rank.className = 'track-no';
       rank.textContent = String(index + 1).padStart(2, '0');
@@ -167,7 +196,15 @@
       const reason = document.createElement('p');
       reason.className = 'track-reason';
       reason.textContent = item.reason || 'Được chọn bởi phương pháp của điều kiện nghiên cứu.';
-      info.append(title, artist, meta, score, reason);
+      const details = document.createElement('details');
+      details.className = 'track-details';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Lý do và thông tin bài hát';
+      const detailContent = document.createElement('div');
+      detailContent.className = 'track-detail-content';
+      detailContent.append(reason, meta);
+      details.append(summary, detailContent);
+      info.append(title, artist, score, details);
 
       const actions = document.createElement('div');
       actions.className = 'track-actions';
@@ -181,6 +218,16 @@
       card.append(rank, info, actions);
       host.append(card);
     });
+    if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+      const reveal = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting || pendingResultsReveal !== reveal) return;
+        host.classList.add('is-revealing');
+        reveal.disconnect();
+        pendingResultsReveal = undefined;
+      });
+      pendingResultsReveal = reveal;
+      reveal.observe(host.firstElementChild);
+    }
   }
 
   function saveFavorite(sound, button) {
@@ -192,10 +239,10 @@
     list.unshift({ id: sound.id, title: sound.title, artist: sound.artist, genre: sound.genre,
       category: sound.category, bpm: sound.bpm, energy: sound.energy, mood: sound.mood,
       addedAt: new Date().toISOString() });
-    safeWrite(LIBRARY_KEY, list);
+    if (!safeWrite(LIBRARY_KEY, list)) return;
     if (window.HSRecommender) window.HSRecommender.favorite(sound);
     button.textContent = '♥ Đã lưu';
-    button.classList.add('saved');
+    button.classList.add('saved', 'save-confirmed');
     renderLibrary();
     toast('Đã lưu bài hát vào hồ sơ trên thiết bị này.');
   }
@@ -346,6 +393,7 @@
     state.recommendationHistory.push(snapshotRecommendations(state.top, 'refresh'));
     renderTop(state.top);
     $('resultHint').textContent = `Điều kiện ${state.condition} · ${state.top.length} gợi ý · Lần tạo lại ${state.refreshCount}`;
+    $('d-top5').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     toast('Đã cập nhật gợi ý phù hợp. Một số bài có thể lặp lại.');
   }
 
@@ -360,17 +408,22 @@
       return;
     }
     const button = $('makePlaylist');
+    const buttonLabel = button.textContent;
     button.disabled = true;
+    button.textContent = 'Đang chuẩn bị…';
+    button.setAttribute('aria-busy', 'true');
     $('researchStatus').textContent = 'Đang chuẩn bị phiên nghiên cứu…';
     try {
       if (!state.participantCode || state.submitted) await allocateParticipantCode();
     } catch (error) {
-      button.disabled = false;
       console.warn('[HILL AND STILL] Không cấp được mã tham gia:', error);
       $('researchStatus').textContent = 'Chưa cấp được mã tham gia. Bạn có thể thử lại.';
       return;
+    } finally {
+      button.disabled = false;
+      button.textContent = buttonLabel;
+      button.removeAttribute('aria-busy');
     }
-    button.disabled = false;
 
     state.condition = condition;
     state.user = getUser();
@@ -421,7 +474,8 @@
         : `Đã cấp mã tham gia ${state.participantCode}. Bạn có thể tự nghe bài hát trên nền tảng nhạc của mình, rồi quay lại đánh giá.`;
     }
     $('d-checkin').classList.add('completed');
-    (condition === 'D' ? $('d-rest') : $('d-top5')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setDiscoverStep(1);
+    (condition === 'D' ? $('d-rest') : $('d-top5')).scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   }
 
   $('makePlaylist').addEventListener('click', createPlaylist);
@@ -456,6 +510,7 @@
         state.exposureCompletedAt = new Date().toISOString();
         $('restStatus').textContent = 'Đã hoàn thành 2 phút. Bạn có thể đánh giá sau trải nghiệm.';
         show($('d-research'));
+        setDiscoverStep(2);
       }
     }, 1000);
   }
@@ -557,8 +612,11 @@
   $('libraryCount').textContent = audit ? `${audit.total} bài hát · V2` : 'Không tải được thư viện';
   if (audit && audit.warnings.length) console.warn('[HILL AND STILL] Library audit warnings:', audit.warnings);
   const progress = $('scrollProgress');
-  window.addEventListener('scroll', () => {
+  function updateScrollProgress() {
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
-  }, { passive: true });
+    const fraction = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progress.style.transform = `scaleX(${fraction})`;
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  window.addEventListener('resize', updateScrollProgress);
 })();
