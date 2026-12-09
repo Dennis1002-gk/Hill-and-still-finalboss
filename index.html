@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191e1a">
+  <meta name="theme-color" content="#f5f1e8">
   <meta name="description" content="HILL AND STILL — khám phá gợi ý âm nhạc theo trạng thái, mục tiêu và sở thích cá nhân.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <title>HILL AND STILL — Tìm nhịp điệu của riêng bạn</title>
   <link rel="stylesheet" href="style.css">
 
   <style>
     /* Main mood artwork only; no changes to research state or recommendation scoring. */
     .hero-visual{min-width:0;display:grid;gap:15px;align-content:center}
-    .mood-picker{padding:15px 16px 16px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:#f1eee4}
+    .mood-picker{padding:0;color:var(--ink)}
     .mood-picker-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px}
     .mood-picker-heading strong{font-size:14px;letter-spacing:.01em}
-    .mood-picker-heading span{font-size:11px;color:#c1c8bb}
+    .mood-picker-heading span{font-size:12px;color:var(--muted)}
     .mood-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-    .mood-choice{display:flex;align-items:center;gap:7px;min-height:42px;padding:7px 9px;border:1px solid var(--line);border-radius:11px;background:#222923;color:#f1eee4;cursor:pointer;text-align:left;font:inherit;font-size:12px;line-height:1.4;transition:border-color .15s,background .15s;min-width:0;white-space:normal}
-    .mood-choice[aria-pressed="true"]{background:#333f30;border-color:#b8c99f;box-shadow:inset 0 0 0 1px var(--accent)}
-    .mood-choice:hover{border-color:#b8c99f}
-    .mood-choice:focus-visible{outline:2px solid #fff;outline-offset:3px}
-    .mood-dot{width:13px;height:13px;flex:0 0 13px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:var(--mood-swatch)}
-    .mood-note{font-size:11px;line-height:1.6;color:#c1c8bb;margin:10px 0 0}
+    .mood-choice{display:flex;align-items:center;gap:7px;min-height:42px;padding:7px 9px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;text-align:left;font:inherit;font-size:12px;line-height:1.4;transition:border-color .15s,background .15s;min-width:0;white-space:normal}
+    .mood-choice[aria-pressed="true"]{background:var(--panel-2);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+    .mood-choice:hover{border-color:var(--accent)}
+    .mood-choice:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .mood-dot{width:13px;height:13px;flex:0 0 13px;border:1px solid rgba(34,31,26,.22);border-radius:50%;background:var(--mood-swatch)}
+    .mood-note{font-size:11px;line-height:1.6;color:var(--muted);margin:10px 0 0}
     #view-intro .hero-art img{aspect-ratio:16/10;min-height:0;height:auto;object-fit:cover}
     #view-intro .hero-art .art-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;position:absolute;bottom:14px;left:14px;right:14px;padding:9px 12px;border-radius:13px;background:rgba(22,27,23,.88);color:#fff}
     #heroSceneName{font-size:13px;letter-spacing:.04em;font-weight:600}
@@ -59,9 +59,8 @@
     <section class="main-view active" id="view-intro" data-view="intro">
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> Một khoảng lặng cho bạn</p>
-          <h1>Mỗi cảm xúc có<br><em>một nhịp riêng.</em></h1>
-          <p class="hero-lead">Có những lúc ta khó gọi tên cảm xúc của mình. HILL AND STILL giúp bạn khám phá những gợi ý âm nhạc dựa trên trạng thái hiện tại, mục tiêu cảm xúc và sở thích cá nhân.</p>
+          <h1>Mỗi cảm xúc có một nhịp riêng</h1>
+          <p class="hero-lead">Chọn tâm trạng và điều bạn muốn hướng đến. HILL AND STILL sẽ gợi ý nhạc theo lựa chọn của bạn.</p>
           <button class="primary" data-go="discover" type="button">Khám phá nhạc</button>
           <p class="micro-note">Không chẩn đoán · Không điều trị · Không phát nhạc trực tiếp</p>
         </div>
@@ -87,8 +86,7 @@
 
       <section class="panel how-card">
         <div class="how-heading">
-          <p class="section-kicker">Cách sử dụng</p>
-          <h2>Một hành trình khám phá, <span class="keep-together">bắt&nbsp;đầu</span> từ chính bạn.</h2>
+          <h2>Cách tìm nhạc phù hợp</h2>
         </div>
         <div class="how-steps">
           <div class="how-step"><b>01</b><span><strong>Tự đánh giá</strong><small>Căng thẳng · Năng lượng · Tâm trạng</small></span></div>
