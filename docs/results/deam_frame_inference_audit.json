@@ -1,0 +1,22 @@
+{
+  "reference_sha256": "f09044497e415fe22b999051cdee59d479db2486f73f896603ae4f7fe73c0ff6",
+  "model_sha256": "278c41d504dcebe6a71983ca0c0e4aa32b54d2cf9f887daa14bf612df16ee797",
+  "archive_sha256": "441d860f95f108f4609fffe3275cff562b53cac0419873d7a124fc7e4b45fdb1",
+  "accepted": 134,
+  "rejected": [
+    {
+      "deam_id": 1952,
+      "reason": "Nonstandard timeline: manual review"
+    }
+  ],
+  "train_rows": 101,
+  "test_rows": 33,
+  "max_direct_prediction_difference": 0,
+  "test_mae": [
+    0.7877691258439335,
+    0.6999308248696414
+  ],
+  "test_mean_mae": 0.7438499753567873,
+  "status": "RESEARCH_ONLY",
+  "limitations": "Reused DEAM original pre-extracted frames, not fresh audio extraction, not independent external evaluation, not catalog predictions. Test subset is determined by archive availability."
+}
