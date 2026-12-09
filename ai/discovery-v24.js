@@ -1,7 +1,7 @@
-/* HILL AND STILL — free discovery V2.4. Independent of frozen A/B/C/D research. */
+/* HILL AND STILL — free discovery V2.6. Independent of frozen A/B/C/D research. */
 (function(global){
   'use strict';
-  const VERSION='2.5.0-preview';
+  const VERSION='2.6.0-preview';
   const W=Object.freeze({state:.2111,goal:.4350,preference:.3539});
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   const norm=x=>String(x??'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
@@ -92,7 +92,7 @@
         familiar?'Có nghệ sĩ từng được lưu yêu thích':null,
         adaptive>0.5?'Ưu tiên theo phản hồi hợp gu trong phiên này':null].filter(Boolean).join('. ')+'.';
       items.push({...r,score,goalFit:g,preference:p,scoreBreakdown:{stateFit:r.stateFit,goalFit:g,preferenceFit:p,weights:{...W}},reason,
-        discovery:{exact,quality:q,familiar,adaptive,incomplete,focusDescriptor:goal==='FOCUS'&&focusDescriptor(t)},method:'free_discovery_v25'});
+        discovery:{exact,quality:q,familiar,adaptive,incomplete,focusDescriptor:goal==='FOCUS'&&focusDescriptor(t)},method:'free_discovery_v26'});
     }
     items.sort((a,b)=>Number(b.discovery.exact)-Number(a.discovery.exact)||Number(b.discovery.quality>0)-Number(a.discovery.quality>0)||b.score-a.score||b.discovery.quality-a.discovery.quality||String(a.sound.id).localeCompare(String(b.sound.id),'en',{numeric:true}));
     stats.eligible=items.length;
@@ -116,5 +116,24 @@
     }
     return chosen;
   }
-  global.HSDiscovery=Object.freeze({version:VERSION,weights:W,catalogRank,select,identity,exactGenre,affinity,feedbackFit});
+  // Preserve eligible displayed items on filter change or single-song rejection.
+  // Re-rank only fresh candidates; a rejected or no-longer-eligible item cannot survive.
+  function planBatch(items,{current=[],seenIds=[],seenKeys=[],trigger='initial',limit=5}={}){
+    const eligible=new Map(items.map(r=>[r.sound.id,r]));
+    const retained=[];
+    if(['filter_change','feedback_skip','initial'].includes(trigger)){
+      const used=new Set(),keys=new Set(),artists=new Map();
+      for(const old of current){
+        const r=eligible.get(old.sound.id);if(!r||used.has(r.sound.id)||keys.has(identity(r.sound))||artistKeys(r.sound).some(a=>(artists.get(a)||0)>=2)||retained.length>=limit)continue;
+        retained.push(r);used.add(r.sound.id);keys.add(identity(r.sound));
+        for(const a of artistKeys(r.sound))artists.set(a,(artists.get(a)||0)+1);
+      }
+    }
+    let next=select(items,{seenIds,seenKeys,retained,limit});
+    if(trigger==='refresh'&&!next.length)next=retained.length?retained:current.filter(r=>eligible.has(r.sound.id)).map(r=>eligible.get(r.sound.id));
+    const seen=[...seenIds,...next.map(r=>r.sound.id)],keys=[...seenKeys,...next.map(r=>identity(r.sound))];
+    const hasFresh=select(items,{seenIds:seen,seenKeys:keys,limit:1}).length>0;
+    return {items:next,hasFresh,exhausted:!hasFresh&&items.length>0};
+  }
+  global.HSDiscovery=Object.freeze({version:VERSION,weights:W,catalogRank,select,planBatch,identity,exactGenre,affinity,feedbackFit});
 })(typeof window!=='undefined'?window:globalThis);

@@ -389,12 +389,12 @@
     state.ranked = result.items;
     return result;
   }
-  function updateDiscoveryGuide(result, items, exhausted = false) {
-    const textOf = id => $(id).selectedOptions[0]?.textContent.trim() || '';
+  function updateDiscoveryGuide(result, items, exhausted = false, hasFresh = true) {
+    const textOf = id => Array.from($(id).options).find(o=>o.value===state.user[id])?.textContent.trim() || '';
     const s = result.stats;
     const view = window.HSDiscoveryUI.describe(s, items, {
       genre: textOf('genre'), goal: textOf('goal').toLowerCase(), anyGenre: state.user.genre === 'any',
-      allowRelated: $('expandGenre').checked, allowLow: $('includeProvisional').checked, exhausted
+      allowRelated: $('expandGenre').checked, allowLow: $('includeProvisional').checked, exhausted, hasFresh
     });
     $('discoveryTitle').textContent = view.title;
     $('discoveryStatus').textContent = view.body;
@@ -407,19 +407,18 @@
     $('discoveryTechnical').textContent = 'Trong kho có ' + s.goalCandidates + ' bài qua bộ lọc mục tiêu và có nguồn phát được ánh xạ; ' + s.exactCandidates + ' bài khớp thể loại, trong đó ' + s.exactHigherConfidence + ' bài không mang nhãn độ tin cậy thấp. Các nhãn vẫn chưa được xác minh độc lập. Điểm phù hợp là điểm xếp hạng, không phải xác suất cải thiện cảm xúc.';
     $('resultHint').textContent = items.length + ' bài gợi ý';
     $('finishExplore').disabled = items.length === 0;
-    (items.length && !exhausted ? show : hide)($('refreshPlaylist'));
+    (view.showRefresh ? show : hide)($('refreshPlaylist'));
   }
-  function discoveryNext(trigger, retained = []) {
+  function discoveryNext(trigger, retained = state.top) {
     const result = discoveryRank();
-    const next = window.HSDiscovery.select(state.ranked, {seenIds:[...state.discoverySeen],seenKeys:[...state.discoveryKeys],retained});
-    if (!next.length && trigger === 'refresh') {
-      updateDiscoveryGuide(result, state.top, true);
-      return;
-    }
-    state.top = next; discoveryRemember(next);
+    const plan = window.HSDiscovery.planBatch(state.ranked,{current:retained,seenIds:[...state.discoverySeen],seenKeys:[...state.discoveryKeys],trigger});
+    const next=plan.items;
+    const same=next.length===state.top.length&&next.every((r,i)=>r.sound.id===state.top[i].sound.id);
+    state.top=next;discoveryRemember(next);
     state.recommendationHistory.push(snapshotRecommendations(next,trigger));
-    renderTop(next);
-    updateDiscoveryGuide(result, next);
+    // Avoid stopping active playback when a filter change keeps the entire batch.
+    if(!same||trigger==='initial'||trigger==='restart'||trigger==='feedback_skip')renderTop(next);
+    updateDiscoveryGuide(result,next,plan.exhausted,plan.hasFresh);
   }
   function rejectDiscovery(id, taste = false) {
     if (!discoveryActive() || state.restCompleted) return;
@@ -525,7 +524,7 @@
     state.condition = condition;
     state.user = getUser();
     const context = JSON.stringify(state.user);
-    if (context !== state.discoveryContext) { state.discoverySeen.clear(); state.discoveryKeys.clear(); state.discoveryExcluded.clear(); state.discoveryExcludedKeys.clear(); state.discoveryFeedback.clear(); state.discoveryContext = context; $('expandGenre').checked = false; $('includeProvisional').checked = false; }
+    if (context !== state.discoveryContext) { state.discoverySeen.clear(); state.discoveryKeys.clear(); state.discoveryExcluded.clear(); state.discoveryExcludedKeys.clear(); state.discoveryFeedback.clear(); state.top = []; state.discoveryContext = context; $('expandGenre').checked = false; $('includeProvisional').checked = false; }
     if (discoveryActive()) show($('discoveryOptions')); else hide($('discoveryOptions'));
     state.pre = { ...state.user, capturedAt: new Date().toISOString(), condition };
     stopRestTimer(false);
@@ -630,11 +629,13 @@
     localStorage.removeItem(PROFILE_KEY);
     localStorage.removeItem(LIBRARY_KEY);
     state.discoverySeen.clear(); state.discoveryKeys.clear(); state.discoveryExcluded.clear(); state.discoveryExcludedKeys.clear(); state.discoveryFeedback.clear();
+    renderLibrary();
+    if(discoveryActive()&&!state.restCompleted){state.top=[];discoveryNext('restart',[]);}
     toast('Đã đặt lại hồ sơ trên thiết bị này.');
   });
 
   const audit = window.HSRecommender && window.HSRecommender.auditData(window.SOUNDS || []);
-  $('libraryCount').textContent = audit ? `${audit.total} bài hát · Discover V2.5 thử nghiệm` : 'Không tải được thư viện';
+  $('libraryCount').textContent = audit ? `${audit.total} bài hát · Discover V2.6 thử nghiệm` : 'Không tải được thư viện';
   if (audit && audit.warnings.length) console.warn('[HILL AND STILL] Library audit warnings:', audit.warnings);
   const progress = $('scrollProgress');
   window.addEventListener('scroll', () => {
