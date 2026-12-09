@@ -33,6 +33,15 @@ async function testPlayback(load){
  api.open({id:'B',title:'B',artist:'test'},card,mount);ok(iframe().src.includes('open.spotify.com'),'new track');
  events[1].onError({data:101});ok(iframe().src.includes('abcdefghijklmnopqrstuv'),'old callback ignored');
  click(owner,'Nghe bằng YouTube');ok(iframe().src.includes('abcdefghijklmnopqrstuv'),'detached controls ignored');
+
+ const staleClose=walk(owner,x=>x.tag==='button'&&x.textContent==='Đóng trình phát');
+ staleClose.events.click();ok(iframe()?.src.includes('abcdefghijklmnopqrstuv'),'stale close must not stop current track');
+ const orphanCard=new Node('card');api.open({id:'A',title:'stale',artist:'test'},orphanCard,mount);
+ ok(iframe()?.src.includes('abcdefghijklmnopqrstuv'),'detached card cannot interrupt current track');
+ const orphanMount=new Node('mount');api.open({id:'A',title:'stale',artist:'test'},card,orphanMount);
+ ok(iframe()?.src.includes('abcdefghijklmnopqrstuv'),'detached mount cannot interrupt current track');
+ const activeClose=walk(mount,x=>x.tag==='button'&&x.textContent==='Đóng trình phát');activeClose.events.click();ok(!iframe(),'active close still works');
+ api.open({id:'B',title:'B',artist:'test'},card,mount);
  ok(!api.retainFor(mount,['A'])&&!iframe(),'removed song stops');
  api.open({id:'A',title:'A',artist:'test'},card,mount);api.stop();await Promise.resolve();await Promise.resolve();ok(!iframe(),'close before API callback');
  api.open({id:'BAD',title:'bad',artist:'test'},card,mount);ok(!iframe(),'invalid source search-only');api.stop();
