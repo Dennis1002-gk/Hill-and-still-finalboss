@@ -1,0 +1,44 @@
+{
+  "schema": "hs_audio_review_v1",
+  "model_sha256": "1924025d74a82364f2846d842ed1cda8182662f4b8c6dcbabe57ee71318afad2",
+  "total": 8,
+  "experimental_estimates": 0,
+  "out_of_distribution": 1,
+  "withheld": 7,
+  "automatic_ranking_allowed": false,
+  "test_input": "synthetic signal only",
+  "cases": [
+    [
+      "tone",
+      "outside_reference_distribution"
+    ],
+    [
+      "silence",
+      "withheld"
+    ],
+    [
+      "short",
+      "withheld"
+    ],
+    [
+      "denied",
+      "withheld"
+    ],
+    [
+      "hash",
+      "withheld"
+    ],
+    [
+      "start",
+      "withheld"
+    ],
+    [
+      "edition",
+      "withheld"
+    ],
+    [
+      "traversal",
+      "withheld"
+    ]
+  ]
+}
