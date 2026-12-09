@@ -1,0 +1,1321 @@
+catalog,genre_candidate,field,unit,tracks,before_existing_candidate,after_exact_historical_value_held,after_candidate_only_value_held,after_exact_conflict,staging_disagreement,after_public_open_value,still_no_public_value_in_this_export
+ALL,ALL,ab_danceability_dfa,Essentia DFA score (typically 0–3),1516,0,0,0,0,0,0,1516
+ALL,ALL,ab_duration_ms,ms (submitted file),1516,0,0,0,0,0,0,1516
+ALL,ALL,ab_key_pitch_class,integer 0–11; C=0,1516,0,0,0,0,0,1,1515
+ALL,ALL,ab_mode,0=minor; 1=major,1516,0,0,0,0,0,1,1515
+ALL,ALL,ab_replay_gain_db,dB replay gain,1516,0,0,0,0,0,0,1516
+ALL,ALL,ab_tempo_bpm,BPM,1516,0,0,0,0,0,0,1516
+ALL,ALL,acousticness,0–1,1516,476,1203,212,26,12,0,1516
+ALL,ALL,audio_valence_proxy,0–1,1516,1216,1203,212,40,23,0,1516
+ALL,ALL,catalog_country,catalog text,1516,1040,0,0,0,0,0,1516
+ALL,ALL,catalog_genre,catalog text,1516,1516,0,0,0,0,0,1516
+ALL,ALL,catalog_subgenre,catalog text,1516,1516,0,0,0,0,0,1516
+ALL,ALL,content_suitability,age-appropriate review,1516,0,0,0,0,0,0,1516
+ALL,ALL,danceability,0–1,1516,0,1203,212,37,0,0,1516
+ALL,ALL,duration_ms,ms,1516,476,1203,212,187,64,0,1516
+ALL,ALL,energy_raw,0–1,1516,476,1203,212,25,8,0,1516
+ALL,ALL,explicit_flag,boolean,1516,911,923,114,0,0,0,1516
+ALL,ALL,familiarity,participant scale,1516,0,0,0,0,0,0,1516
+ALL,ALL,felt_arousal,participant scale,1516,0,0,0,0,0,0,1516
+ALL,ALL,felt_valence,participant scale,1516,0,0,0,0,0,0,1516
+ALL,ALL,goal_hypothesis,catalog categorical,1516,1516,0,0,0,0,0,1516
+ALL,ALL,instrumentalness,0–1,1516,476,1203,212,26,12,0,1516
+ALL,ALL,key_pitch_class,integer 0–11; C=0,1516,0,1203,212,1,0,0,1516
+ALL,ALL,legacy_energy_bin,integer 1–5,1516,1516,0,0,0,0,0,1516
+ALL,ALL,liveness,0–1,1516,0,1203,212,10,0,0,1516
+ALL,ALL,loudness_db,dB,1516,476,1203,212,18,8,0,1516
+ALL,ALL,lyrical_content,reviewed categorical,1516,0,0,0,0,0,0,1516
+ALL,ALL,mode,0=minor; 1=major,1516,0,1203,207,0,0,0,1516
+ALL,ALL,mood_heuristic,catalog categorical,1516,1516,0,0,0,0,0,1516
+ALL,ALL,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),1516,0,0,0,0,0,0,1516
+ALL,ALL,perceived_arousal,source-specific annotation scale,1516,0,0,0,0,0,0,1516
+ALL,ALL,perceived_valence,source-specific annotation scale,1516,0,0,0,0,0,0,1516
+ALL,ALL,personal_response,participant scale,1516,0,0,0,0,0,0,1516
+ALL,ALL,popularity_current,provider- and date-specific,1516,0,0,0,0,0,0,1516
+ALL,ALL,popularity_historical,integer 0–100,1516,476,1203,207,0,0,0,1516
+ALL,ALL,speechiness,0–1,1516,0,1203,212,39,0,0,1516
+ALL,ALL,tempo_bpm,BPM,1516,1516,1203,212,43,21,0,1516
+ALL,ALL,time_signature,"source integer, beats per bar",1516,0,1199,193,0,0,0,1516
+ALL,ALL,vocal_presence,reviewed categorical,1516,0,0,0,0,0,0,1516
+ALL,ALL,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),1516,0,0,0,0,0,2,1514
+ALL,ALL,wikidata_vocal_track_claim,community recording type claim,1516,0,0,0,0,0,2,1514
+ALL,Ambient,ab_danceability_dfa,Essentia DFA score (typically 0–3),120,0,0,0,0,0,0,120
+ALL,Ambient,ab_duration_ms,ms (submitted file),120,0,0,0,0,0,0,120
+ALL,Ambient,ab_key_pitch_class,integer 0–11; C=0,120,0,0,0,0,0,0,120
+ALL,Ambient,ab_mode,0=minor; 1=major,120,0,0,0,0,0,0,120
+ALL,Ambient,ab_replay_gain_db,dB replay gain,120,0,0,0,0,0,0,120
+ALL,Ambient,ab_tempo_bpm,BPM,120,0,0,0,0,0,0,120
+ALL,Ambient,acousticness,0–1,120,57,107,10,0,0,0,120
+ALL,Ambient,audio_valence_proxy,0–1,120,107,107,10,1,0,0,120
+ALL,Ambient,catalog_country,catalog text,120,63,0,0,0,0,0,120
+ALL,Ambient,catalog_genre,catalog text,120,120,0,0,0,0,0,120
+ALL,Ambient,catalog_subgenre,catalog text,120,120,0,0,0,0,0,120
+ALL,Ambient,content_suitability,age-appropriate review,120,0,0,0,0,0,0,120
+ALL,Ambient,danceability,0–1,120,0,107,10,2,0,0,120
+ALL,Ambient,duration_ms,ms,120,57,107,10,7,2,0,120
+ALL,Ambient,energy_raw,0–1,120,57,107,10,1,0,0,120
+ALL,Ambient,explicit_flag,boolean,120,77,86,13,0,0,0,120
+ALL,Ambient,familiarity,participant scale,120,0,0,0,0,0,0,120
+ALL,Ambient,felt_arousal,participant scale,120,0,0,0,0,0,0,120
+ALL,Ambient,felt_valence,participant scale,120,0,0,0,0,0,0,120
+ALL,Ambient,goal_hypothesis,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Ambient,instrumentalness,0–1,120,57,107,10,1,0,0,120
+ALL,Ambient,key_pitch_class,integer 0–11; C=0,120,0,107,10,0,0,0,120
+ALL,Ambient,legacy_energy_bin,integer 1–5,120,120,0,0,0,0,0,120
+ALL,Ambient,liveness,0–1,120,0,107,10,0,0,0,120
+ALL,Ambient,loudness_db,dB,120,57,107,10,0,0,0,120
+ALL,Ambient,lyrical_content,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Ambient,mode,0=minor; 1=major,120,0,107,10,0,0,0,120
+ALL,Ambient,mood_heuristic,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Ambient,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),120,0,0,0,0,0,0,120
+ALL,Ambient,perceived_arousal,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Ambient,perceived_valence,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Ambient,personal_response,participant scale,120,0,0,0,0,0,0,120
+ALL,Ambient,popularity_current,provider- and date-specific,120,0,0,0,0,0,0,120
+ALL,Ambient,popularity_historical,integer 0–100,120,57,107,10,0,0,0,120
+ALL,Ambient,speechiness,0–1,120,0,107,10,0,0,0,120
+ALL,Ambient,tempo_bpm,BPM,120,120,107,10,1,0,0,120
+ALL,Ambient,time_signature,"source integer, beats per bar",120,0,106,9,0,0,0,120
+ALL,Ambient,vocal_presence,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Ambient,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),120,0,0,0,0,0,0,120
+ALL,Ambient,wikidata_vocal_track_claim,community recording type claim,120,0,0,0,0,0,0,120
+ALL,Classical,ab_danceability_dfa,Essentia DFA score (typically 0–3),120,0,0,0,0,0,0,120
+ALL,Classical,ab_duration_ms,ms (submitted file),120,0,0,0,0,0,0,120
+ALL,Classical,ab_key_pitch_class,integer 0–11; C=0,120,0,0,0,0,0,0,120
+ALL,Classical,ab_mode,0=minor; 1=major,120,0,0,0,0,0,0,120
+ALL,Classical,ab_replay_gain_db,dB replay gain,120,0,0,0,0,0,0,120
+ALL,Classical,ab_tempo_bpm,BPM,120,0,0,0,0,0,0,120
+ALL,Classical,acousticness,0–1,120,71,104,7,1,1,0,120
+ALL,Classical,audio_valence_proxy,0–1,120,104,104,7,1,1,0,120
+ALL,Classical,catalog_country,catalog text,120,49,0,0,0,0,0,120
+ALL,Classical,catalog_genre,catalog text,120,120,0,0,0,0,0,120
+ALL,Classical,catalog_subgenre,catalog text,120,120,0,0,0,0,0,120
+ALL,Classical,content_suitability,age-appropriate review,120,0,0,0,0,0,0,120
+ALL,Classical,danceability,0–1,120,0,104,7,0,0,0,120
+ALL,Classical,duration_ms,ms,120,71,104,7,13,9,0,120
+ALL,Classical,energy_raw,0–1,120,71,104,7,0,0,0,120
+ALL,Classical,explicit_flag,boolean,120,91,93,8,0,0,0,120
+ALL,Classical,familiarity,participant scale,120,0,0,0,0,0,0,120
+ALL,Classical,felt_arousal,participant scale,120,0,0,0,0,0,0,120
+ALL,Classical,felt_valence,participant scale,120,0,0,0,0,0,0,120
+ALL,Classical,goal_hypothesis,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Classical,instrumentalness,0–1,120,71,104,7,0,0,0,120
+ALL,Classical,key_pitch_class,integer 0–11; C=0,120,0,104,7,0,0,0,120
+ALL,Classical,legacy_energy_bin,integer 1–5,120,120,0,0,0,0,0,120
+ALL,Classical,liveness,0–1,120,0,104,7,0,0,0,120
+ALL,Classical,loudness_db,dB,120,71,104,7,0,0,0,120
+ALL,Classical,lyrical_content,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Classical,mode,0=minor; 1=major,120,0,104,7,0,0,0,120
+ALL,Classical,mood_heuristic,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Classical,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),120,0,0,0,0,0,0,120
+ALL,Classical,perceived_arousal,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Classical,perceived_valence,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Classical,personal_response,participant scale,120,0,0,0,0,0,0,120
+ALL,Classical,popularity_current,provider- and date-specific,120,0,0,0,0,0,0,120
+ALL,Classical,popularity_historical,integer 0–100,120,71,104,7,0,0,0,120
+ALL,Classical,speechiness,0–1,120,0,104,7,0,0,0,120
+ALL,Classical,tempo_bpm,BPM,120,120,104,7,1,1,0,120
+ALL,Classical,time_signature,"source integer, beats per bar",120,0,102,6,0,0,0,120
+ALL,Classical,vocal_presence,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Classical,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),120,0,0,0,0,0,0,120
+ALL,Classical,wikidata_vocal_track_claim,community recording type claim,120,0,0,0,0,0,0,120
+ALL,Country,ab_danceability_dfa,Essentia DFA score (typically 0–3),120,0,0,0,0,0,0,120
+ALL,Country,ab_duration_ms,ms (submitted file),120,0,0,0,0,0,0,120
+ALL,Country,ab_key_pitch_class,integer 0–11; C=0,120,0,0,0,0,0,0,120
+ALL,Country,ab_mode,0=minor; 1=major,120,0,0,0,0,0,0,120
+ALL,Country,ab_replay_gain_db,dB replay gain,120,0,0,0,0,0,0,120
+ALL,Country,ab_tempo_bpm,BPM,120,0,0,0,0,0,0,120
+ALL,Country,acousticness,0–1,120,91,118,2,3,2,0,120
+ALL,Country,audio_valence_proxy,0–1,120,119,118,2,6,4,0,120
+ALL,Country,catalog_country,catalog text,120,29,0,0,0,0,0,120
+ALL,Country,catalog_genre,catalog text,120,120,0,0,0,0,0,120
+ALL,Country,catalog_subgenre,catalog text,120,120,0,0,0,0,0,120
+ALL,Country,content_suitability,age-appropriate review,120,0,0,0,0,0,0,120
+ALL,Country,danceability,0–1,120,0,118,2,3,0,0,120
+ALL,Country,duration_ms,ms,120,91,118,2,20,14,0,120
+ALL,Country,energy_raw,0–1,120,91,118,2,2,1,0,120
+ALL,Country,explicit_flag,boolean,120,115,117,2,0,0,0,120
+ALL,Country,familiarity,participant scale,120,0,0,0,0,0,0,120
+ALL,Country,felt_arousal,participant scale,120,0,0,0,0,0,0,120
+ALL,Country,felt_valence,participant scale,120,0,0,0,0,0,0,120
+ALL,Country,goal_hypothesis,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Country,instrumentalness,0–1,120,91,118,2,2,2,0,120
+ALL,Country,key_pitch_class,integer 0–11; C=0,120,0,118,2,0,0,0,120
+ALL,Country,legacy_energy_bin,integer 1–5,120,120,0,0,0,0,0,120
+ALL,Country,liveness,0–1,120,0,118,2,1,0,0,120
+ALL,Country,loudness_db,dB,120,91,118,2,1,0,0,120
+ALL,Country,lyrical_content,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Country,mode,0=minor; 1=major,120,0,118,2,0,0,0,120
+ALL,Country,mood_heuristic,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Country,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),120,0,0,0,0,0,0,120
+ALL,Country,perceived_arousal,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Country,perceived_valence,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Country,personal_response,participant scale,120,0,0,0,0,0,0,120
+ALL,Country,popularity_current,provider- and date-specific,120,0,0,0,0,0,0,120
+ALL,Country,popularity_historical,integer 0–100,120,91,118,2,0,0,0,120
+ALL,Country,speechiness,0–1,120,0,118,2,5,0,0,120
+ALL,Country,tempo_bpm,BPM,120,120,118,2,4,1,0,120
+ALL,Country,time_signature,"source integer, beats per bar",120,0,118,2,0,0,0,120
+ALL,Country,vocal_presence,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Country,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),120,0,0,0,0,0,0,120
+ALL,Country,wikidata_vocal_track_claim,community recording type claim,120,0,0,0,0,0,0,120
+ALL,Electronic,ab_danceability_dfa,Essentia DFA score (typically 0–3),120,0,0,0,0,0,0,120
+ALL,Electronic,ab_duration_ms,ms (submitted file),120,0,0,0,0,0,0,120
+ALL,Electronic,ab_key_pitch_class,integer 0–11; C=0,120,0,0,0,0,0,0,120
+ALL,Electronic,ab_mode,0=minor; 1=major,120,0,0,0,0,0,0,120
+ALL,Electronic,ab_replay_gain_db,dB replay gain,120,0,0,0,0,0,0,120
+ALL,Electronic,ab_tempo_bpm,BPM,120,0,0,0,0,0,0,120
+ALL,Electronic,acousticness,0–1,120,24,95,19,1,1,0,120
+ALL,Electronic,audio_valence_proxy,0–1,120,96,95,19,2,1,0,120
+ALL,Electronic,catalog_country,catalog text,120,96,0,0,0,0,0,120
+ALL,Electronic,catalog_genre,catalog text,120,120,0,0,0,0,0,120
+ALL,Electronic,catalog_subgenre,catalog text,120,120,0,0,0,0,0,120
+ALL,Electronic,content_suitability,age-appropriate review,120,0,0,0,0,0,0,120
+ALL,Electronic,danceability,0–1,120,0,95,19,2,0,0,120
+ALL,Electronic,duration_ms,ms,120,24,95,19,13,3,0,120
+ALL,Electronic,energy_raw,0–1,120,24,95,19,2,1,0,120
+ALL,Electronic,explicit_flag,boolean,120,58,64,13,0,0,0,120
+ALL,Electronic,familiarity,participant scale,120,0,0,0,0,0,0,120
+ALL,Electronic,felt_arousal,participant scale,120,0,0,0,0,0,0,120
+ALL,Electronic,felt_valence,participant scale,120,0,0,0,0,0,0,120
+ALL,Electronic,goal_hypothesis,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Electronic,instrumentalness,0–1,120,24,95,19,1,1,0,120
+ALL,Electronic,key_pitch_class,integer 0–11; C=0,120,0,95,19,0,0,0,120
+ALL,Electronic,legacy_energy_bin,integer 1–5,120,120,0,0,0,0,0,120
+ALL,Electronic,liveness,0–1,120,0,95,19,0,0,0,120
+ALL,Electronic,loudness_db,dB,120,24,95,19,1,1,0,120
+ALL,Electronic,lyrical_content,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Electronic,mode,0=minor; 1=major,120,0,95,18,0,0,0,120
+ALL,Electronic,mood_heuristic,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Electronic,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),120,0,0,0,0,0,0,120
+ALL,Electronic,perceived_arousal,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Electronic,perceived_valence,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Electronic,personal_response,participant scale,120,0,0,0,0,0,0,120
+ALL,Electronic,popularity_current,provider- and date-specific,120,0,0,0,0,0,0,120
+ALL,Electronic,popularity_historical,integer 0–100,120,24,95,18,0,0,0,120
+ALL,Electronic,speechiness,0–1,120,0,95,19,2,0,0,120
+ALL,Electronic,tempo_bpm,BPM,120,120,95,19,2,2,0,120
+ALL,Electronic,time_signature,"source integer, beats per bar",120,0,95,16,0,0,0,120
+ALL,Electronic,vocal_presence,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Electronic,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),120,0,0,0,0,0,0,120
+ALL,Electronic,wikidata_vocal_track_claim,community recording type claim,120,0,0,0,0,0,0,120
+ALL,Hip-Hop,ab_danceability_dfa,Essentia DFA score (typically 0–3),149,0,0,0,0,0,0,149
+ALL,Hip-Hop,ab_duration_ms,ms (submitted file),149,0,0,0,0,0,0,149
+ALL,Hip-Hop,ab_key_pitch_class,integer 0–11; C=0,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,ab_mode,0=minor; 1=major,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,ab_replay_gain_db,dB replay gain,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,ab_tempo_bpm,BPM,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,acousticness,0–1,149,0,114,26,0,0,0,149
+ALL,Hip-Hop,audio_valence_proxy,0–1,149,114,114,26,0,0,0,149
+ALL,Hip-Hop,catalog_country,catalog text,149,149,0,0,0,0,0,149
+ALL,Hip-Hop,catalog_genre,catalog text,149,149,0,0,0,0,0,149
+ALL,Hip-Hop,catalog_subgenre,catalog text,149,149,0,0,0,0,0,149
+ALL,Hip-Hop,content_suitability,age-appropriate review,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,danceability,0–1,149,0,114,26,0,0,0,149
+ALL,Hip-Hop,duration_ms,ms,149,0,114,26,6,0,0,149
+ALL,Hip-Hop,energy_raw,0–1,149,0,114,26,0,0,0,149
+ALL,Hip-Hop,explicit_flag,boolean,149,76,45,10,0,0,0,149
+ALL,Hip-Hop,familiarity,participant scale,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,felt_arousal,participant scale,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,felt_valence,participant scale,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,goal_hypothesis,catalog categorical,149,149,0,0,0,0,0,149
+ALL,Hip-Hop,instrumentalness,0–1,149,0,114,26,0,0,0,149
+ALL,Hip-Hop,key_pitch_class,integer 0–11; C=0,149,0,114,26,0,0,0,149
+ALL,Hip-Hop,legacy_energy_bin,integer 1–5,149,149,0,0,0,0,0,149
+ALL,Hip-Hop,liveness,0–1,149,0,114,26,0,0,0,149
+ALL,Hip-Hop,loudness_db,dB,149,0,114,26,0,0,0,149
+ALL,Hip-Hop,lyrical_content,reviewed categorical,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,mode,0=minor; 1=major,149,0,114,25,0,0,0,149
+ALL,Hip-Hop,mood_heuristic,catalog categorical,149,149,0,0,0,0,0,149
+ALL,Hip-Hop,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),149,0,0,0,0,0,0,149
+ALL,Hip-Hop,perceived_arousal,source-specific annotation scale,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,perceived_valence,source-specific annotation scale,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,personal_response,participant scale,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,popularity_current,provider- and date-specific,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,popularity_historical,integer 0–100,149,0,114,25,0,0,0,149
+ALL,Hip-Hop,speechiness,0–1,149,0,114,26,0,0,0,149
+ALL,Hip-Hop,tempo_bpm,BPM,149,149,114,26,0,0,0,149
+ALL,Hip-Hop,time_signature,"source integer, beats per bar",149,0,114,20,0,0,0,149
+ALL,Hip-Hop,vocal_presence,reviewed categorical,149,0,0,0,0,0,0,149
+ALL,Hip-Hop,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),149,0,0,0,0,0,0,149
+ALL,Hip-Hop,wikidata_vocal_track_claim,community recording type claim,149,0,0,0,0,0,0,149
+ALL,Indie,ab_danceability_dfa,Essentia DFA score (typically 0–3),120,0,0,0,0,0,0,120
+ALL,Indie,ab_duration_ms,ms (submitted file),120,0,0,0,0,0,0,120
+ALL,Indie,ab_key_pitch_class,integer 0–11; C=0,120,0,0,0,0,0,0,120
+ALL,Indie,ab_mode,0=minor; 1=major,120,0,0,0,0,0,0,120
+ALL,Indie,ab_replay_gain_db,dB replay gain,120,0,0,0,0,0,0,120
+ALL,Indie,ab_tempo_bpm,BPM,120,0,0,0,0,0,0,120
+ALL,Indie,acousticness,0–1,120,57,118,2,3,1,0,120
+ALL,Indie,audio_valence_proxy,0–1,120,118,118,2,4,4,0,120
+ALL,Indie,catalog_country,catalog text,120,63,0,0,0,0,0,120
+ALL,Indie,catalog_genre,catalog text,120,120,0,0,0,0,0,120
+ALL,Indie,catalog_subgenre,catalog text,120,120,0,0,0,0,0,120
+ALL,Indie,content_suitability,age-appropriate review,120,0,0,0,0,0,0,120
+ALL,Indie,danceability,0–1,120,0,118,2,4,0,0,120
+ALL,Indie,duration_ms,ms,120,57,118,2,17,6,0,120
+ALL,Indie,energy_raw,0–1,120,57,118,2,3,1,0,120
+ALL,Indie,explicit_flag,boolean,120,84,84,4,0,0,0,120
+ALL,Indie,familiarity,participant scale,120,0,0,0,0,0,0,120
+ALL,Indie,felt_arousal,participant scale,120,0,0,0,0,0,0,120
+ALL,Indie,felt_valence,participant scale,120,0,0,0,0,0,0,120
+ALL,Indie,goal_hypothesis,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Indie,instrumentalness,0–1,120,57,118,2,3,2,0,120
+ALL,Indie,key_pitch_class,integer 0–11; C=0,120,0,118,2,0,0,0,120
+ALL,Indie,legacy_energy_bin,integer 1–5,120,120,0,0,0,0,0,120
+ALL,Indie,liveness,0–1,120,0,118,2,1,0,0,120
+ALL,Indie,loudness_db,dB,120,57,118,2,2,1,0,120
+ALL,Indie,lyrical_content,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Indie,mode,0=minor; 1=major,120,0,118,2,0,0,0,120
+ALL,Indie,mood_heuristic,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Indie,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),120,0,0,0,0,0,0,120
+ALL,Indie,perceived_arousal,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Indie,perceived_valence,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Indie,personal_response,participant scale,120,0,0,0,0,0,0,120
+ALL,Indie,popularity_current,provider- and date-specific,120,0,0,0,0,0,0,120
+ALL,Indie,popularity_historical,integer 0–100,120,57,118,2,0,0,0,120
+ALL,Indie,speechiness,0–1,120,0,118,2,3,0,0,120
+ALL,Indie,tempo_bpm,BPM,120,120,118,2,4,2,0,120
+ALL,Indie,time_signature,"source integer, beats per bar",120,0,117,2,0,0,0,120
+ALL,Indie,vocal_presence,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Indie,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),120,0,0,0,0,0,0,120
+ALL,Indie,wikidata_vocal_track_claim,community recording type claim,120,0,0,0,0,0,0,120
+ALL,Jazz,ab_danceability_dfa,Essentia DFA score (typically 0–3),120,0,0,0,0,0,0,120
+ALL,Jazz,ab_duration_ms,ms (submitted file),120,0,0,0,0,0,0,120
+ALL,Jazz,ab_key_pitch_class,integer 0–11; C=0,120,0,0,0,0,0,1,119
+ALL,Jazz,ab_mode,0=minor; 1=major,120,0,0,0,0,0,0,120
+ALL,Jazz,ab_replay_gain_db,dB replay gain,120,0,0,0,0,0,0,120
+ALL,Jazz,ab_tempo_bpm,BPM,120,0,0,0,0,0,0,120
+ALL,Jazz,acousticness,0–1,120,98,119,0,3,3,0,120
+ALL,Jazz,audio_valence_proxy,0–1,120,119,119,0,4,4,0,120
+ALL,Jazz,catalog_country,catalog text,120,22,0,0,0,0,0,120
+ALL,Jazz,catalog_genre,catalog text,120,120,0,0,0,0,0,120
+ALL,Jazz,catalog_subgenre,catalog text,120,120,0,0,0,0,0,120
+ALL,Jazz,content_suitability,age-appropriate review,120,0,0,0,0,0,0,120
+ALL,Jazz,danceability,0–1,120,0,119,0,3,0,0,120
+ALL,Jazz,duration_ms,ms,120,98,119,0,21,15,0,120
+ALL,Jazz,energy_raw,0–1,120,98,119,0,2,2,0,120
+ALL,Jazz,explicit_flag,boolean,120,118,119,0,0,0,0,120
+ALL,Jazz,familiarity,participant scale,120,0,0,0,0,0,0,120
+ALL,Jazz,felt_arousal,participant scale,120,0,0,0,0,0,0,120
+ALL,Jazz,felt_valence,participant scale,120,0,0,0,0,0,0,120
+ALL,Jazz,goal_hypothesis,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Jazz,instrumentalness,0–1,120,98,119,0,3,3,0,120
+ALL,Jazz,key_pitch_class,integer 0–11; C=0,120,0,119,0,0,0,0,120
+ALL,Jazz,legacy_energy_bin,integer 1–5,120,120,0,0,0,0,0,120
+ALL,Jazz,liveness,0–1,120,0,119,0,1,0,0,120
+ALL,Jazz,loudness_db,dB,120,98,119,0,3,3,0,120
+ALL,Jazz,lyrical_content,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Jazz,mode,0=minor; 1=major,120,0,119,0,0,0,0,120
+ALL,Jazz,mood_heuristic,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Jazz,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),120,0,0,0,0,0,0,120
+ALL,Jazz,perceived_arousal,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Jazz,perceived_valence,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Jazz,personal_response,participant scale,120,0,0,0,0,0,0,120
+ALL,Jazz,popularity_current,provider- and date-specific,120,0,0,0,0,0,0,120
+ALL,Jazz,popularity_historical,integer 0–100,120,98,119,0,0,0,0,120
+ALL,Jazz,speechiness,0–1,120,0,119,0,3,0,0,120
+ALL,Jazz,tempo_bpm,BPM,120,120,119,0,5,5,0,120
+ALL,Jazz,time_signature,"source integer, beats per bar",120,0,119,0,0,0,0,120
+ALL,Jazz,vocal_presence,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Jazz,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),120,0,0,0,0,0,1,119
+ALL,Jazz,wikidata_vocal_track_claim,community recording type claim,120,0,0,0,0,0,1,119
+ALL,Other,ab_danceability_dfa,Essentia DFA score (typically 0–3),24,0,0,0,0,0,0,24
+ALL,Other,ab_duration_ms,ms (submitted file),24,0,0,0,0,0,0,24
+ALL,Other,ab_key_pitch_class,integer 0–11; C=0,24,0,0,0,0,0,0,24
+ALL,Other,ab_mode,0=minor; 1=major,24,0,0,0,0,0,0,24
+ALL,Other,ab_replay_gain_db,dB replay gain,24,0,0,0,0,0,0,24
+ALL,Other,ab_tempo_bpm,BPM,24,0,0,0,0,0,0,24
+ALL,Other,acousticness,0–1,24,0,23,0,0,0,0,24
+ALL,Other,audio_valence_proxy,0–1,24,24,23,0,0,0,0,24
+ALL,Other,catalog_country,catalog text,24,24,0,0,0,0,0,24
+ALL,Other,catalog_genre,catalog text,24,24,0,0,0,0,0,24
+ALL,Other,catalog_subgenre,catalog text,24,24,0,0,0,0,0,24
+ALL,Other,content_suitability,age-appropriate review,24,0,0,0,0,0,0,24
+ALL,Other,danceability,0–1,24,0,23,0,1,0,0,24
+ALL,Other,duration_ms,ms,24,0,23,0,5,0,0,24
+ALL,Other,energy_raw,0–1,24,0,23,0,0,0,0,24
+ALL,Other,explicit_flag,boolean,24,20,19,0,0,0,0,24
+ALL,Other,familiarity,participant scale,24,0,0,0,0,0,0,24
+ALL,Other,felt_arousal,participant scale,24,0,0,0,0,0,0,24
+ALL,Other,felt_valence,participant scale,24,0,0,0,0,0,0,24
+ALL,Other,goal_hypothesis,catalog categorical,24,24,0,0,0,0,0,24
+ALL,Other,instrumentalness,0–1,24,0,23,0,0,0,0,24
+ALL,Other,key_pitch_class,integer 0–11; C=0,24,0,23,0,0,0,0,24
+ALL,Other,legacy_energy_bin,integer 1–5,24,24,0,0,0,0,0,24
+ALL,Other,liveness,0–1,24,0,23,0,0,0,0,24
+ALL,Other,loudness_db,dB,24,0,23,0,0,0,0,24
+ALL,Other,lyrical_content,reviewed categorical,24,0,0,0,0,0,0,24
+ALL,Other,mode,0=minor; 1=major,24,0,23,0,0,0,0,24
+ALL,Other,mood_heuristic,catalog categorical,24,24,0,0,0,0,0,24
+ALL,Other,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),24,0,0,0,0,0,0,24
+ALL,Other,perceived_arousal,source-specific annotation scale,24,0,0,0,0,0,0,24
+ALL,Other,perceived_valence,source-specific annotation scale,24,0,0,0,0,0,0,24
+ALL,Other,personal_response,participant scale,24,0,0,0,0,0,0,24
+ALL,Other,popularity_current,provider- and date-specific,24,0,0,0,0,0,0,24
+ALL,Other,popularity_historical,integer 0–100,24,0,23,0,0,0,0,24
+ALL,Other,speechiness,0–1,24,0,23,0,2,0,0,24
+ALL,Other,tempo_bpm,BPM,24,24,23,0,0,0,0,24
+ALL,Other,time_signature,"source integer, beats per bar",24,0,23,0,0,0,0,24
+ALL,Other,vocal_presence,reviewed categorical,24,0,0,0,0,0,0,24
+ALL,Other,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),24,0,0,0,0,0,0,24
+ALL,Other,wikidata_vocal_track_claim,community recording type claim,24,0,0,0,0,0,0,24
+ALL,Pop,ab_danceability_dfa,Essentia DFA score (typically 0–3),383,0,0,0,0,0,0,383
+ALL,Pop,ab_duration_ms,ms (submitted file),383,0,0,0,0,0,0,383
+ALL,Pop,ab_key_pitch_class,integer 0–11; C=0,383,0,0,0,0,0,0,383
+ALL,Pop,ab_mode,0=minor; 1=major,383,0,0,0,0,0,0,383
+ALL,Pop,ab_replay_gain_db,dB replay gain,383,0,0,0,0,0,0,383
+ALL,Pop,ab_tempo_bpm,BPM,383,0,0,0,0,0,0,383
+ALL,Pop,acousticness,0–1,383,0,210,112,3,0,0,383
+ALL,Pop,audio_valence_proxy,0–1,383,219,210,112,7,2,0,383
+ALL,Pop,catalog_country,catalog text,383,383,0,0,0,0,0,383
+ALL,Pop,catalog_genre,catalog text,383,383,0,0,0,0,0,383
+ALL,Pop,catalog_subgenre,catalog text,383,383,0,0,0,0,0,383
+ALL,Pop,content_suitability,age-appropriate review,383,0,0,0,0,0,0,383
+ALL,Pop,danceability,0–1,383,0,210,112,6,0,0,383
+ALL,Pop,duration_ms,ms,383,0,210,112,33,0,0,383
+ALL,Pop,energy_raw,0–1,383,0,210,112,3,0,0,383
+ALL,Pop,explicit_flag,boolean,383,134,125,36,0,0,0,383
+ALL,Pop,familiarity,participant scale,383,0,0,0,0,0,0,383
+ALL,Pop,felt_arousal,participant scale,383,0,0,0,0,0,0,383
+ALL,Pop,felt_valence,participant scale,383,0,0,0,0,0,0,383
+ALL,Pop,goal_hypothesis,catalog categorical,383,383,0,0,0,0,0,383
+ALL,Pop,instrumentalness,0–1,383,0,210,112,3,0,0,383
+ALL,Pop,key_pitch_class,integer 0–11; C=0,383,0,210,112,1,0,0,383
+ALL,Pop,legacy_energy_bin,integer 1–5,383,383,0,0,0,0,0,383
+ALL,Pop,liveness,0–1,383,0,210,112,2,0,0,383
+ALL,Pop,loudness_db,dB,383,0,210,112,3,0,0,383
+ALL,Pop,lyrical_content,reviewed categorical,383,0,0,0,0,0,0,383
+ALL,Pop,mode,0=minor; 1=major,383,0,210,110,0,0,0,383
+ALL,Pop,mood_heuristic,catalog categorical,383,383,0,0,0,0,0,383
+ALL,Pop,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),383,0,0,0,0,0,0,383
+ALL,Pop,perceived_arousal,source-specific annotation scale,383,0,0,0,0,0,0,383
+ALL,Pop,perceived_valence,source-specific annotation scale,383,0,0,0,0,0,0,383
+ALL,Pop,personal_response,participant scale,383,0,0,0,0,0,0,383
+ALL,Pop,popularity_current,provider- and date-specific,383,0,0,0,0,0,0,383
+ALL,Pop,popularity_historical,integer 0–100,383,0,210,110,0,0,0,383
+ALL,Pop,speechiness,0–1,383,0,210,112,7,0,0,383
+ALL,Pop,tempo_bpm,BPM,383,383,210,112,7,2,0,383
+ALL,Pop,time_signature,"source integer, beats per bar",383,0,210,107,0,0,0,383
+ALL,Pop,vocal_presence,reviewed categorical,383,0,0,0,0,0,0,383
+ALL,Pop,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),383,0,0,0,0,0,0,383
+ALL,Pop,wikidata_vocal_track_claim,community recording type claim,383,0,0,0,0,0,0,383
+ALL,R&B/Soul,ab_danceability_dfa,Essentia DFA score (typically 0–3),120,0,0,0,0,0,0,120
+ALL,R&B/Soul,ab_duration_ms,ms (submitted file),120,0,0,0,0,0,0,120
+ALL,R&B/Soul,ab_key_pitch_class,integer 0–11; C=0,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,ab_mode,0=minor; 1=major,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,ab_replay_gain_db,dB replay gain,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,ab_tempo_bpm,BPM,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,acousticness,0–1,120,72,112,6,7,3,0,120
+ALL,R&B/Soul,audio_valence_proxy,0–1,120,112,112,6,7,5,0,120
+ALL,R&B/Soul,catalog_country,catalog text,120,48,0,0,0,0,0,120
+ALL,R&B/Soul,catalog_genre,catalog text,120,120,0,0,0,0,0,120
+ALL,R&B/Soul,catalog_subgenre,catalog text,120,120,0,0,0,0,0,120
+ALL,R&B/Soul,content_suitability,age-appropriate review,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,danceability,0–1,120,0,112,6,6,0,0,120
+ALL,R&B/Soul,duration_ms,ms,120,72,112,6,22,14,0,120
+ALL,R&B/Soul,energy_raw,0–1,120,72,112,6,7,2,0,120
+ALL,R&B/Soul,explicit_flag,boolean,120,97,99,5,0,0,0,120
+ALL,R&B/Soul,familiarity,participant scale,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,felt_arousal,participant scale,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,felt_valence,participant scale,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,goal_hypothesis,catalog categorical,120,120,0,0,0,0,0,120
+ALL,R&B/Soul,instrumentalness,0–1,120,72,112,6,6,4,0,120
+ALL,R&B/Soul,key_pitch_class,integer 0–11; C=0,120,0,112,6,0,0,0,120
+ALL,R&B/Soul,legacy_energy_bin,integer 1–5,120,120,0,0,0,0,0,120
+ALL,R&B/Soul,liveness,0–1,120,0,112,6,3,0,0,120
+ALL,R&B/Soul,loudness_db,dB,120,72,112,6,5,2,0,120
+ALL,R&B/Soul,lyrical_content,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,mode,0=minor; 1=major,120,0,112,5,0,0,0,120
+ALL,R&B/Soul,mood_heuristic,catalog categorical,120,120,0,0,0,0,0,120
+ALL,R&B/Soul,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),120,0,0,0,0,0,0,120
+ALL,R&B/Soul,perceived_arousal,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,perceived_valence,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,personal_response,participant scale,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,popularity_current,provider- and date-specific,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,popularity_historical,integer 0–100,120,72,112,5,0,0,0,120
+ALL,R&B/Soul,speechiness,0–1,120,0,112,6,11,0,0,120
+ALL,R&B/Soul,tempo_bpm,BPM,120,120,112,6,11,6,0,120
+ALL,R&B/Soul,time_signature,"source integer, beats per bar",120,0,112,5,0,0,0,120
+ALL,R&B/Soul,vocal_presence,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,R&B/Soul,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),120,0,0,0,0,0,0,120
+ALL,R&B/Soul,wikidata_vocal_track_claim,community recording type claim,120,0,0,0,0,0,0,120
+ALL,Rock,ab_danceability_dfa,Essentia DFA score (typically 0–3),120,0,0,0,0,0,0,120
+ALL,Rock,ab_duration_ms,ms (submitted file),120,0,0,0,0,0,0,120
+ALL,Rock,ab_key_pitch_class,integer 0–11; C=0,120,0,0,0,0,0,0,120
+ALL,Rock,ab_mode,0=minor; 1=major,120,0,0,0,0,0,1,119
+ALL,Rock,ab_replay_gain_db,dB replay gain,120,0,0,0,0,0,0,120
+ALL,Rock,ab_tempo_bpm,BPM,120,0,0,0,0,0,0,120
+ALL,Rock,acousticness,0–1,120,6,83,28,5,1,0,120
+ALL,Rock,audio_valence_proxy,0–1,120,84,83,28,8,2,0,120
+ALL,Rock,catalog_country,catalog text,120,114,0,0,0,0,0,120
+ALL,Rock,catalog_genre,catalog text,120,120,0,0,0,0,0,120
+ALL,Rock,catalog_subgenre,catalog text,120,120,0,0,0,0,0,120
+ALL,Rock,content_suitability,age-appropriate review,120,0,0,0,0,0,0,120
+ALL,Rock,danceability,0–1,120,0,83,28,10,0,0,120
+ALL,Rock,duration_ms,ms,120,6,83,28,30,1,0,120
+ALL,Rock,energy_raw,0–1,120,6,83,28,5,1,0,120
+ALL,Rock,explicit_flag,boolean,120,41,72,23,0,0,0,120
+ALL,Rock,familiarity,participant scale,120,0,0,0,0,0,0,120
+ALL,Rock,felt_arousal,participant scale,120,0,0,0,0,0,0,120
+ALL,Rock,felt_valence,participant scale,120,0,0,0,0,0,0,120
+ALL,Rock,goal_hypothesis,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Rock,instrumentalness,0–1,120,6,83,28,7,0,0,120
+ALL,Rock,key_pitch_class,integer 0–11; C=0,120,0,83,28,0,0,0,120
+ALL,Rock,legacy_energy_bin,integer 1–5,120,120,0,0,0,0,0,120
+ALL,Rock,liveness,0–1,120,0,83,28,2,0,0,120
+ALL,Rock,loudness_db,dB,120,6,83,28,3,1,0,120
+ALL,Rock,lyrical_content,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Rock,mode,0=minor; 1=major,120,0,83,28,0,0,0,120
+ALL,Rock,mood_heuristic,catalog categorical,120,120,0,0,0,0,0,120
+ALL,Rock,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),120,0,0,0,0,0,0,120
+ALL,Rock,perceived_arousal,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Rock,perceived_valence,source-specific annotation scale,120,0,0,0,0,0,0,120
+ALL,Rock,personal_response,participant scale,120,0,0,0,0,0,0,120
+ALL,Rock,popularity_current,provider- and date-specific,120,0,0,0,0,0,0,120
+ALL,Rock,popularity_historical,integer 0–100,120,6,83,28,0,0,0,120
+ALL,Rock,speechiness,0–1,120,0,83,28,6,0,0,120
+ALL,Rock,tempo_bpm,BPM,120,120,83,28,8,2,0,120
+ALL,Rock,time_signature,"source integer, beats per bar",120,0,83,26,0,0,0,120
+ALL,Rock,vocal_presence,reviewed categorical,120,0,0,0,0,0,0,120
+ALL,Rock,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),120,0,0,0,0,0,1,119
+ALL,Rock,wikidata_vocal_track_claim,community recording type claim,120,0,0,0,0,0,1,119
+legacy,ALL,ab_danceability_dfa,Essentia DFA score (typically 0–3),1040,0,0,0,0,0,0,1040
+legacy,ALL,ab_duration_ms,ms (submitted file),1040,0,0,0,0,0,0,1040
+legacy,ALL,ab_key_pitch_class,integer 0–11; C=0,1040,0,0,0,0,0,0,1040
+legacy,ALL,ab_mode,0=minor; 1=major,1040,0,0,0,0,0,1,1039
+legacy,ALL,ab_replay_gain_db,dB replay gain,1040,0,0,0,0,0,0,1040
+legacy,ALL,ab_tempo_bpm,BPM,1040,0,0,0,0,0,0,1040
+legacy,ALL,acousticness,0–1,1040,0,727,212,14,0,0,1040
+legacy,ALL,audio_valence_proxy,0–1,1040,740,727,212,23,6,0,1040
+legacy,ALL,catalog_country,catalog text,1040,1040,0,0,0,0,0,1040
+legacy,ALL,catalog_genre,catalog text,1040,1040,0,0,0,0,0,1040
+legacy,ALL,catalog_subgenre,catalog text,1040,1040,0,0,0,0,0,1040
+legacy,ALL,content_suitability,age-appropriate review,1040,0,0,0,0,0,0,1040
+legacy,ALL,danceability,0–1,1040,0,727,212,25,0,0,1040
+legacy,ALL,duration_ms,ms,1040,0,727,212,123,0,0,1040
+legacy,ALL,energy_raw,0–1,1040,0,727,212,17,0,0,1040
+legacy,ALL,explicit_flag,boolean,1040,435,447,114,0,0,0,1040
+legacy,ALL,familiarity,participant scale,1040,0,0,0,0,0,0,1040
+legacy,ALL,felt_arousal,participant scale,1040,0,0,0,0,0,0,1040
+legacy,ALL,felt_valence,participant scale,1040,0,0,0,0,0,0,1040
+legacy,ALL,goal_hypothesis,catalog categorical,1040,1040,0,0,0,0,0,1040
+legacy,ALL,instrumentalness,0–1,1040,0,727,212,14,0,0,1040
+legacy,ALL,key_pitch_class,integer 0–11; C=0,1040,0,727,212,1,0,0,1040
+legacy,ALL,legacy_energy_bin,integer 1–5,1040,1040,0,0,0,0,0,1040
+legacy,ALL,liveness,0–1,1040,0,727,212,7,0,0,1040
+legacy,ALL,loudness_db,dB,1040,0,727,212,10,0,0,1040
+legacy,ALL,lyrical_content,reviewed categorical,1040,0,0,0,0,0,0,1040
+legacy,ALL,mode,0=minor; 1=major,1040,0,727,207,0,0,0,1040
+legacy,ALL,mood_heuristic,catalog categorical,1040,1040,0,0,0,0,0,1040
+legacy,ALL,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),1040,0,0,0,0,0,0,1040
+legacy,ALL,perceived_arousal,source-specific annotation scale,1040,0,0,0,0,0,0,1040
+legacy,ALL,perceived_valence,source-specific annotation scale,1040,0,0,0,0,0,0,1040
+legacy,ALL,personal_response,participant scale,1040,0,0,0,0,0,0,1040
+legacy,ALL,popularity_current,provider- and date-specific,1040,0,0,0,0,0,0,1040
+legacy,ALL,popularity_historical,integer 0–100,1040,0,727,207,0,0,0,1040
+legacy,ALL,speechiness,0–1,1040,0,727,212,26,0,0,1040
+legacy,ALL,tempo_bpm,BPM,1040,1040,727,212,26,4,0,1040
+legacy,ALL,time_signature,"source integer, beats per bar",1040,0,724,193,0,0,0,1040
+legacy,ALL,vocal_presence,reviewed categorical,1040,0,0,0,0,0,0,1040
+legacy,ALL,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),1040,0,0,0,0,0,1,1039
+legacy,ALL,wikidata_vocal_track_claim,community recording type claim,1040,0,0,0,0,0,1,1039
+legacy,Ambient,ab_danceability_dfa,Essentia DFA score (typically 0–3),63,0,0,0,0,0,0,63
+legacy,Ambient,ab_duration_ms,ms (submitted file),63,0,0,0,0,0,0,63
+legacy,Ambient,ab_key_pitch_class,integer 0–11; C=0,63,0,0,0,0,0,0,63
+legacy,Ambient,ab_mode,0=minor; 1=major,63,0,0,0,0,0,0,63
+legacy,Ambient,ab_replay_gain_db,dB replay gain,63,0,0,0,0,0,0,63
+legacy,Ambient,ab_tempo_bpm,BPM,63,0,0,0,0,0,0,63
+legacy,Ambient,acousticness,0–1,63,0,50,10,0,0,0,63
+legacy,Ambient,audio_valence_proxy,0–1,63,50,50,10,1,0,0,63
+legacy,Ambient,catalog_country,catalog text,63,63,0,0,0,0,0,63
+legacy,Ambient,catalog_genre,catalog text,63,63,0,0,0,0,0,63
+legacy,Ambient,catalog_subgenre,catalog text,63,63,0,0,0,0,0,63
+legacy,Ambient,content_suitability,age-appropriate review,63,0,0,0,0,0,0,63
+legacy,Ambient,danceability,0–1,63,0,50,10,1,0,0,63
+legacy,Ambient,duration_ms,ms,63,0,50,10,5,0,0,63
+legacy,Ambient,energy_raw,0–1,63,0,50,10,1,0,0,63
+legacy,Ambient,explicit_flag,boolean,63,20,29,13,0,0,0,63
+legacy,Ambient,familiarity,participant scale,63,0,0,0,0,0,0,63
+legacy,Ambient,felt_arousal,participant scale,63,0,0,0,0,0,0,63
+legacy,Ambient,felt_valence,participant scale,63,0,0,0,0,0,0,63
+legacy,Ambient,goal_hypothesis,catalog categorical,63,63,0,0,0,0,0,63
+legacy,Ambient,instrumentalness,0–1,63,0,50,10,1,0,0,63
+legacy,Ambient,key_pitch_class,integer 0–11; C=0,63,0,50,10,0,0,0,63
+legacy,Ambient,legacy_energy_bin,integer 1–5,63,63,0,0,0,0,0,63
+legacy,Ambient,liveness,0–1,63,0,50,10,0,0,0,63
+legacy,Ambient,loudness_db,dB,63,0,50,10,0,0,0,63
+legacy,Ambient,lyrical_content,reviewed categorical,63,0,0,0,0,0,0,63
+legacy,Ambient,mode,0=minor; 1=major,63,0,50,10,0,0,0,63
+legacy,Ambient,mood_heuristic,catalog categorical,63,63,0,0,0,0,0,63
+legacy,Ambient,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),63,0,0,0,0,0,0,63
+legacy,Ambient,perceived_arousal,source-specific annotation scale,63,0,0,0,0,0,0,63
+legacy,Ambient,perceived_valence,source-specific annotation scale,63,0,0,0,0,0,0,63
+legacy,Ambient,personal_response,participant scale,63,0,0,0,0,0,0,63
+legacy,Ambient,popularity_current,provider- and date-specific,63,0,0,0,0,0,0,63
+legacy,Ambient,popularity_historical,integer 0–100,63,0,50,10,0,0,0,63
+legacy,Ambient,speechiness,0–1,63,0,50,10,0,0,0,63
+legacy,Ambient,tempo_bpm,BPM,63,63,50,10,1,0,0,63
+legacy,Ambient,time_signature,"source integer, beats per bar",63,0,49,9,0,0,0,63
+legacy,Ambient,vocal_presence,reviewed categorical,63,0,0,0,0,0,0,63
+legacy,Ambient,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),63,0,0,0,0,0,0,63
+legacy,Ambient,wikidata_vocal_track_claim,community recording type claim,63,0,0,0,0,0,0,63
+legacy,Classical,ab_danceability_dfa,Essentia DFA score (typically 0–3),49,0,0,0,0,0,0,49
+legacy,Classical,ab_duration_ms,ms (submitted file),49,0,0,0,0,0,0,49
+legacy,Classical,ab_key_pitch_class,integer 0–11; C=0,49,0,0,0,0,0,0,49
+legacy,Classical,ab_mode,0=minor; 1=major,49,0,0,0,0,0,0,49
+legacy,Classical,ab_replay_gain_db,dB replay gain,49,0,0,0,0,0,0,49
+legacy,Classical,ab_tempo_bpm,BPM,49,0,0,0,0,0,0,49
+legacy,Classical,acousticness,0–1,49,0,33,7,0,0,0,49
+legacy,Classical,audio_valence_proxy,0–1,49,33,33,7,0,0,0,49
+legacy,Classical,catalog_country,catalog text,49,49,0,0,0,0,0,49
+legacy,Classical,catalog_genre,catalog text,49,49,0,0,0,0,0,49
+legacy,Classical,catalog_subgenre,catalog text,49,49,0,0,0,0,0,49
+legacy,Classical,content_suitability,age-appropriate review,49,0,0,0,0,0,0,49
+legacy,Classical,danceability,0–1,49,0,33,7,0,0,0,49
+legacy,Classical,duration_ms,ms,49,0,33,7,4,0,0,49
+legacy,Classical,energy_raw,0–1,49,0,33,7,0,0,0,49
+legacy,Classical,explicit_flag,boolean,49,20,22,8,0,0,0,49
+legacy,Classical,familiarity,participant scale,49,0,0,0,0,0,0,49
+legacy,Classical,felt_arousal,participant scale,49,0,0,0,0,0,0,49
+legacy,Classical,felt_valence,participant scale,49,0,0,0,0,0,0,49
+legacy,Classical,goal_hypothesis,catalog categorical,49,49,0,0,0,0,0,49
+legacy,Classical,instrumentalness,0–1,49,0,33,7,0,0,0,49
+legacy,Classical,key_pitch_class,integer 0–11; C=0,49,0,33,7,0,0,0,49
+legacy,Classical,legacy_energy_bin,integer 1–5,49,49,0,0,0,0,0,49
+legacy,Classical,liveness,0–1,49,0,33,7,0,0,0,49
+legacy,Classical,loudness_db,dB,49,0,33,7,0,0,0,49
+legacy,Classical,lyrical_content,reviewed categorical,49,0,0,0,0,0,0,49
+legacy,Classical,mode,0=minor; 1=major,49,0,33,7,0,0,0,49
+legacy,Classical,mood_heuristic,catalog categorical,49,49,0,0,0,0,0,49
+legacy,Classical,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),49,0,0,0,0,0,0,49
+legacy,Classical,perceived_arousal,source-specific annotation scale,49,0,0,0,0,0,0,49
+legacy,Classical,perceived_valence,source-specific annotation scale,49,0,0,0,0,0,0,49
+legacy,Classical,personal_response,participant scale,49,0,0,0,0,0,0,49
+legacy,Classical,popularity_current,provider- and date-specific,49,0,0,0,0,0,0,49
+legacy,Classical,popularity_historical,integer 0–100,49,0,33,7,0,0,0,49
+legacy,Classical,speechiness,0–1,49,0,33,7,0,0,0,49
+legacy,Classical,tempo_bpm,BPM,49,49,33,7,0,0,0,49
+legacy,Classical,time_signature,"source integer, beats per bar",49,0,31,6,0,0,0,49
+legacy,Classical,vocal_presence,reviewed categorical,49,0,0,0,0,0,0,49
+legacy,Classical,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),49,0,0,0,0,0,0,49
+legacy,Classical,wikidata_vocal_track_claim,community recording type claim,49,0,0,0,0,0,0,49
+legacy,Country,ab_danceability_dfa,Essentia DFA score (typically 0–3),29,0,0,0,0,0,0,29
+legacy,Country,ab_duration_ms,ms (submitted file),29,0,0,0,0,0,0,29
+legacy,Country,ab_key_pitch_class,integer 0–11; C=0,29,0,0,0,0,0,0,29
+legacy,Country,ab_mode,0=minor; 1=major,29,0,0,0,0,0,0,29
+legacy,Country,ab_replay_gain_db,dB replay gain,29,0,0,0,0,0,0,29
+legacy,Country,ab_tempo_bpm,BPM,29,0,0,0,0,0,0,29
+legacy,Country,acousticness,0–1,29,0,27,2,1,0,0,29
+legacy,Country,audio_valence_proxy,0–1,29,28,27,2,3,1,0,29
+legacy,Country,catalog_country,catalog text,29,29,0,0,0,0,0,29
+legacy,Country,catalog_genre,catalog text,29,29,0,0,0,0,0,29
+legacy,Country,catalog_subgenre,catalog text,29,29,0,0,0,0,0,29
+legacy,Country,content_suitability,age-appropriate review,29,0,0,0,0,0,0,29
+legacy,Country,danceability,0–1,29,0,27,2,3,0,0,29
+legacy,Country,duration_ms,ms,29,0,27,2,6,0,0,29
+legacy,Country,energy_raw,0–1,29,0,27,2,1,0,0,29
+legacy,Country,explicit_flag,boolean,29,24,26,2,0,0,0,29
+legacy,Country,familiarity,participant scale,29,0,0,0,0,0,0,29
+legacy,Country,felt_arousal,participant scale,29,0,0,0,0,0,0,29
+legacy,Country,felt_valence,participant scale,29,0,0,0,0,0,0,29
+legacy,Country,goal_hypothesis,catalog categorical,29,29,0,0,0,0,0,29
+legacy,Country,instrumentalness,0–1,29,0,27,2,0,0,0,29
+legacy,Country,key_pitch_class,integer 0–11; C=0,29,0,27,2,0,0,0,29
+legacy,Country,legacy_energy_bin,integer 1–5,29,29,0,0,0,0,0,29
+legacy,Country,liveness,0–1,29,0,27,2,1,0,0,29
+legacy,Country,loudness_db,dB,29,0,27,2,1,0,0,29
+legacy,Country,lyrical_content,reviewed categorical,29,0,0,0,0,0,0,29
+legacy,Country,mode,0=minor; 1=major,29,0,27,2,0,0,0,29
+legacy,Country,mood_heuristic,catalog categorical,29,29,0,0,0,0,0,29
+legacy,Country,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),29,0,0,0,0,0,0,29
+legacy,Country,perceived_arousal,source-specific annotation scale,29,0,0,0,0,0,0,29
+legacy,Country,perceived_valence,source-specific annotation scale,29,0,0,0,0,0,0,29
+legacy,Country,personal_response,participant scale,29,0,0,0,0,0,0,29
+legacy,Country,popularity_current,provider- and date-specific,29,0,0,0,0,0,0,29
+legacy,Country,popularity_historical,integer 0–100,29,0,27,2,0,0,0,29
+legacy,Country,speechiness,0–1,29,0,27,2,3,0,0,29
+legacy,Country,tempo_bpm,BPM,29,29,27,2,3,0,0,29
+legacy,Country,time_signature,"source integer, beats per bar",29,0,27,2,0,0,0,29
+legacy,Country,vocal_presence,reviewed categorical,29,0,0,0,0,0,0,29
+legacy,Country,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),29,0,0,0,0,0,0,29
+legacy,Country,wikidata_vocal_track_claim,community recording type claim,29,0,0,0,0,0,0,29
+legacy,Electronic,ab_danceability_dfa,Essentia DFA score (typically 0–3),96,0,0,0,0,0,0,96
+legacy,Electronic,ab_duration_ms,ms (submitted file),96,0,0,0,0,0,0,96
+legacy,Electronic,ab_key_pitch_class,integer 0–11; C=0,96,0,0,0,0,0,0,96
+legacy,Electronic,ab_mode,0=minor; 1=major,96,0,0,0,0,0,0,96
+legacy,Electronic,ab_replay_gain_db,dB replay gain,96,0,0,0,0,0,0,96
+legacy,Electronic,ab_tempo_bpm,BPM,96,0,0,0,0,0,0,96
+legacy,Electronic,acousticness,0–1,96,0,71,19,0,0,0,96
+legacy,Electronic,audio_valence_proxy,0–1,96,72,71,19,1,0,0,96
+legacy,Electronic,catalog_country,catalog text,96,96,0,0,0,0,0,96
+legacy,Electronic,catalog_genre,catalog text,96,96,0,0,0,0,0,96
+legacy,Electronic,catalog_subgenre,catalog text,96,96,0,0,0,0,0,96
+legacy,Electronic,content_suitability,age-appropriate review,96,0,0,0,0,0,0,96
+legacy,Electronic,danceability,0–1,96,0,71,19,1,0,0,96
+legacy,Electronic,duration_ms,ms,96,0,71,19,10,0,0,96
+legacy,Electronic,energy_raw,0–1,96,0,71,19,1,0,0,96
+legacy,Electronic,explicit_flag,boolean,96,34,40,13,0,0,0,96
+legacy,Electronic,familiarity,participant scale,96,0,0,0,0,0,0,96
+legacy,Electronic,felt_arousal,participant scale,96,0,0,0,0,0,0,96
+legacy,Electronic,felt_valence,participant scale,96,0,0,0,0,0,0,96
+legacy,Electronic,goal_hypothesis,catalog categorical,96,96,0,0,0,0,0,96
+legacy,Electronic,instrumentalness,0–1,96,0,71,19,0,0,0,96
+legacy,Electronic,key_pitch_class,integer 0–11; C=0,96,0,71,19,0,0,0,96
+legacy,Electronic,legacy_energy_bin,integer 1–5,96,96,0,0,0,0,0,96
+legacy,Electronic,liveness,0–1,96,0,71,19,0,0,0,96
+legacy,Electronic,loudness_db,dB,96,0,71,19,0,0,0,96
+legacy,Electronic,lyrical_content,reviewed categorical,96,0,0,0,0,0,0,96
+legacy,Electronic,mode,0=minor; 1=major,96,0,71,18,0,0,0,96
+legacy,Electronic,mood_heuristic,catalog categorical,96,96,0,0,0,0,0,96
+legacy,Electronic,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),96,0,0,0,0,0,0,96
+legacy,Electronic,perceived_arousal,source-specific annotation scale,96,0,0,0,0,0,0,96
+legacy,Electronic,perceived_valence,source-specific annotation scale,96,0,0,0,0,0,0,96
+legacy,Electronic,personal_response,participant scale,96,0,0,0,0,0,0,96
+legacy,Electronic,popularity_current,provider- and date-specific,96,0,0,0,0,0,0,96
+legacy,Electronic,popularity_historical,integer 0–100,96,0,71,18,0,0,0,96
+legacy,Electronic,speechiness,0–1,96,0,71,19,1,0,0,96
+legacy,Electronic,tempo_bpm,BPM,96,96,71,19,1,1,0,96
+legacy,Electronic,time_signature,"source integer, beats per bar",96,0,71,16,0,0,0,96
+legacy,Electronic,vocal_presence,reviewed categorical,96,0,0,0,0,0,0,96
+legacy,Electronic,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),96,0,0,0,0,0,0,96
+legacy,Electronic,wikidata_vocal_track_claim,community recording type claim,96,0,0,0,0,0,0,96
+legacy,Hip-Hop,ab_danceability_dfa,Essentia DFA score (typically 0–3),149,0,0,0,0,0,0,149
+legacy,Hip-Hop,ab_duration_ms,ms (submitted file),149,0,0,0,0,0,0,149
+legacy,Hip-Hop,ab_key_pitch_class,integer 0–11; C=0,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,ab_mode,0=minor; 1=major,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,ab_replay_gain_db,dB replay gain,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,ab_tempo_bpm,BPM,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,acousticness,0–1,149,0,114,26,0,0,0,149
+legacy,Hip-Hop,audio_valence_proxy,0–1,149,114,114,26,0,0,0,149
+legacy,Hip-Hop,catalog_country,catalog text,149,149,0,0,0,0,0,149
+legacy,Hip-Hop,catalog_genre,catalog text,149,149,0,0,0,0,0,149
+legacy,Hip-Hop,catalog_subgenre,catalog text,149,149,0,0,0,0,0,149
+legacy,Hip-Hop,content_suitability,age-appropriate review,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,danceability,0–1,149,0,114,26,0,0,0,149
+legacy,Hip-Hop,duration_ms,ms,149,0,114,26,6,0,0,149
+legacy,Hip-Hop,energy_raw,0–1,149,0,114,26,0,0,0,149
+legacy,Hip-Hop,explicit_flag,boolean,149,76,45,10,0,0,0,149
+legacy,Hip-Hop,familiarity,participant scale,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,felt_arousal,participant scale,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,felt_valence,participant scale,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,goal_hypothesis,catalog categorical,149,149,0,0,0,0,0,149
+legacy,Hip-Hop,instrumentalness,0–1,149,0,114,26,0,0,0,149
+legacy,Hip-Hop,key_pitch_class,integer 0–11; C=0,149,0,114,26,0,0,0,149
+legacy,Hip-Hop,legacy_energy_bin,integer 1–5,149,149,0,0,0,0,0,149
+legacy,Hip-Hop,liveness,0–1,149,0,114,26,0,0,0,149
+legacy,Hip-Hop,loudness_db,dB,149,0,114,26,0,0,0,149
+legacy,Hip-Hop,lyrical_content,reviewed categorical,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,mode,0=minor; 1=major,149,0,114,25,0,0,0,149
+legacy,Hip-Hop,mood_heuristic,catalog categorical,149,149,0,0,0,0,0,149
+legacy,Hip-Hop,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),149,0,0,0,0,0,0,149
+legacy,Hip-Hop,perceived_arousal,source-specific annotation scale,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,perceived_valence,source-specific annotation scale,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,personal_response,participant scale,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,popularity_current,provider- and date-specific,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,popularity_historical,integer 0–100,149,0,114,25,0,0,0,149
+legacy,Hip-Hop,speechiness,0–1,149,0,114,26,0,0,0,149
+legacy,Hip-Hop,tempo_bpm,BPM,149,149,114,26,0,0,0,149
+legacy,Hip-Hop,time_signature,"source integer, beats per bar",149,0,114,20,0,0,0,149
+legacy,Hip-Hop,vocal_presence,reviewed categorical,149,0,0,0,0,0,0,149
+legacy,Hip-Hop,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),149,0,0,0,0,0,0,149
+legacy,Hip-Hop,wikidata_vocal_track_claim,community recording type claim,149,0,0,0,0,0,0,149
+legacy,Indie,ab_danceability_dfa,Essentia DFA score (typically 0–3),63,0,0,0,0,0,0,63
+legacy,Indie,ab_duration_ms,ms (submitted file),63,0,0,0,0,0,0,63
+legacy,Indie,ab_key_pitch_class,integer 0–11; C=0,63,0,0,0,0,0,0,63
+legacy,Indie,ab_mode,0=minor; 1=major,63,0,0,0,0,0,0,63
+legacy,Indie,ab_replay_gain_db,dB replay gain,63,0,0,0,0,0,0,63
+legacy,Indie,ab_tempo_bpm,BPM,63,0,0,0,0,0,0,63
+legacy,Indie,acousticness,0–1,63,0,61,2,2,0,0,63
+legacy,Indie,audio_valence_proxy,0–1,63,61,61,2,1,1,0,63
+legacy,Indie,catalog_country,catalog text,63,63,0,0,0,0,0,63
+legacy,Indie,catalog_genre,catalog text,63,63,0,0,0,0,0,63
+legacy,Indie,catalog_subgenre,catalog text,63,63,0,0,0,0,0,63
+legacy,Indie,content_suitability,age-appropriate review,63,0,0,0,0,0,0,63
+legacy,Indie,danceability,0–1,63,0,61,2,2,0,0,63
+legacy,Indie,duration_ms,ms,63,0,61,2,11,0,0,63
+legacy,Indie,energy_raw,0–1,63,0,61,2,2,0,0,63
+legacy,Indie,explicit_flag,boolean,63,27,27,4,0,0,0,63
+legacy,Indie,familiarity,participant scale,63,0,0,0,0,0,0,63
+legacy,Indie,felt_arousal,participant scale,63,0,0,0,0,0,0,63
+legacy,Indie,felt_valence,participant scale,63,0,0,0,0,0,0,63
+legacy,Indie,goal_hypothesis,catalog categorical,63,63,0,0,0,0,0,63
+legacy,Indie,instrumentalness,0–1,63,0,61,2,1,0,0,63
+legacy,Indie,key_pitch_class,integer 0–11; C=0,63,0,61,2,0,0,0,63
+legacy,Indie,legacy_energy_bin,integer 1–5,63,63,0,0,0,0,0,63
+legacy,Indie,liveness,0–1,63,0,61,2,1,0,0,63
+legacy,Indie,loudness_db,dB,63,0,61,2,1,0,0,63
+legacy,Indie,lyrical_content,reviewed categorical,63,0,0,0,0,0,0,63
+legacy,Indie,mode,0=minor; 1=major,63,0,61,2,0,0,0,63
+legacy,Indie,mood_heuristic,catalog categorical,63,63,0,0,0,0,0,63
+legacy,Indie,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),63,0,0,0,0,0,0,63
+legacy,Indie,perceived_arousal,source-specific annotation scale,63,0,0,0,0,0,0,63
+legacy,Indie,perceived_valence,source-specific annotation scale,63,0,0,0,0,0,0,63
+legacy,Indie,personal_response,participant scale,63,0,0,0,0,0,0,63
+legacy,Indie,popularity_current,provider- and date-specific,63,0,0,0,0,0,0,63
+legacy,Indie,popularity_historical,integer 0–100,63,0,61,2,0,0,0,63
+legacy,Indie,speechiness,0–1,63,0,61,2,2,0,0,63
+legacy,Indie,tempo_bpm,BPM,63,63,61,2,2,0,0,63
+legacy,Indie,time_signature,"source integer, beats per bar",63,0,61,2,0,0,0,63
+legacy,Indie,vocal_presence,reviewed categorical,63,0,0,0,0,0,0,63
+legacy,Indie,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),63,0,0,0,0,0,0,63
+legacy,Indie,wikidata_vocal_track_claim,community recording type claim,63,0,0,0,0,0,0,63
+legacy,Jazz,ab_danceability_dfa,Essentia DFA score (typically 0–3),22,0,0,0,0,0,0,22
+legacy,Jazz,ab_duration_ms,ms (submitted file),22,0,0,0,0,0,0,22
+legacy,Jazz,ab_key_pitch_class,integer 0–11; C=0,22,0,0,0,0,0,0,22
+legacy,Jazz,ab_mode,0=minor; 1=major,22,0,0,0,0,0,0,22
+legacy,Jazz,ab_replay_gain_db,dB replay gain,22,0,0,0,0,0,0,22
+legacy,Jazz,ab_tempo_bpm,BPM,22,0,0,0,0,0,0,22
+legacy,Jazz,acousticness,0–1,22,0,21,0,0,0,0,22
+legacy,Jazz,audio_valence_proxy,0–1,22,21,21,0,0,0,0,22
+legacy,Jazz,catalog_country,catalog text,22,22,0,0,0,0,0,22
+legacy,Jazz,catalog_genre,catalog text,22,22,0,0,0,0,0,22
+legacy,Jazz,catalog_subgenre,catalog text,22,22,0,0,0,0,0,22
+legacy,Jazz,content_suitability,age-appropriate review,22,0,0,0,0,0,0,22
+legacy,Jazz,danceability,0–1,22,0,21,0,0,0,0,22
+legacy,Jazz,duration_ms,ms,22,0,21,0,6,0,0,22
+legacy,Jazz,energy_raw,0–1,22,0,21,0,0,0,0,22
+legacy,Jazz,explicit_flag,boolean,22,20,21,0,0,0,0,22
+legacy,Jazz,familiarity,participant scale,22,0,0,0,0,0,0,22
+legacy,Jazz,felt_arousal,participant scale,22,0,0,0,0,0,0,22
+legacy,Jazz,felt_valence,participant scale,22,0,0,0,0,0,0,22
+legacy,Jazz,goal_hypothesis,catalog categorical,22,22,0,0,0,0,0,22
+legacy,Jazz,instrumentalness,0–1,22,0,21,0,0,0,0,22
+legacy,Jazz,key_pitch_class,integer 0–11; C=0,22,0,21,0,0,0,0,22
+legacy,Jazz,legacy_energy_bin,integer 1–5,22,22,0,0,0,0,0,22
+legacy,Jazz,liveness,0–1,22,0,21,0,0,0,0,22
+legacy,Jazz,loudness_db,dB,22,0,21,0,0,0,0,22
+legacy,Jazz,lyrical_content,reviewed categorical,22,0,0,0,0,0,0,22
+legacy,Jazz,mode,0=minor; 1=major,22,0,21,0,0,0,0,22
+legacy,Jazz,mood_heuristic,catalog categorical,22,22,0,0,0,0,0,22
+legacy,Jazz,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),22,0,0,0,0,0,0,22
+legacy,Jazz,perceived_arousal,source-specific annotation scale,22,0,0,0,0,0,0,22
+legacy,Jazz,perceived_valence,source-specific annotation scale,22,0,0,0,0,0,0,22
+legacy,Jazz,personal_response,participant scale,22,0,0,0,0,0,0,22
+legacy,Jazz,popularity_current,provider- and date-specific,22,0,0,0,0,0,0,22
+legacy,Jazz,popularity_historical,integer 0–100,22,0,21,0,0,0,0,22
+legacy,Jazz,speechiness,0–1,22,0,21,0,0,0,0,22
+legacy,Jazz,tempo_bpm,BPM,22,22,21,0,0,0,0,22
+legacy,Jazz,time_signature,"source integer, beats per bar",22,0,21,0,0,0,0,22
+legacy,Jazz,vocal_presence,reviewed categorical,22,0,0,0,0,0,0,22
+legacy,Jazz,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),22,0,0,0,0,0,0,22
+legacy,Jazz,wikidata_vocal_track_claim,community recording type claim,22,0,0,0,0,0,0,22
+legacy,Other,ab_danceability_dfa,Essentia DFA score (typically 0–3),24,0,0,0,0,0,0,24
+legacy,Other,ab_duration_ms,ms (submitted file),24,0,0,0,0,0,0,24
+legacy,Other,ab_key_pitch_class,integer 0–11; C=0,24,0,0,0,0,0,0,24
+legacy,Other,ab_mode,0=minor; 1=major,24,0,0,0,0,0,0,24
+legacy,Other,ab_replay_gain_db,dB replay gain,24,0,0,0,0,0,0,24
+legacy,Other,ab_tempo_bpm,BPM,24,0,0,0,0,0,0,24
+legacy,Other,acousticness,0–1,24,0,23,0,0,0,0,24
+legacy,Other,audio_valence_proxy,0–1,24,24,23,0,0,0,0,24
+legacy,Other,catalog_country,catalog text,24,24,0,0,0,0,0,24
+legacy,Other,catalog_genre,catalog text,24,24,0,0,0,0,0,24
+legacy,Other,catalog_subgenre,catalog text,24,24,0,0,0,0,0,24
+legacy,Other,content_suitability,age-appropriate review,24,0,0,0,0,0,0,24
+legacy,Other,danceability,0–1,24,0,23,0,1,0,0,24
+legacy,Other,duration_ms,ms,24,0,23,0,5,0,0,24
+legacy,Other,energy_raw,0–1,24,0,23,0,0,0,0,24
+legacy,Other,explicit_flag,boolean,24,20,19,0,0,0,0,24
+legacy,Other,familiarity,participant scale,24,0,0,0,0,0,0,24
+legacy,Other,felt_arousal,participant scale,24,0,0,0,0,0,0,24
+legacy,Other,felt_valence,participant scale,24,0,0,0,0,0,0,24
+legacy,Other,goal_hypothesis,catalog categorical,24,24,0,0,0,0,0,24
+legacy,Other,instrumentalness,0–1,24,0,23,0,0,0,0,24
+legacy,Other,key_pitch_class,integer 0–11; C=0,24,0,23,0,0,0,0,24
+legacy,Other,legacy_energy_bin,integer 1–5,24,24,0,0,0,0,0,24
+legacy,Other,liveness,0–1,24,0,23,0,0,0,0,24
+legacy,Other,loudness_db,dB,24,0,23,0,0,0,0,24
+legacy,Other,lyrical_content,reviewed categorical,24,0,0,0,0,0,0,24
+legacy,Other,mode,0=minor; 1=major,24,0,23,0,0,0,0,24
+legacy,Other,mood_heuristic,catalog categorical,24,24,0,0,0,0,0,24
+legacy,Other,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),24,0,0,0,0,0,0,24
+legacy,Other,perceived_arousal,source-specific annotation scale,24,0,0,0,0,0,0,24
+legacy,Other,perceived_valence,source-specific annotation scale,24,0,0,0,0,0,0,24
+legacy,Other,personal_response,participant scale,24,0,0,0,0,0,0,24
+legacy,Other,popularity_current,provider- and date-specific,24,0,0,0,0,0,0,24
+legacy,Other,popularity_historical,integer 0–100,24,0,23,0,0,0,0,24
+legacy,Other,speechiness,0–1,24,0,23,0,2,0,0,24
+legacy,Other,tempo_bpm,BPM,24,24,23,0,0,0,0,24
+legacy,Other,time_signature,"source integer, beats per bar",24,0,23,0,0,0,0,24
+legacy,Other,vocal_presence,reviewed categorical,24,0,0,0,0,0,0,24
+legacy,Other,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),24,0,0,0,0,0,0,24
+legacy,Other,wikidata_vocal_track_claim,community recording type claim,24,0,0,0,0,0,0,24
+legacy,Pop,ab_danceability_dfa,Essentia DFA score (typically 0–3),383,0,0,0,0,0,0,383
+legacy,Pop,ab_duration_ms,ms (submitted file),383,0,0,0,0,0,0,383
+legacy,Pop,ab_key_pitch_class,integer 0–11; C=0,383,0,0,0,0,0,0,383
+legacy,Pop,ab_mode,0=minor; 1=major,383,0,0,0,0,0,0,383
+legacy,Pop,ab_replay_gain_db,dB replay gain,383,0,0,0,0,0,0,383
+legacy,Pop,ab_tempo_bpm,BPM,383,0,0,0,0,0,0,383
+legacy,Pop,acousticness,0–1,383,0,210,112,3,0,0,383
+legacy,Pop,audio_valence_proxy,0–1,383,219,210,112,7,2,0,383
+legacy,Pop,catalog_country,catalog text,383,383,0,0,0,0,0,383
+legacy,Pop,catalog_genre,catalog text,383,383,0,0,0,0,0,383
+legacy,Pop,catalog_subgenre,catalog text,383,383,0,0,0,0,0,383
+legacy,Pop,content_suitability,age-appropriate review,383,0,0,0,0,0,0,383
+legacy,Pop,danceability,0–1,383,0,210,112,6,0,0,383
+legacy,Pop,duration_ms,ms,383,0,210,112,33,0,0,383
+legacy,Pop,energy_raw,0–1,383,0,210,112,3,0,0,383
+legacy,Pop,explicit_flag,boolean,383,134,125,36,0,0,0,383
+legacy,Pop,familiarity,participant scale,383,0,0,0,0,0,0,383
+legacy,Pop,felt_arousal,participant scale,383,0,0,0,0,0,0,383
+legacy,Pop,felt_valence,participant scale,383,0,0,0,0,0,0,383
+legacy,Pop,goal_hypothesis,catalog categorical,383,383,0,0,0,0,0,383
+legacy,Pop,instrumentalness,0–1,383,0,210,112,3,0,0,383
+legacy,Pop,key_pitch_class,integer 0–11; C=0,383,0,210,112,1,0,0,383
+legacy,Pop,legacy_energy_bin,integer 1–5,383,383,0,0,0,0,0,383
+legacy,Pop,liveness,0–1,383,0,210,112,2,0,0,383
+legacy,Pop,loudness_db,dB,383,0,210,112,3,0,0,383
+legacy,Pop,lyrical_content,reviewed categorical,383,0,0,0,0,0,0,383
+legacy,Pop,mode,0=minor; 1=major,383,0,210,110,0,0,0,383
+legacy,Pop,mood_heuristic,catalog categorical,383,383,0,0,0,0,0,383
+legacy,Pop,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),383,0,0,0,0,0,0,383
+legacy,Pop,perceived_arousal,source-specific annotation scale,383,0,0,0,0,0,0,383
+legacy,Pop,perceived_valence,source-specific annotation scale,383,0,0,0,0,0,0,383
+legacy,Pop,personal_response,participant scale,383,0,0,0,0,0,0,383
+legacy,Pop,popularity_current,provider- and date-specific,383,0,0,0,0,0,0,383
+legacy,Pop,popularity_historical,integer 0–100,383,0,210,110,0,0,0,383
+legacy,Pop,speechiness,0–1,383,0,210,112,7,0,0,383
+legacy,Pop,tempo_bpm,BPM,383,383,210,112,7,2,0,383
+legacy,Pop,time_signature,"source integer, beats per bar",383,0,210,107,0,0,0,383
+legacy,Pop,vocal_presence,reviewed categorical,383,0,0,0,0,0,0,383
+legacy,Pop,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),383,0,0,0,0,0,0,383
+legacy,Pop,wikidata_vocal_track_claim,community recording type claim,383,0,0,0,0,0,0,383
+legacy,R&B/Soul,ab_danceability_dfa,Essentia DFA score (typically 0–3),48,0,0,0,0,0,0,48
+legacy,R&B/Soul,ab_duration_ms,ms (submitted file),48,0,0,0,0,0,0,48
+legacy,R&B/Soul,ab_key_pitch_class,integer 0–11; C=0,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,ab_mode,0=minor; 1=major,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,ab_replay_gain_db,dB replay gain,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,ab_tempo_bpm,BPM,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,acousticness,0–1,48,0,40,6,4,0,0,48
+legacy,R&B/Soul,audio_valence_proxy,0–1,48,40,40,6,3,1,0,48
+legacy,R&B/Soul,catalog_country,catalog text,48,48,0,0,0,0,0,48
+legacy,R&B/Soul,catalog_genre,catalog text,48,48,0,0,0,0,0,48
+legacy,R&B/Soul,catalog_subgenre,catalog text,48,48,0,0,0,0,0,48
+legacy,R&B/Soul,content_suitability,age-appropriate review,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,danceability,0–1,48,0,40,6,3,0,0,48
+legacy,R&B/Soul,duration_ms,ms,48,0,40,6,8,0,0,48
+legacy,R&B/Soul,energy_raw,0–1,48,0,40,6,5,0,0,48
+legacy,R&B/Soul,explicit_flag,boolean,48,25,27,5,0,0,0,48
+legacy,R&B/Soul,familiarity,participant scale,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,felt_arousal,participant scale,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,felt_valence,participant scale,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,goal_hypothesis,catalog categorical,48,48,0,0,0,0,0,48
+legacy,R&B/Soul,instrumentalness,0–1,48,0,40,6,2,0,0,48
+legacy,R&B/Soul,key_pitch_class,integer 0–11; C=0,48,0,40,6,0,0,0,48
+legacy,R&B/Soul,legacy_energy_bin,integer 1–5,48,48,0,0,0,0,0,48
+legacy,R&B/Soul,liveness,0–1,48,0,40,6,2,0,0,48
+legacy,R&B/Soul,loudness_db,dB,48,0,40,6,3,0,0,48
+legacy,R&B/Soul,lyrical_content,reviewed categorical,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,mode,0=minor; 1=major,48,0,40,5,0,0,0,48
+legacy,R&B/Soul,mood_heuristic,catalog categorical,48,48,0,0,0,0,0,48
+legacy,R&B/Soul,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),48,0,0,0,0,0,0,48
+legacy,R&B/Soul,perceived_arousal,source-specific annotation scale,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,perceived_valence,source-specific annotation scale,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,personal_response,participant scale,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,popularity_current,provider- and date-specific,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,popularity_historical,integer 0–100,48,0,40,5,0,0,0,48
+legacy,R&B/Soul,speechiness,0–1,48,0,40,6,6,0,0,48
+legacy,R&B/Soul,tempo_bpm,BPM,48,48,40,6,6,1,0,48
+legacy,R&B/Soul,time_signature,"source integer, beats per bar",48,0,40,5,0,0,0,48
+legacy,R&B/Soul,vocal_presence,reviewed categorical,48,0,0,0,0,0,0,48
+legacy,R&B/Soul,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),48,0,0,0,0,0,0,48
+legacy,R&B/Soul,wikidata_vocal_track_claim,community recording type claim,48,0,0,0,0,0,0,48
+legacy,Rock,ab_danceability_dfa,Essentia DFA score (typically 0–3),114,0,0,0,0,0,0,114
+legacy,Rock,ab_duration_ms,ms (submitted file),114,0,0,0,0,0,0,114
+legacy,Rock,ab_key_pitch_class,integer 0–11; C=0,114,0,0,0,0,0,0,114
+legacy,Rock,ab_mode,0=minor; 1=major,114,0,0,0,0,0,1,113
+legacy,Rock,ab_replay_gain_db,dB replay gain,114,0,0,0,0,0,0,114
+legacy,Rock,ab_tempo_bpm,BPM,114,0,0,0,0,0,0,114
+legacy,Rock,acousticness,0–1,114,0,77,28,4,0,0,114
+legacy,Rock,audio_valence_proxy,0–1,114,78,77,28,7,1,0,114
+legacy,Rock,catalog_country,catalog text,114,114,0,0,0,0,0,114
+legacy,Rock,catalog_genre,catalog text,114,114,0,0,0,0,0,114
+legacy,Rock,catalog_subgenre,catalog text,114,114,0,0,0,0,0,114
+legacy,Rock,content_suitability,age-appropriate review,114,0,0,0,0,0,0,114
+legacy,Rock,danceability,0–1,114,0,77,28,8,0,0,114
+legacy,Rock,duration_ms,ms,114,0,77,28,29,0,0,114
+legacy,Rock,energy_raw,0–1,114,0,77,28,4,0,0,114
+legacy,Rock,explicit_flag,boolean,114,35,66,23,0,0,0,114
+legacy,Rock,familiarity,participant scale,114,0,0,0,0,0,0,114
+legacy,Rock,felt_arousal,participant scale,114,0,0,0,0,0,0,114
+legacy,Rock,felt_valence,participant scale,114,0,0,0,0,0,0,114
+legacy,Rock,goal_hypothesis,catalog categorical,114,114,0,0,0,0,0,114
+legacy,Rock,instrumentalness,0–1,114,0,77,28,7,0,0,114
+legacy,Rock,key_pitch_class,integer 0–11; C=0,114,0,77,28,0,0,0,114
+legacy,Rock,legacy_energy_bin,integer 1–5,114,114,0,0,0,0,0,114
+legacy,Rock,liveness,0–1,114,0,77,28,1,0,0,114
+legacy,Rock,loudness_db,dB,114,0,77,28,2,0,0,114
+legacy,Rock,lyrical_content,reviewed categorical,114,0,0,0,0,0,0,114
+legacy,Rock,mode,0=minor; 1=major,114,0,77,28,0,0,0,114
+legacy,Rock,mood_heuristic,catalog categorical,114,114,0,0,0,0,0,114
+legacy,Rock,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),114,0,0,0,0,0,0,114
+legacy,Rock,perceived_arousal,source-specific annotation scale,114,0,0,0,0,0,0,114
+legacy,Rock,perceived_valence,source-specific annotation scale,114,0,0,0,0,0,0,114
+legacy,Rock,personal_response,participant scale,114,0,0,0,0,0,0,114
+legacy,Rock,popularity_current,provider- and date-specific,114,0,0,0,0,0,0,114
+legacy,Rock,popularity_historical,integer 0–100,114,0,77,28,0,0,0,114
+legacy,Rock,speechiness,0–1,114,0,77,28,5,0,0,114
+legacy,Rock,tempo_bpm,BPM,114,114,77,28,6,0,0,114
+legacy,Rock,time_signature,"source integer, beats per bar",114,0,77,26,0,0,0,114
+legacy,Rock,vocal_presence,reviewed categorical,114,0,0,0,0,0,0,114
+legacy,Rock,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),114,0,0,0,0,0,1,113
+legacy,Rock,wikidata_vocal_track_claim,community recording type claim,114,0,0,0,0,0,1,113
+staged,ALL,ab_danceability_dfa,Essentia DFA score (typically 0–3),476,0,0,0,0,0,0,476
+staged,ALL,ab_duration_ms,ms (submitted file),476,0,0,0,0,0,0,476
+staged,ALL,ab_key_pitch_class,integer 0–11; C=0,476,0,0,0,0,0,1,475
+staged,ALL,ab_mode,0=minor; 1=major,476,0,0,0,0,0,0,476
+staged,ALL,ab_replay_gain_db,dB replay gain,476,0,0,0,0,0,0,476
+staged,ALL,ab_tempo_bpm,BPM,476,0,0,0,0,0,0,476
+staged,ALL,acousticness,0–1,476,476,476,0,12,12,0,476
+staged,ALL,audio_valence_proxy,0–1,476,476,476,0,17,17,0,476
+staged,ALL,catalog_country,catalog text,476,0,0,0,0,0,0,476
+staged,ALL,catalog_genre,catalog text,476,476,0,0,0,0,0,476
+staged,ALL,catalog_subgenre,catalog text,476,476,0,0,0,0,0,476
+staged,ALL,content_suitability,age-appropriate review,476,0,0,0,0,0,0,476
+staged,ALL,danceability,0–1,476,0,476,0,12,0,0,476
+staged,ALL,duration_ms,ms,476,476,476,0,64,64,0,476
+staged,ALL,energy_raw,0–1,476,476,476,0,8,8,0,476
+staged,ALL,explicit_flag,boolean,476,476,476,0,0,0,0,476
+staged,ALL,familiarity,participant scale,476,0,0,0,0,0,0,476
+staged,ALL,felt_arousal,participant scale,476,0,0,0,0,0,0,476
+staged,ALL,felt_valence,participant scale,476,0,0,0,0,0,0,476
+staged,ALL,goal_hypothesis,catalog categorical,476,476,0,0,0,0,0,476
+staged,ALL,instrumentalness,0–1,476,476,476,0,12,12,0,476
+staged,ALL,key_pitch_class,integer 0–11; C=0,476,0,476,0,0,0,0,476
+staged,ALL,legacy_energy_bin,integer 1–5,476,476,0,0,0,0,0,476
+staged,ALL,liveness,0–1,476,0,476,0,3,0,0,476
+staged,ALL,loudness_db,dB,476,476,476,0,8,8,0,476
+staged,ALL,lyrical_content,reviewed categorical,476,0,0,0,0,0,0,476
+staged,ALL,mode,0=minor; 1=major,476,0,476,0,0,0,0,476
+staged,ALL,mood_heuristic,catalog categorical,476,476,0,0,0,0,0,476
+staged,ALL,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),476,0,0,0,0,0,0,476
+staged,ALL,perceived_arousal,source-specific annotation scale,476,0,0,0,0,0,0,476
+staged,ALL,perceived_valence,source-specific annotation scale,476,0,0,0,0,0,0,476
+staged,ALL,personal_response,participant scale,476,0,0,0,0,0,0,476
+staged,ALL,popularity_current,provider- and date-specific,476,0,0,0,0,0,0,476
+staged,ALL,popularity_historical,integer 0–100,476,476,476,0,0,0,0,476
+staged,ALL,speechiness,0–1,476,0,476,0,13,0,0,476
+staged,ALL,tempo_bpm,BPM,476,476,476,0,17,17,0,476
+staged,ALL,time_signature,"source integer, beats per bar",476,0,475,0,0,0,0,476
+staged,ALL,vocal_presence,reviewed categorical,476,0,0,0,0,0,0,476
+staged,ALL,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),476,0,0,0,0,0,1,475
+staged,ALL,wikidata_vocal_track_claim,community recording type claim,476,0,0,0,0,0,1,475
+staged,Ambient,ab_danceability_dfa,Essentia DFA score (typically 0–3),57,0,0,0,0,0,0,57
+staged,Ambient,ab_duration_ms,ms (submitted file),57,0,0,0,0,0,0,57
+staged,Ambient,ab_key_pitch_class,integer 0–11; C=0,57,0,0,0,0,0,0,57
+staged,Ambient,ab_mode,0=minor; 1=major,57,0,0,0,0,0,0,57
+staged,Ambient,ab_replay_gain_db,dB replay gain,57,0,0,0,0,0,0,57
+staged,Ambient,ab_tempo_bpm,BPM,57,0,0,0,0,0,0,57
+staged,Ambient,acousticness,0–1,57,57,57,0,0,0,0,57
+staged,Ambient,audio_valence_proxy,0–1,57,57,57,0,0,0,0,57
+staged,Ambient,catalog_country,catalog text,57,0,0,0,0,0,0,57
+staged,Ambient,catalog_genre,catalog text,57,57,0,0,0,0,0,57
+staged,Ambient,catalog_subgenre,catalog text,57,57,0,0,0,0,0,57
+staged,Ambient,content_suitability,age-appropriate review,57,0,0,0,0,0,0,57
+staged,Ambient,danceability,0–1,57,0,57,0,1,0,0,57
+staged,Ambient,duration_ms,ms,57,57,57,0,2,2,0,57
+staged,Ambient,energy_raw,0–1,57,57,57,0,0,0,0,57
+staged,Ambient,explicit_flag,boolean,57,57,57,0,0,0,0,57
+staged,Ambient,familiarity,participant scale,57,0,0,0,0,0,0,57
+staged,Ambient,felt_arousal,participant scale,57,0,0,0,0,0,0,57
+staged,Ambient,felt_valence,participant scale,57,0,0,0,0,0,0,57
+staged,Ambient,goal_hypothesis,catalog categorical,57,57,0,0,0,0,0,57
+staged,Ambient,instrumentalness,0–1,57,57,57,0,0,0,0,57
+staged,Ambient,key_pitch_class,integer 0–11; C=0,57,0,57,0,0,0,0,57
+staged,Ambient,legacy_energy_bin,integer 1–5,57,57,0,0,0,0,0,57
+staged,Ambient,liveness,0–1,57,0,57,0,0,0,0,57
+staged,Ambient,loudness_db,dB,57,57,57,0,0,0,0,57
+staged,Ambient,lyrical_content,reviewed categorical,57,0,0,0,0,0,0,57
+staged,Ambient,mode,0=minor; 1=major,57,0,57,0,0,0,0,57
+staged,Ambient,mood_heuristic,catalog categorical,57,57,0,0,0,0,0,57
+staged,Ambient,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),57,0,0,0,0,0,0,57
+staged,Ambient,perceived_arousal,source-specific annotation scale,57,0,0,0,0,0,0,57
+staged,Ambient,perceived_valence,source-specific annotation scale,57,0,0,0,0,0,0,57
+staged,Ambient,personal_response,participant scale,57,0,0,0,0,0,0,57
+staged,Ambient,popularity_current,provider- and date-specific,57,0,0,0,0,0,0,57
+staged,Ambient,popularity_historical,integer 0–100,57,57,57,0,0,0,0,57
+staged,Ambient,speechiness,0–1,57,0,57,0,0,0,0,57
+staged,Ambient,tempo_bpm,BPM,57,57,57,0,0,0,0,57
+staged,Ambient,time_signature,"source integer, beats per bar",57,0,57,0,0,0,0,57
+staged,Ambient,vocal_presence,reviewed categorical,57,0,0,0,0,0,0,57
+staged,Ambient,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),57,0,0,0,0,0,0,57
+staged,Ambient,wikidata_vocal_track_claim,community recording type claim,57,0,0,0,0,0,0,57
+staged,Classical,ab_danceability_dfa,Essentia DFA score (typically 0–3),71,0,0,0,0,0,0,71
+staged,Classical,ab_duration_ms,ms (submitted file),71,0,0,0,0,0,0,71
+staged,Classical,ab_key_pitch_class,integer 0–11; C=0,71,0,0,0,0,0,0,71
+staged,Classical,ab_mode,0=minor; 1=major,71,0,0,0,0,0,0,71
+staged,Classical,ab_replay_gain_db,dB replay gain,71,0,0,0,0,0,0,71
+staged,Classical,ab_tempo_bpm,BPM,71,0,0,0,0,0,0,71
+staged,Classical,acousticness,0–1,71,71,71,0,1,1,0,71
+staged,Classical,audio_valence_proxy,0–1,71,71,71,0,1,1,0,71
+staged,Classical,catalog_country,catalog text,71,0,0,0,0,0,0,71
+staged,Classical,catalog_genre,catalog text,71,71,0,0,0,0,0,71
+staged,Classical,catalog_subgenre,catalog text,71,71,0,0,0,0,0,71
+staged,Classical,content_suitability,age-appropriate review,71,0,0,0,0,0,0,71
+staged,Classical,danceability,0–1,71,0,71,0,0,0,0,71
+staged,Classical,duration_ms,ms,71,71,71,0,9,9,0,71
+staged,Classical,energy_raw,0–1,71,71,71,0,0,0,0,71
+staged,Classical,explicit_flag,boolean,71,71,71,0,0,0,0,71
+staged,Classical,familiarity,participant scale,71,0,0,0,0,0,0,71
+staged,Classical,felt_arousal,participant scale,71,0,0,0,0,0,0,71
+staged,Classical,felt_valence,participant scale,71,0,0,0,0,0,0,71
+staged,Classical,goal_hypothesis,catalog categorical,71,71,0,0,0,0,0,71
+staged,Classical,instrumentalness,0–1,71,71,71,0,0,0,0,71
+staged,Classical,key_pitch_class,integer 0–11; C=0,71,0,71,0,0,0,0,71
+staged,Classical,legacy_energy_bin,integer 1–5,71,71,0,0,0,0,0,71
+staged,Classical,liveness,0–1,71,0,71,0,0,0,0,71
+staged,Classical,loudness_db,dB,71,71,71,0,0,0,0,71
+staged,Classical,lyrical_content,reviewed categorical,71,0,0,0,0,0,0,71
+staged,Classical,mode,0=minor; 1=major,71,0,71,0,0,0,0,71
+staged,Classical,mood_heuristic,catalog categorical,71,71,0,0,0,0,0,71
+staged,Classical,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),71,0,0,0,0,0,0,71
+staged,Classical,perceived_arousal,source-specific annotation scale,71,0,0,0,0,0,0,71
+staged,Classical,perceived_valence,source-specific annotation scale,71,0,0,0,0,0,0,71
+staged,Classical,personal_response,participant scale,71,0,0,0,0,0,0,71
+staged,Classical,popularity_current,provider- and date-specific,71,0,0,0,0,0,0,71
+staged,Classical,popularity_historical,integer 0–100,71,71,71,0,0,0,0,71
+staged,Classical,speechiness,0–1,71,0,71,0,0,0,0,71
+staged,Classical,tempo_bpm,BPM,71,71,71,0,1,1,0,71
+staged,Classical,time_signature,"source integer, beats per bar",71,0,71,0,0,0,0,71
+staged,Classical,vocal_presence,reviewed categorical,71,0,0,0,0,0,0,71
+staged,Classical,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),71,0,0,0,0,0,0,71
+staged,Classical,wikidata_vocal_track_claim,community recording type claim,71,0,0,0,0,0,0,71
+staged,Country,ab_danceability_dfa,Essentia DFA score (typically 0–3),91,0,0,0,0,0,0,91
+staged,Country,ab_duration_ms,ms (submitted file),91,0,0,0,0,0,0,91
+staged,Country,ab_key_pitch_class,integer 0–11; C=0,91,0,0,0,0,0,0,91
+staged,Country,ab_mode,0=minor; 1=major,91,0,0,0,0,0,0,91
+staged,Country,ab_replay_gain_db,dB replay gain,91,0,0,0,0,0,0,91
+staged,Country,ab_tempo_bpm,BPM,91,0,0,0,0,0,0,91
+staged,Country,acousticness,0–1,91,91,91,0,2,2,0,91
+staged,Country,audio_valence_proxy,0–1,91,91,91,0,3,3,0,91
+staged,Country,catalog_country,catalog text,91,0,0,0,0,0,0,91
+staged,Country,catalog_genre,catalog text,91,91,0,0,0,0,0,91
+staged,Country,catalog_subgenre,catalog text,91,91,0,0,0,0,0,91
+staged,Country,content_suitability,age-appropriate review,91,0,0,0,0,0,0,91
+staged,Country,danceability,0–1,91,0,91,0,0,0,0,91
+staged,Country,duration_ms,ms,91,91,91,0,14,14,0,91
+staged,Country,energy_raw,0–1,91,91,91,0,1,1,0,91
+staged,Country,explicit_flag,boolean,91,91,91,0,0,0,0,91
+staged,Country,familiarity,participant scale,91,0,0,0,0,0,0,91
+staged,Country,felt_arousal,participant scale,91,0,0,0,0,0,0,91
+staged,Country,felt_valence,participant scale,91,0,0,0,0,0,0,91
+staged,Country,goal_hypothesis,catalog categorical,91,91,0,0,0,0,0,91
+staged,Country,instrumentalness,0–1,91,91,91,0,2,2,0,91
+staged,Country,key_pitch_class,integer 0–11; C=0,91,0,91,0,0,0,0,91
+staged,Country,legacy_energy_bin,integer 1–5,91,91,0,0,0,0,0,91
+staged,Country,liveness,0–1,91,0,91,0,0,0,0,91
+staged,Country,loudness_db,dB,91,91,91,0,0,0,0,91
+staged,Country,lyrical_content,reviewed categorical,91,0,0,0,0,0,0,91
+staged,Country,mode,0=minor; 1=major,91,0,91,0,0,0,0,91
+staged,Country,mood_heuristic,catalog categorical,91,91,0,0,0,0,0,91
+staged,Country,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),91,0,0,0,0,0,0,91
+staged,Country,perceived_arousal,source-specific annotation scale,91,0,0,0,0,0,0,91
+staged,Country,perceived_valence,source-specific annotation scale,91,0,0,0,0,0,0,91
+staged,Country,personal_response,participant scale,91,0,0,0,0,0,0,91
+staged,Country,popularity_current,provider- and date-specific,91,0,0,0,0,0,0,91
+staged,Country,popularity_historical,integer 0–100,91,91,91,0,0,0,0,91
+staged,Country,speechiness,0–1,91,0,91,0,2,0,0,91
+staged,Country,tempo_bpm,BPM,91,91,91,0,1,1,0,91
+staged,Country,time_signature,"source integer, beats per bar",91,0,91,0,0,0,0,91
+staged,Country,vocal_presence,reviewed categorical,91,0,0,0,0,0,0,91
+staged,Country,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),91,0,0,0,0,0,0,91
+staged,Country,wikidata_vocal_track_claim,community recording type claim,91,0,0,0,0,0,0,91
+staged,Electronic,ab_danceability_dfa,Essentia DFA score (typically 0–3),24,0,0,0,0,0,0,24
+staged,Electronic,ab_duration_ms,ms (submitted file),24,0,0,0,0,0,0,24
+staged,Electronic,ab_key_pitch_class,integer 0–11; C=0,24,0,0,0,0,0,0,24
+staged,Electronic,ab_mode,0=minor; 1=major,24,0,0,0,0,0,0,24
+staged,Electronic,ab_replay_gain_db,dB replay gain,24,0,0,0,0,0,0,24
+staged,Electronic,ab_tempo_bpm,BPM,24,0,0,0,0,0,0,24
+staged,Electronic,acousticness,0–1,24,24,24,0,1,1,0,24
+staged,Electronic,audio_valence_proxy,0–1,24,24,24,0,1,1,0,24
+staged,Electronic,catalog_country,catalog text,24,0,0,0,0,0,0,24
+staged,Electronic,catalog_genre,catalog text,24,24,0,0,0,0,0,24
+staged,Electronic,catalog_subgenre,catalog text,24,24,0,0,0,0,0,24
+staged,Electronic,content_suitability,age-appropriate review,24,0,0,0,0,0,0,24
+staged,Electronic,danceability,0–1,24,0,24,0,1,0,0,24
+staged,Electronic,duration_ms,ms,24,24,24,0,3,3,0,24
+staged,Electronic,energy_raw,0–1,24,24,24,0,1,1,0,24
+staged,Electronic,explicit_flag,boolean,24,24,24,0,0,0,0,24
+staged,Electronic,familiarity,participant scale,24,0,0,0,0,0,0,24
+staged,Electronic,felt_arousal,participant scale,24,0,0,0,0,0,0,24
+staged,Electronic,felt_valence,participant scale,24,0,0,0,0,0,0,24
+staged,Electronic,goal_hypothesis,catalog categorical,24,24,0,0,0,0,0,24
+staged,Electronic,instrumentalness,0–1,24,24,24,0,1,1,0,24
+staged,Electronic,key_pitch_class,integer 0–11; C=0,24,0,24,0,0,0,0,24
+staged,Electronic,legacy_energy_bin,integer 1–5,24,24,0,0,0,0,0,24
+staged,Electronic,liveness,0–1,24,0,24,0,0,0,0,24
+staged,Electronic,loudness_db,dB,24,24,24,0,1,1,0,24
+staged,Electronic,lyrical_content,reviewed categorical,24,0,0,0,0,0,0,24
+staged,Electronic,mode,0=minor; 1=major,24,0,24,0,0,0,0,24
+staged,Electronic,mood_heuristic,catalog categorical,24,24,0,0,0,0,0,24
+staged,Electronic,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),24,0,0,0,0,0,0,24
+staged,Electronic,perceived_arousal,source-specific annotation scale,24,0,0,0,0,0,0,24
+staged,Electronic,perceived_valence,source-specific annotation scale,24,0,0,0,0,0,0,24
+staged,Electronic,personal_response,participant scale,24,0,0,0,0,0,0,24
+staged,Electronic,popularity_current,provider- and date-specific,24,0,0,0,0,0,0,24
+staged,Electronic,popularity_historical,integer 0–100,24,24,24,0,0,0,0,24
+staged,Electronic,speechiness,0–1,24,0,24,0,1,0,0,24
+staged,Electronic,tempo_bpm,BPM,24,24,24,0,1,1,0,24
+staged,Electronic,time_signature,"source integer, beats per bar",24,0,24,0,0,0,0,24
+staged,Electronic,vocal_presence,reviewed categorical,24,0,0,0,0,0,0,24
+staged,Electronic,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),24,0,0,0,0,0,0,24
+staged,Electronic,wikidata_vocal_track_claim,community recording type claim,24,0,0,0,0,0,0,24
+staged,Indie,ab_danceability_dfa,Essentia DFA score (typically 0–3),57,0,0,0,0,0,0,57
+staged,Indie,ab_duration_ms,ms (submitted file),57,0,0,0,0,0,0,57
+staged,Indie,ab_key_pitch_class,integer 0–11; C=0,57,0,0,0,0,0,0,57
+staged,Indie,ab_mode,0=minor; 1=major,57,0,0,0,0,0,0,57
+staged,Indie,ab_replay_gain_db,dB replay gain,57,0,0,0,0,0,0,57
+staged,Indie,ab_tempo_bpm,BPM,57,0,0,0,0,0,0,57
+staged,Indie,acousticness,0–1,57,57,57,0,1,1,0,57
+staged,Indie,audio_valence_proxy,0–1,57,57,57,0,3,3,0,57
+staged,Indie,catalog_country,catalog text,57,0,0,0,0,0,0,57
+staged,Indie,catalog_genre,catalog text,57,57,0,0,0,0,0,57
+staged,Indie,catalog_subgenre,catalog text,57,57,0,0,0,0,0,57
+staged,Indie,content_suitability,age-appropriate review,57,0,0,0,0,0,0,57
+staged,Indie,danceability,0–1,57,0,57,0,2,0,0,57
+staged,Indie,duration_ms,ms,57,57,57,0,6,6,0,57
+staged,Indie,energy_raw,0–1,57,57,57,0,1,1,0,57
+staged,Indie,explicit_flag,boolean,57,57,57,0,0,0,0,57
+staged,Indie,familiarity,participant scale,57,0,0,0,0,0,0,57
+staged,Indie,felt_arousal,participant scale,57,0,0,0,0,0,0,57
+staged,Indie,felt_valence,participant scale,57,0,0,0,0,0,0,57
+staged,Indie,goal_hypothesis,catalog categorical,57,57,0,0,0,0,0,57
+staged,Indie,instrumentalness,0–1,57,57,57,0,2,2,0,57
+staged,Indie,key_pitch_class,integer 0–11; C=0,57,0,57,0,0,0,0,57
+staged,Indie,legacy_energy_bin,integer 1–5,57,57,0,0,0,0,0,57
+staged,Indie,liveness,0–1,57,0,57,0,0,0,0,57
+staged,Indie,loudness_db,dB,57,57,57,0,1,1,0,57
+staged,Indie,lyrical_content,reviewed categorical,57,0,0,0,0,0,0,57
+staged,Indie,mode,0=minor; 1=major,57,0,57,0,0,0,0,57
+staged,Indie,mood_heuristic,catalog categorical,57,57,0,0,0,0,0,57
+staged,Indie,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),57,0,0,0,0,0,0,57
+staged,Indie,perceived_arousal,source-specific annotation scale,57,0,0,0,0,0,0,57
+staged,Indie,perceived_valence,source-specific annotation scale,57,0,0,0,0,0,0,57
+staged,Indie,personal_response,participant scale,57,0,0,0,0,0,0,57
+staged,Indie,popularity_current,provider- and date-specific,57,0,0,0,0,0,0,57
+staged,Indie,popularity_historical,integer 0–100,57,57,57,0,0,0,0,57
+staged,Indie,speechiness,0–1,57,0,57,0,1,0,0,57
+staged,Indie,tempo_bpm,BPM,57,57,57,0,2,2,0,57
+staged,Indie,time_signature,"source integer, beats per bar",57,0,56,0,0,0,0,57
+staged,Indie,vocal_presence,reviewed categorical,57,0,0,0,0,0,0,57
+staged,Indie,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),57,0,0,0,0,0,0,57
+staged,Indie,wikidata_vocal_track_claim,community recording type claim,57,0,0,0,0,0,0,57
+staged,Jazz,ab_danceability_dfa,Essentia DFA score (typically 0–3),98,0,0,0,0,0,0,98
+staged,Jazz,ab_duration_ms,ms (submitted file),98,0,0,0,0,0,0,98
+staged,Jazz,ab_key_pitch_class,integer 0–11; C=0,98,0,0,0,0,0,1,97
+staged,Jazz,ab_mode,0=minor; 1=major,98,0,0,0,0,0,0,98
+staged,Jazz,ab_replay_gain_db,dB replay gain,98,0,0,0,0,0,0,98
+staged,Jazz,ab_tempo_bpm,BPM,98,0,0,0,0,0,0,98
+staged,Jazz,acousticness,0–1,98,98,98,0,3,3,0,98
+staged,Jazz,audio_valence_proxy,0–1,98,98,98,0,4,4,0,98
+staged,Jazz,catalog_country,catalog text,98,0,0,0,0,0,0,98
+staged,Jazz,catalog_genre,catalog text,98,98,0,0,0,0,0,98
+staged,Jazz,catalog_subgenre,catalog text,98,98,0,0,0,0,0,98
+staged,Jazz,content_suitability,age-appropriate review,98,0,0,0,0,0,0,98
+staged,Jazz,danceability,0–1,98,0,98,0,3,0,0,98
+staged,Jazz,duration_ms,ms,98,98,98,0,15,15,0,98
+staged,Jazz,energy_raw,0–1,98,98,98,0,2,2,0,98
+staged,Jazz,explicit_flag,boolean,98,98,98,0,0,0,0,98
+staged,Jazz,familiarity,participant scale,98,0,0,0,0,0,0,98
+staged,Jazz,felt_arousal,participant scale,98,0,0,0,0,0,0,98
+staged,Jazz,felt_valence,participant scale,98,0,0,0,0,0,0,98
+staged,Jazz,goal_hypothesis,catalog categorical,98,98,0,0,0,0,0,98
+staged,Jazz,instrumentalness,0–1,98,98,98,0,3,3,0,98
+staged,Jazz,key_pitch_class,integer 0–11; C=0,98,0,98,0,0,0,0,98
+staged,Jazz,legacy_energy_bin,integer 1–5,98,98,0,0,0,0,0,98
+staged,Jazz,liveness,0–1,98,0,98,0,1,0,0,98
+staged,Jazz,loudness_db,dB,98,98,98,0,3,3,0,98
+staged,Jazz,lyrical_content,reviewed categorical,98,0,0,0,0,0,0,98
+staged,Jazz,mode,0=minor; 1=major,98,0,98,0,0,0,0,98
+staged,Jazz,mood_heuristic,catalog categorical,98,98,0,0,0,0,0,98
+staged,Jazz,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),98,0,0,0,0,0,0,98
+staged,Jazz,perceived_arousal,source-specific annotation scale,98,0,0,0,0,0,0,98
+staged,Jazz,perceived_valence,source-specific annotation scale,98,0,0,0,0,0,0,98
+staged,Jazz,personal_response,participant scale,98,0,0,0,0,0,0,98
+staged,Jazz,popularity_current,provider- and date-specific,98,0,0,0,0,0,0,98
+staged,Jazz,popularity_historical,integer 0–100,98,98,98,0,0,0,0,98
+staged,Jazz,speechiness,0–1,98,0,98,0,3,0,0,98
+staged,Jazz,tempo_bpm,BPM,98,98,98,0,5,5,0,98
+staged,Jazz,time_signature,"source integer, beats per bar",98,0,98,0,0,0,0,98
+staged,Jazz,vocal_presence,reviewed categorical,98,0,0,0,0,0,0,98
+staged,Jazz,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),98,0,0,0,0,0,1,97
+staged,Jazz,wikidata_vocal_track_claim,community recording type claim,98,0,0,0,0,0,1,97
+staged,R&B/Soul,ab_danceability_dfa,Essentia DFA score (typically 0–3),72,0,0,0,0,0,0,72
+staged,R&B/Soul,ab_duration_ms,ms (submitted file),72,0,0,0,0,0,0,72
+staged,R&B/Soul,ab_key_pitch_class,integer 0–11; C=0,72,0,0,0,0,0,0,72
+staged,R&B/Soul,ab_mode,0=minor; 1=major,72,0,0,0,0,0,0,72
+staged,R&B/Soul,ab_replay_gain_db,dB replay gain,72,0,0,0,0,0,0,72
+staged,R&B/Soul,ab_tempo_bpm,BPM,72,0,0,0,0,0,0,72
+staged,R&B/Soul,acousticness,0–1,72,72,72,0,3,3,0,72
+staged,R&B/Soul,audio_valence_proxy,0–1,72,72,72,0,4,4,0,72
+staged,R&B/Soul,catalog_country,catalog text,72,0,0,0,0,0,0,72
+staged,R&B/Soul,catalog_genre,catalog text,72,72,0,0,0,0,0,72
+staged,R&B/Soul,catalog_subgenre,catalog text,72,72,0,0,0,0,0,72
+staged,R&B/Soul,content_suitability,age-appropriate review,72,0,0,0,0,0,0,72
+staged,R&B/Soul,danceability,0–1,72,0,72,0,3,0,0,72
+staged,R&B/Soul,duration_ms,ms,72,72,72,0,14,14,0,72
+staged,R&B/Soul,energy_raw,0–1,72,72,72,0,2,2,0,72
+staged,R&B/Soul,explicit_flag,boolean,72,72,72,0,0,0,0,72
+staged,R&B/Soul,familiarity,participant scale,72,0,0,0,0,0,0,72
+staged,R&B/Soul,felt_arousal,participant scale,72,0,0,0,0,0,0,72
+staged,R&B/Soul,felt_valence,participant scale,72,0,0,0,0,0,0,72
+staged,R&B/Soul,goal_hypothesis,catalog categorical,72,72,0,0,0,0,0,72
+staged,R&B/Soul,instrumentalness,0–1,72,72,72,0,4,4,0,72
+staged,R&B/Soul,key_pitch_class,integer 0–11; C=0,72,0,72,0,0,0,0,72
+staged,R&B/Soul,legacy_energy_bin,integer 1–5,72,72,0,0,0,0,0,72
+staged,R&B/Soul,liveness,0–1,72,0,72,0,1,0,0,72
+staged,R&B/Soul,loudness_db,dB,72,72,72,0,2,2,0,72
+staged,R&B/Soul,lyrical_content,reviewed categorical,72,0,0,0,0,0,0,72
+staged,R&B/Soul,mode,0=minor; 1=major,72,0,72,0,0,0,0,72
+staged,R&B/Soul,mood_heuristic,catalog categorical,72,72,0,0,0,0,0,72
+staged,R&B/Soul,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),72,0,0,0,0,0,0,72
+staged,R&B/Soul,perceived_arousal,source-specific annotation scale,72,0,0,0,0,0,0,72
+staged,R&B/Soul,perceived_valence,source-specific annotation scale,72,0,0,0,0,0,0,72
+staged,R&B/Soul,personal_response,participant scale,72,0,0,0,0,0,0,72
+staged,R&B/Soul,popularity_current,provider- and date-specific,72,0,0,0,0,0,0,72
+staged,R&B/Soul,popularity_historical,integer 0–100,72,72,72,0,0,0,0,72
+staged,R&B/Soul,speechiness,0–1,72,0,72,0,5,0,0,72
+staged,R&B/Soul,tempo_bpm,BPM,72,72,72,0,5,5,0,72
+staged,R&B/Soul,time_signature,"source integer, beats per bar",72,0,72,0,0,0,0,72
+staged,R&B/Soul,vocal_presence,reviewed categorical,72,0,0,0,0,0,0,72
+staged,R&B/Soul,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),72,0,0,0,0,0,0,72
+staged,R&B/Soul,wikidata_vocal_track_claim,community recording type claim,72,0,0,0,0,0,0,72
+staged,Rock,ab_danceability_dfa,Essentia DFA score (typically 0–3),6,0,0,0,0,0,0,6
+staged,Rock,ab_duration_ms,ms (submitted file),6,0,0,0,0,0,0,6
+staged,Rock,ab_key_pitch_class,integer 0–11; C=0,6,0,0,0,0,0,0,6
+staged,Rock,ab_mode,0=minor; 1=major,6,0,0,0,0,0,0,6
+staged,Rock,ab_replay_gain_db,dB replay gain,6,0,0,0,0,0,0,6
+staged,Rock,ab_tempo_bpm,BPM,6,0,0,0,0,0,0,6
+staged,Rock,acousticness,0–1,6,6,6,0,1,1,0,6
+staged,Rock,audio_valence_proxy,0–1,6,6,6,0,1,1,0,6
+staged,Rock,catalog_country,catalog text,6,0,0,0,0,0,0,6
+staged,Rock,catalog_genre,catalog text,6,6,0,0,0,0,0,6
+staged,Rock,catalog_subgenre,catalog text,6,6,0,0,0,0,0,6
+staged,Rock,content_suitability,age-appropriate review,6,0,0,0,0,0,0,6
+staged,Rock,danceability,0–1,6,0,6,0,2,0,0,6
+staged,Rock,duration_ms,ms,6,6,6,0,1,1,0,6
+staged,Rock,energy_raw,0–1,6,6,6,0,1,1,0,6
+staged,Rock,explicit_flag,boolean,6,6,6,0,0,0,0,6
+staged,Rock,familiarity,participant scale,6,0,0,0,0,0,0,6
+staged,Rock,felt_arousal,participant scale,6,0,0,0,0,0,0,6
+staged,Rock,felt_valence,participant scale,6,0,0,0,0,0,0,6
+staged,Rock,goal_hypothesis,catalog categorical,6,6,0,0,0,0,0,6
+staged,Rock,instrumentalness,0–1,6,6,6,0,0,0,0,6
+staged,Rock,key_pitch_class,integer 0–11; C=0,6,0,6,0,0,0,0,6
+staged,Rock,legacy_energy_bin,integer 1–5,6,6,0,0,0,0,0,6
+staged,Rock,liveness,0–1,6,0,6,0,1,0,0,6
+staged,Rock,loudness_db,dB,6,6,6,0,1,1,0,6
+staged,Rock,lyrical_content,reviewed categorical,6,0,0,0,0,0,0,6
+staged,Rock,mode,0=minor; 1=major,6,0,6,0,0,0,0,6
+staged,Rock,mood_heuristic,catalog categorical,6,6,0,0,0,0,0,6
+staged,Rock,musicbrainz_recording_duration_ms,ms (MusicBrainz core recording length),6,0,0,0,0,0,0,6
+staged,Rock,perceived_arousal,source-specific annotation scale,6,0,0,0,0,0,0,6
+staged,Rock,perceived_valence,source-specific annotation scale,6,0,0,0,0,0,0,6
+staged,Rock,personal_response,participant scale,6,0,0,0,0,0,0,6
+staged,Rock,popularity_current,provider- and date-specific,6,0,0,0,0,0,0,6
+staged,Rock,popularity_historical,integer 0–100,6,6,6,0,0,0,0,6
+staged,Rock,speechiness,0–1,6,0,6,0,1,0,0,6
+staged,Rock,tempo_bpm,BPM,6,6,6,0,2,2,0,6
+staged,Rock,time_signature,"source integer, beats per bar",6,0,6,0,0,0,0,6
+staged,Rock,vocal_presence,reviewed categorical,6,0,0,0,0,0,0,6
+staged,Rock,wikidata_recording_duration_ms,ms (Wikidata duration converted from seconds),6,0,0,0,0,0,0,6
+staged,Rock,wikidata_vocal_track_claim,community recording type claim,6,0,0,0,0,0,0,6

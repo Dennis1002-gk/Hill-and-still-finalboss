@@ -17,7 +17,10 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '2.0.0';
+  const VERSION = '2.3.0';
+  // Owner-reported mismatch: preserve raw labels, withhold from C pending review.
+  const REVIEW_HOLD = new Set(['S009']);
+  const WEIGHTS = Object.freeze({ state: 0.2111, goal: 0.4350, preference: 0.3539 });
   const STORAGE_KEY = 'hs_mvp01_profile'; // preserve existing profile key
   const DEFAULT_PROFILE = Object.freeze({
     genreBoost: {},
@@ -203,7 +206,9 @@
   }
 
   function userGoal(user) {
-    return canonicalGoal(user && (user.goal || user.desiredGoal || user.desired_goal)) || 'RELAX';
+    const raw = user && (user.goal || user.desiredGoal || user.desired_goal);
+    if (['ENERGIZE','ENERGISE','ENERGY','NAP_NANG_LUONG'].includes(normalizeText(raw).replace(/ /g,'_').toUpperCase())) return 'ENERGIZE';
+    return canonicalGoal(raw) || 'RELAX';
   }
 
   function userMoodClass(user) {
@@ -279,7 +284,8 @@
   const GOAL_MOOD_FIT = Object.freeze({
     RELAX:   { CALM: 100, NEUTRAL: 76, UPLIFTING: 57, SAD: 48, INTENSE: 18 },
     FOCUS:   { CALM: 92, NEUTRAL: 100, UPLIFTING: 62, SAD: 55, INTENSE: 28 },
-    UPLIFT:  { CALM: 54, NEUTRAL: 70, UPLIFTING: 100, SAD: 28, INTENSE: 74 },
+    UPLIFT:  { CALM: 74, NEUTRAL: 70, UPLIFTING: 100, SAD: 28, INTENSE: 40 },
+    ENERGIZE:{ CALM: 36, NEUTRAL: 65, UPLIFTING: 100, SAD: 20, INTENSE: 70 },
     RELEASE: { CALM: 35, NEUTRAL: 52, UPLIFTING: 76, SAD: 72, INTENSE: 100 },
     MAINTAIN:{ CALM: 72, NEUTRAL: 82, UPLIFTING: 76, SAD: 62, INTENSE: 60 }
   });
@@ -287,7 +293,8 @@
   function targetEnergy(goal, user) {
     if (goal === 'RELAX') return 2.2;
     if (goal === 'FOCUS') return 2.8;
-    if (goal === 'UPLIFT') return 4.1;
+    if (goal === 'ENERGIZE') return 4.2;
+    if (goal === 'UPLIFT') return 3.2;
     if (goal === 'RELEASE') return 4.0;
     return clamp(readNumber(user && user.energy) ?? 3, 1, 5);
   }
@@ -295,7 +302,7 @@
   function goalFit(track, user) {
     const goal = userGoal(user);
     const trackGoal = track.goal || null;
-    const goalTagFit = !trackGoal ? 60 : trackGoal === goal ? 100 : (
+    const goalTagFit = !trackGoal ? 60 : (trackGoal === goal || (goal === 'ENERGIZE' && trackGoal === 'UPLIFT')) ? 100 : (
       goal === 'UPLIFT' && trackGoal === 'RELEASE' ? 72 :
       goal === 'RELEASE' && trackGoal === 'UPLIFT' ? 72 :
       goal === 'RELAX' && trackGoal === 'FOCUS' ? 68 :
@@ -310,7 +317,7 @@
     // If a verified/annotated value exists, use it lightly; otherwise omit it.
     let weighted = 0.45 * goalTagFit + 0.35 * moodFit + 0.20 * energyFit;
     if (track.valence != null) {
-      const targetValence = goal === 'UPLIFT' ? 0.72 : goal === 'RELAX' ? 0.52 : goal === 'FOCUS' ? 0.50 : goal === 'RELEASE' ? 0.58 : 0.55;
+      const targetValence = ['UPLIFT','ENERGIZE'].includes(goal) ? 0.72 : goal === 'RELAX' ? 0.52 : goal === 'FOCUS' ? 0.50 : goal === 'RELEASE' ? 0.58 : 0.55;
       const valenceFit = clamp(100 - Math.abs(track.valence - targetValence) * 100, 20, 100);
       weighted = 0.40 * goalTagFit + 0.30 * moodFit + 0.18 * energyFit + 0.12 * valenceFit;
     }
@@ -348,15 +355,15 @@
     const preference = preferenceFit(track, user);
     const state = currentStateFit(track, user);
     const goal = goalFit(track, user);
-    // V2 weights: state 30%, desired goal 45%, personal genre preference 25%.
+    // V2.2 survey-informed design weights; not proven optimal.
     // Confidence is kept as a separate evidence label, not disguised as fit.
-    let score = 0.30 * state + 0.45 * goal + 0.25 * preference;
+    let score = WEIGHTS.state * state + WEIGHTS.goal * goal + WEIGHTS.preference * preference;
     if (profile) score = clamp(score + profileAdjustment(track, profile));
     const breakdown = {
       stateFit: Math.round(state * 10) / 10,
       goalFit: Math.round(goal * 10) / 10,
       preferenceFit: Math.round(preference * 10) / 10,
-      weights: { state: 0.30, goal: 0.45, preference: 0.25 }
+      weights: { ...WEIGHTS }
     };
     return {
       sound: track,
@@ -406,6 +413,22 @@
     return chosen.slice(0, 5);
   }
 
+  // Conservative screening of legacy metadata, NOT independently verified emotion or lyrics.
+  // Unknown or conflicting evidence never receives an automatic positive-goal pass.
+  function goalEligibility(track, user) {
+    const goal = userGoal(user);
+    if (REVIEW_HOLD.has(track.id)) return { eligible: false, reason: 'pending_manual_review' };
+    if (['ENERGIZE', 'UPLIFT'].includes(goal)) {
+      if (track.goal !== 'UPLIFT' || track.moodTag !== 'UPLIFTING') return { eligible:false, reason:'positive_goal_label_conflict' };
+      if (track.valence == null || track.valence < 0.5) return { eligible:false, reason:'positive_valence_missing_or_low' };
+      if (goal === 'ENERGIZE' && (track.energy == null || track.energy < 4)) return { eligible:false, reason:'energy_missing_or_low' };
+    }
+    if (['RELAX','FOCUS'].includes(goal)) {
+      if (!['CALM','NEUTRAL'].includes(track.moodTag) || (track.valence != null && track.valence < 0.35) || track.energy == null || track.energy > 3 || !['RELAX','FOCUS'].includes(track.goal)) return { eligible:false, reason:'calm_focus_metadata_conflict' };
+    }
+    return { eligible:true, reason:'legacy_metadata_screen_only' };
+  }
+
   function recommendByCondition(sounds, user, condition) {
     const library = normalizeLibrary(sounds);
     const code = String(condition || '').toUpperCase();
@@ -446,7 +469,7 @@
     if (code === 'C') {
       // Research C deliberately uses no learned profile, preventing feedback
       // from an earlier participant/device session from changing study results.
-      return library.map(sound => scoreOne(sound, user || {}, null))
+      return library.filter(sound => goalEligibility(sound, user).eligible).map(sound => scoreOne(sound, user || {}, null))
         .sort((a, b) => b.score - a.score
           || confidenceRank(b.confidence) - confidenceRank(a.confidence)
           || a.sound.id.localeCompare(b.sound.id, 'en', { numeric: true }));
@@ -457,7 +480,7 @@
   function recommendAll(sounds, user) {
     const profile = load();
     const library = normalizeLibrary(sounds);
-    return library.map(sound => scoreOne(sound, user || {}, profile))
+    return library.filter(sound => goalEligibility(sound, user).eligible).map(sound => scoreOne(sound, user || {}, profile))
       .sort((a, b) => b.score - a.score
         || confidenceRank(b.confidence) - confidenceRank(a.confidence)
         || a.sound.id.localeCompare(b.sound.id, 'en', { numeric: true }));
@@ -540,6 +563,9 @@
 
   global.HSRecommender = {
     version: VERSION,
+    weights: WEIGHTS,
+    goalEligibility: (sound,user) => goalEligibility(normalizeSound(sound),user),
+    userGoal,
     normalizeSound,
     normalizeLibrary,
     recommend,

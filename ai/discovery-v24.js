@@ -1,0 +1,157 @@
+/* HILL AND STILL — free discovery V2.8. Independent of frozen A/B/C/D research. */
+(function(global){
+  'use strict';
+  const VERSION='2.8.0-preview';
+  const W=Object.freeze({state:.2111,goal:.4350,preference:.3539});
+  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+  const norm=x=>String(x??'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+  const ascii=x=>norm(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+  const identity=s=>norm(s.title)+'|'+norm(s.artist);
+  const artistKeys=s=>norm(s.artist).split(/\s*(?:,|;|\bfeat\.?\s|\bft\.?\s|\s&\s)\s*/).filter(Boolean);
+  const quality=s=>s.confidence==='HIGH'?2:s.confidence==='MEDIUM'?1:0;
+  const key=u=>ascii(u.genre||'any');
+  function exactGenre(t,u){
+    const p=key(u),g=t.canonicalGenre,sub=ascii(t.subgenre);
+    if(p==='any')return true;
+    if(p==='ballad')return /\bballad\b/.test(sub)||/\bballad\b/.test(ascii(t.Genre));
+    return g===({rap:'hiphop',instrumental:'classical',nature:'ambient'}[p]||p);
+  }
+  function focusDescriptor(t){
+    return /\bpiano\b|\binstrumental\b|\borchestral\b|\bsolo cello\b|\bsolo guitar\b|\brain\b|\bnature sounds\b/.test(ascii(t.subgenre));
+  }
+  // Explicit, session-local signals. Similarity uses existing descriptors, not audio embeddings.
+  function affinity(a,b) {
+    const aa=artistKeys(a),bb=artistKeys(b);
+    const sameArtist=aa.some(x=>bb.includes(x));
+    const sameSub=!!ascii(a.subgenre)&&ascii(a.subgenre)===ascii(b.subgenre);
+    const sameGenre=a.canonicalGenre===b.canonicalGenre;
+    const energy=a.energy!=null&&b.energy!=null?Math.max(0,1-Math.abs(a.energy-b.energy)/4):0;
+    const mood=a.moodTag&&a.moodTag===b.moodTag?1:0;
+    return .40*Number(sameArtist)+.25*Number(sameSub)+.15*Number(sameGenre)+.12*energy+.08*mood;
+  }
+  function feedbackFit(track,feedback,byId){
+    let sum=0,coverage=0;
+    for(const x of feedback.slice(-30)){
+      const seed=byId.get(x.id);
+      if(!seed||!['like','dislike'].includes(x.vote))continue;
+      const sim=affinity(track,seed);
+      if(sim<.25)continue;
+      sum+=(x.vote==='like'?1:-1)*sim;coverage+=sim;
+    }
+    return Math.round(clamp(sum/Math.max(1,coverage)*3,-3,3)*100)/100;
+  }
+  function catalogRank({engine,sounds,activeIds,hasSource,user,allowRelated=false,allowLow=false,excludedIds=[],excludedKeys=[],likedIds=[],feedback=[]}){
+    if(!engine||!Array.isArray(sounds)||typeof hasSource!=='function')throw new TypeError('Missing catalog');
+    const active=new Set(activeIds||[]),excluded=new Set(excludedIds),liked=new Set(likedIds);
+    const normalized=engine.normalizeLibrary(sounds),byId=new Map(normalized.map(t=>[t.id,t])),blockedKeys=new Set(excludedKeys),likedArtists=new Set(normalized.filter(t=>liked.has(t.id)).flatMap(artistKeys));
+    const goal=engine.userGoal(user),stress=Number(user.stress),energy=clamp(Number(user.energy)||3,1,5);
+    const source=engine.recommendByCondition(sounds,user,'C');
+    // Separate optional fallback for missing valence only. No synthetic valence.
+    // It may contain mislabeled tracks: it always remains provisional.
+    const sourceIds=new Set(source.map(r=>r.sound.id));
+    const missingValence=new Set();
+    if(['ENERGIZE','UPLIFT'].includes(goal)){
+      for(const t of normalized){
+        if(sourceIds.has(t.id)||t.id==='S009'||t.valence!==null||
+          t.goal!=='UPLIFT'||t.moodTag!=='UPLIFTING'||t.energy==null||
+          (goal==='ENERGIZE'&&t.energy<4))continue;
+        const gate=engine.goalEligibility(t,user);
+        if(gate.reason!=='positive_valence_missing_or_low')continue;
+        missingValence.add(t.id);
+        source.push(engine.scoreOne(t,user,null));
+      }
+    }
+    const stats={screened:source.length,missingSource:0,goalConflict:0,goalCandidates:0,exactCandidates:0,exactHigherConfidence:0,lowerConfidence:0,missingValence:0,eligible:0};
+    const items=[];
+    for(const r of source){
+      const t=r.sound;
+      if(!active.has(t.id)||!hasSource(t.id)){stats.missingSource++;continue;}
+      if(excluded.has(t.id)||blockedKeys.has(identity(t)))continue;
+      let g=r.goalFit;
+      if(goal==='MAINTAIN'){
+        if(t.energy==null||Math.abs(t.energy-energy)>1||r.stateFit<75||!t.moodTag){stats.goalConflict++;continue;}
+        g=r.stateFit;
+      }else if(goal==='RELEASE'){
+        if(t.goal!=='RELEASE'||g<75||(stress>=7&&(t.moodTag==='INTENSE'||t.energy>=4))){stats.goalConflict++;continue;}
+      }else if(g<75){stats.goalConflict++;continue;}
+      // Do not treat a positive goal label as measured evidence of listener benefit.
+      if(!Number.isFinite(g)||!Number.isFinite(r.stateFit)||!Number.isFinite(r.preference)){stats.goalConflict++;continue;}
+      const exact=exactGenre(t,user),incomplete=missingValence.has(t.id),q=incomplete?0:quality(t);
+      if(incomplete)stats.missingValence++;
+      stats.goalCandidates++;
+      if(exact){stats.exactCandidates++;if(q>0)stats.exactHigherConfidence++;}
+      if(q===0)stats.lowerConfidence++;
+      if(!exact&&!allowRelated||q===0&&!allowLow)continue;
+      const p=key(user)==='any'?70:exact?100:Math.min(70,r.preference);
+      const score=Math.round((W.state*r.stateFit+W.goal*g+W.preference*p)*10)/10;
+      const familiar=artistKeys(t).some(a=>likedArtists.has(a));
+      const adaptive=feedbackFit(t,feedback,byId);
+      const reason=[key(user)==='any'?'Không giới hạn thể loại':exact?'Khớp nhãn thể loại đã chọn':p>=60?'Thể loại gần (bạn đã cho phép mở rộng)':'Thể loại khác (bạn đã cho phép mở rộng)',
+        'Điểm mục tiêu theo nhãn '+Math.round(g)+'/100',
+        incomplete?'Thiếu Valence (sắc thái cảm xúc); chỉ tham khảo':q===0?'Nhãn độ tin cậy thấp, cần tự nghe kiểm tra':'Nhãn lịch sử, chưa xác minh độc lập',
+        familiar?'Có nghệ sĩ từng được lưu yêu thích':null,
+        adaptive>0.5?'Ưu tiên theo phản hồi hợp gu trong phiên này':null].filter(Boolean).join('. ')+'.';
+      items.push({...r,score,goalFit:g,preference:p,scoreBreakdown:{stateFit:r.stateFit,goalFit:g,preferenceFit:p,weights:{...W}},reason,
+        discovery:{exact,quality:q,familiar,adaptive,incomplete,focusDescriptor:goal==='FOCUS'&&focusDescriptor(t)},method:'free_discovery_v28'});
+    }
+    items.sort((a,b)=>Number(b.discovery.exact)-Number(a.discovery.exact)||Number(b.discovery.quality>0)-Number(a.discovery.quality>0)||b.score-a.score||b.discovery.quality-a.discovery.quality||String(a.sound.id).localeCompare(String(b.sound.id),'en',{numeric:true}));
+    stats.eligible=items.length;
+    return {version:VERSION,goal,stats,items};
+  }
+  function select(items,{seenIds=[],seenKeys=[],retained=[],limit=5}={}){
+    const chosen=[...retained],seen=new Set([...seenIds,...retained.map(r=>r.sound.id)]),tracks=new Set([...seenKeys,...retained.map(r=>identity(r.sound))]),artists=new Map();
+    for(const x of retained)for(const a of artistKeys(x.sound))artists.set(a,(artists.get(a)||0)+1);
+    const pool=items.filter(r=>!seen.has(r.sound.id)&&!tracks.has(identity(r.sound)));
+    while(chosen.length<limit){
+      const allowed=pool.filter(r=>!seen.has(r.sound.id)&&!tracks.has(identity(r.sound))&&artistKeys(r.sound).every(a=>(artists.get(a)||0)<2));
+      if(!allowed.length)break;
+      const best=allowed[0];
+      // Only diversify among similarly scored candidates in the same preference/evidence tier.
+      const near=allowed.filter(r=>r.discovery.exact===best.discovery.exact&&Boolean(r.discovery.quality)===Boolean(best.discovery.quality)&&r.score>=best.score-3);
+      const priority=r=>3*Number(artistKeys(r.sound).every(a=>!artists.has(a)))+Number(r.discovery.familiar)+Number(r.discovery.focusDescriptor)+r.discovery.adaptive;
+      near.sort((a,b)=>priority(b)-priority(a)||b.score-a.score||String(a.sound.id).localeCompare(String(b.sound.id),'en',{numeric:true}));
+      const pick=near[0]||best;
+      chosen.push(pick);seen.add(pick.sound.id);tracks.add(identity(pick.sound));
+      for(const a of artistKeys(pick.sound))artists.set(a,(artists.get(a)||0)+1);
+    }
+    return chosen;
+  }
+  // Preserve eligible displayed items on filter change or single-song rejection.
+  // Re-rank only fresh candidates; a rejected or no-longer-eligible item cannot survive.
+  function planBatch(items,{current=[],seenIds=[],seenKeys=[],trigger='initial',limit=5}={}){
+    const eligible=new Map(items.map(r=>[r.sound.id,r]));
+    const retained=[];
+    if(['filter_change','feedback_skip','initial'].includes(trigger)){
+      const used=new Set(),keys=new Set(),artists=new Map();
+      for(const old of current){
+        const r=eligible.get(old.sound.id);if(!r||used.has(r.sound.id)||keys.has(identity(r.sound))||artistKeys(r.sound).some(a=>(artists.get(a)||0)>=2)||retained.length>=limit)continue;
+        retained.push(r);used.add(r.sound.id);keys.add(identity(r.sound));
+        for(const a of artistKeys(r.sound))artists.set(a,(artists.get(a)||0)+1);
+      }
+    }
+    let next=select(items,{seenIds,seenKeys,retained,limit});
+    if(trigger==='refresh'&&!next.length)next=retained.length?retained:current.filter(r=>eligible.has(r.sound.id)).map(r=>eligible.get(r.sound.id));
+    const seen=[...seenIds,...next.map(r=>r.sound.id)],keys=[...seenKeys,...next.map(r=>identity(r.sound))];
+    const hasFresh=select(items,{seenIds:seen,seenKeys:keys,limit:1}).length>0;
+    return {items:next,hasFresh,exhausted:!hasFresh&&items.length>0};
+  }
+  // Reset goal-specific exclusions on a new check-in, but retain explicit taste
+  // feedback for the lifetime of this page. No persistence or server telemetry.
+  function tasteExclusions(feedback,sounds){
+    const byId=new Map(sounds.map(s=>[s.id,s])),ids=new Set(),keys=new Set();
+    for(const vote of feedback){
+      if(vote.vote!=='dislike'||!byId.has(vote.id))continue;
+      ids.add(vote.id);keys.add(identity(byId.get(vote.id)));
+    }
+    return {ids,keys};
+  }
+  function undoRejection(snapshot,ranked,current){
+    const target=ranked.find(r=>r.sound.id===snapshot.id);
+    if(!target)return {target:null,current};
+    return {target,current:[target,...current.filter(r=>r.sound.id!==snapshot.id&&identity(r.sound)!==identity(target.sound))].slice(0,5)};
+  }
+  function rejectionVote(previous,id,taste){
+    return taste?{id,vote:'dislike'}:previous||null;
+  }
+  global.HSDiscovery=Object.freeze({version:VERSION,weights:W,catalogRank,select,planBatch,identity,exactGenre,affinity,feedbackFit,tasteExclusions,undoRejection,rejectionVote});
+})(typeof window!=='undefined'?window:globalThis);

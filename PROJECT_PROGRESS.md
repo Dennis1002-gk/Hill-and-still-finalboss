@@ -1,0 +1,40 @@
+# HILL AND STILL — shared project progress
+
+Updated: 2026-12-07 (Vietnam time). Coordination document for Chat and Work/Codex. Read the current branch and latest commits before starting; this file is a handoff, not a live status service.
+
+## Agreed objective
+Support listening to the exact recommended recording directly on the website, preferably in full and without requiring Premium. Preserve the emotion-target recommendation research and algorithm. This is a music discovery tool, not a medical treatment.
+
+## Verified baseline
+- Preview branch: `codex/feature-completion-v3`.
+- Playback implementation: `playback.js`; source map: `data/playback-links.js`; currently loaded catalog: `data/sounds.js`.
+- At the time of handoff the preview loaded 1,040 tracks; target catalog is 1,516. Reconcile actual catalog versions before claiming coverage.
+- Historical source map had 727 Spotify IDs and 29 YouTube IDs after commit `05bd654e5f861d738f02c4d2ff58867ce227117f`. These are mappings, not verified playback counts.
+- YouTube prioritized where mapped; Spotify fallback upon YouTube API error where Spotify is mapped; manual switching and external links remain. Spotify may be limited to preview. Ads and platform restrictions must be respected.
+- Commit `7c96e3c795fe7baf1d3c4722540845d5f8803b44`: automatic fallback.
+- Commit `3b6e9ca4a0500102d7522b42445cf9a919b781f5`: standalone test page.
+- Test page: https://hillandstillfinalbosssiuu-ldg3mamd9-dennis1002-gk.vercel.app/playback-test.html
+- User gave positive feedback on the playback/test flow; no independently recorded all-track playback validation.
+- Main/production is not to be modified without explicit approval.
+
+## Division of work
+- Work/Codex: reconcile 1,516-track catalog, find and validate official/authorized YouTube/Spotify sources, playback integration and tests. Use a separate feature branch and PR. Inspect existing audit branches before repeating work.
+- Chat: metadata evidence, model training/evaluation, recommendation quality and research methodology. Avoid concurrent edits to playback/catalog files owned by Work; coordinate proposed catalog schema changes via PR.
+- Shared: quality review, truthful coverage, reproducible tests, documented exceptions.
+
+## Rules
+1. Use separate branches; do not overwrite another agent's commits or merge to main without approval.
+2. Verify title, artist, recording/version, and source provenance. Do not invent IDs, measurements, or test outcomes. Distinguish ID match, embed availability, and actual full playback.
+3. Preserve platform controls, ads, rights, and access limits. Do not download unauthorized audio or bypass restrictions.
+4. Mark unresolved tracks; do not silently delete or substitute them. Do not change research scoring during playback work.
+5. Use preview deployments and report exact commit, link, and test results. If live testing unavailable, mark it untested.
+6. Research results must distinguish real observations from simulated or estimated data.
+
+## Next handoff
+Each agent should append a dated entry (agent, branch, commit/PR, completed work, verification, unresolved issues, next task) or add a separate dated handoff file on its own branch and link it here through a reviewed change. Read relevant branches/PRs rather than assuming this file automatically updates. No continuous inter-agent messaging is implied.
+
+### 2026-12-07 — Listening integration handoff
+
+- Work branch `codex/full-catalog-listening`, [draft PR #14](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/pull/14), initial commit `5eb47db164ba7d38d5f0ae148181f6155f38ed2e`.
+- [Preview](https://hillandstillfinalbosssiuu-6ql8olqr3-dennis1002-gk.vercel.app/) → **My Music** → **Thư viện nghe nhạc**. 1,516 entries, 1,224 initially mapped, with actual playback still unverified per track.
+- Chat: use the [unmapped queue](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/codex/full-catalog-listening/data/v3/listening_unmapped.csv) for independent official-source verification. Put evidence in a separate audit PR and leave player/catalog files to Work. Follow the [Work log](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/codex/full-catalog-listening/docs/V3_PLAYBACK_HANDOFF.md) for the latest counts.

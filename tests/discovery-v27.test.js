@@ -1,0 +1,30 @@
+global.window=global;global.localStorage={getItem(){return null},setItem(){},removeItem(){}};for(const f of ['ai/recommender.js','data/sounds.js','data/listening-catalog.js','data/playback-links.js','playback.js','ai/discovery-v24.js','ai/discovery-ui.js'])require('../'+f);
+const result=(()=>{const e=HSDiscovery,u=HSDiscoveryUI,engine=HSRecommender,sounds=SOUNDS,normalized=engine.normalizeLibrary(sounds),args={engine,sounds,activeIds:HS_LISTENING_CATALOG.map(x=>x[0]),hasSource:id=>{const p=HSPlayback.sourcesFor(id);return !!(p.youtube||p.spotify)}};
+let checks=0,profiles=0,undoRestored=0,persistentDislikes=0;
+const ok=(x,m)=>{if(!x)throw Error(m);checks++};
+const ids=x=>x.map(r=>r.sound.id),keys=x=>x.map(r=>e.identity(r.sound));
+const goals=['calm','focus','energize','uplift','release','maintain'],genres=['any','ballad','pop','rap','rock','electronic','instrumental','nature','rnb','jazz','country','indie'];
+for(const [i,goal] of goals.entries())for(const [j,genre] of genres.entries()){
+ const user={goal,genre,stress:[3,5,8][(i+j)%3],energy:[2,3,4][(i+j)%3],mood:['tense','neutral','low','positive','restless'][(i+j)%5]};profiles++;
+ const base=e.catalogRank({...args,user,allowLow:true,allowRelated:true});const current=e.planBatch(base.items).items;ok(current.length>0,'expanded coverage');
+ const t=current[0],id=t.sound.id,key=e.identity(t.sound);const feedback=[{id,vote:'dislike'}];
+ const blocked=e.tasteExclusions(feedback,normalized);ok(blocked.ids.has(id)&&blocked.keys.has(key),'persistent taste');
+ const other=e.catalogRank({...args,user:{...user,goal:goals[(i+1)%6]},allowLow:true,allowRelated:true,excludedIds:[...blocked.ids],excludedKeys:[...blocked.keys],feedback});
+ ok(other.items.every(x=>x.sound.id!==id&&e.identity(x.sound)!==key),'taste exclusion after goal change');persistentDislikes++;
+ const goalOnly=e.tasteExclusions([{id,vote:'like'}],normalized);ok(!goalOnly.ids.size&&!goalOnly.keys.size,'no like or goal-only exclusion');
+ const blockedRank=e.catalogRank({...args,user,allowLow:true,allowRelated:true,excludedIds:[id],excludedKeys:[key],feedback});
+ const replacement=e.planBatch(blockedRank.items,{current:current.slice(1),seenIds:ids(current),seenKeys:keys(current),trigger:'feedback_skip'}).items;
+ ok(!ids(replacement).includes(id),'excluded');
+ const undo=e.undoRejection({id},base.items,replacement);ok(undo.target?.sound.id===id,'undo target');
+ const restored=e.planBatch(base.items,{current:undo.current,seenIds:ids([...current,...replacement]).filter(x=>x!==id),seenKeys:keys([...current,...replacement]).filter(x=>x!==key),trigger:'feedback_skip'}).items;
+ ok(restored[0]?.sound.id===id&&restored.length<=5,'restore first, cap');undoRestored++;ok(new Set(keys(restored)).size===restored.length,'no duplicate');
+ const notEligible=e.undoRejection({id},blockedRank.items,replacement);ok(notEligible.target===null&&notEligible.current===replacement,'undo respects filter');
+}
+const row={id:'S001',title:'A',artist:'B'},row2={id:'S002',title:'C',artist:'D'};
+for(const bad of [null,{},'invalid',42])ok(u.cleanFavorites(bad).length===0,'bad storage');
+ok(u.cleanFavorites([null,{},row,row,{id:'x',title:'no artist'},row2]).length===2,'dedup and invalid records');
+ok(u.changeFavorites([row],row,true).length===0,'remove');
+ok(u.changeFavorites([row],row2).length===2,'add');
+ok(u.changeFavorites([row],row).length===1,'duplicate add');
+ok(e.version==='2.8.0-preview'&&engine.version==='2.3.0','versions');
+return {checks,profiles,undoRestored,persistentDislikes};})();console.log(result);

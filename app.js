@@ -9,6 +9,8 @@
   const discoverSteps = document.querySelectorAll('.discover-flow .flow-step');
   const PROFILE_KEY = 'hs_mvp01_profile';
   const LIBRARY_KEY = 'hs_v2_personal_collection';
+  // Remove only the discontinued V3 favorites profile on this origin.
+  try { localStorage.removeItem('hs_v3_explicit_favorites'); } catch (_) {}
   const state = {
     condition: null,
     user: null,
@@ -24,7 +26,14 @@
     restInterval: null,
     restRemaining: 120,
     submitted: false,
-    previewOnly: false
+    previewOnly: true,
+    discoverySeen: new Set(),
+    discoveryKeys: new Set(),
+    discoveryExcluded: new Set(),
+    discoveryExcludedKeys: new Set(),
+    discoveryFeedback: new Map(),
+    discoveryUndo: null,
+    discoveryContext: ''
   };
 
   const genreLabels = {
@@ -58,6 +67,15 @@
     try { localStorage.setItem(key, JSON.stringify(value)); return true; }
     catch (_) { toast('Không thể lưu dữ liệu trên trình duyệt này.'); return false; }
   };
+  const readFavorites = () => window.HSDiscoveryUI?.cleanFavorites(safeRead(LIBRARY_KEY, [])) || [];
+  function syncFavoriteButtons(){
+    const saved=new Set(readFavorites().map(s=>s.id));
+    document.querySelectorAll('[data-hs-favorite]').forEach(button=>{
+      const on=saved.has(button.dataset.hsFavorite);
+      button.textContent=on?'♥ Đã lưu':'♡ Yêu thích';
+      button.classList.toggle('saved',on);button.setAttribute('aria-pressed',String(on));
+    });
+  }
   const normalize = (value) => String(value ?? '').normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ').trim();
@@ -75,6 +93,7 @@
   }
 
   function showMain(name, focusHeading = false) {
+    window.HSPlayback?.stop();
     if (name !== 'discover') stopRestTimer();
     const target = views.find((view) => view.dataset.view === name);
     views.forEach((view) => {
@@ -86,7 +105,10 @@
       if (active) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
-    if (name === 'mymusic') renderLibrary();
+    if (name === 'mymusic') {
+      renderLibrary();
+      renderListeningCatalog();
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
     updateScrollProgress();
     if (focusHeading) target.querySelector('h1').focus({ preventScroll: true });
@@ -98,6 +120,11 @@
     button.addEventListener('click', (event) => {
       event.preventDefault();
       showMain(button.dataset.go, true);
+      if (button.hash === '#hsUsage') {
+        const usage = $('hsUsage');
+        usage.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+        usage.focus({ preventScroll: true });
+      }
     });
   });
 
@@ -112,10 +139,12 @@
 
   document.querySelectorAll('[data-show-research]').forEach((button) => {
     button.addEventListener('click', () => {
+      window.HSPlayback?.stop();
       if (state.pre && ['A','B','C'].includes(state.condition) && !state.restCompleted) {
         state.restCompleted = true;
         state.exposureCompletedAt = new Date().toISOString();
         hide($('refreshPlaylist'));
+        if(discoveryActive()){hide($('discoveryChoices'));hide($('restartDiscovery'));hide($('undoDiscovery'));$('playlist').querySelectorAll('[data-hs-feedback]').forEach(b=>b.disabled=true);}
         show($('d-research'));
         setDiscoverStep(2);
       }
@@ -160,15 +189,16 @@
 
   let pendingResultsReveal;
   function renderTop(items) {
+    if(discoveryActive())window.HSPlayback?.retainFor($('discoveryPlayer'),items.map(r=>(r.sound||r).id));else window.HSPlayback?.stop();
     const host = $('playlist');
     pendingResultsReveal?.disconnect();
     host.classList.remove('is-revealing');
     host.replaceChildren();
     if (!items.length) {
-      host.textContent = 'Chưa có dữ liệu phù hợp để tạo gợi ý.';
+      if (!discoveryActive()) host.textContent = 'Chưa có bài phù hợp. Bạn có thể đổi lựa chọn.';
       return;
     }
-    const favorites = safeRead(LIBRARY_KEY, []);
+    const favorites = readFavorites();
     items.forEach((item, index) => {
       const sound = item.sound || item;
       const card = document.createElement('article');
@@ -204,7 +234,15 @@
       detailContent.className = 'track-detail-content';
       detailContent.append(reason, meta);
       details.append(summary, detailContent);
-      info.append(title, artist, score, details);
+      info.append(title, artist);
+      if (discoveryActive() && item.discovery) {
+        const label = document.createElement('p');
+        label.className = 'discovery-track-label' + (!item.discovery.exact || !item.discovery.quality ? ' is-reference' : '');
+        label.textContent = window.HSDiscoveryUI.trackLabel(item);
+        if (item.discovery.exact && item.discovery.quality) label.hidden = true;
+        info.append(label, details);
+        detailContent.prepend(score);
+      } else info.append(score, details);
 
       const actions = document.createElement('div');
       actions.className = 'track-actions';
@@ -212,9 +250,23 @@
       save.type = 'button';
       const alreadySaved = favorites.some((x) => x.id === sound.id);
       save.className = alreadySaved ? 'saved' : '';
+      save.dataset.hsFavorite=sound.id;save.setAttribute('aria-pressed',String(alreadySaved));
       save.textContent = alreadySaved ? '♥ Đã lưu' : '♡ Yêu thích';
       save.addEventListener('click', () => saveFavorite(sound, save));
-      actions.append(save);
+      actions.append(makeListenButton(sound, card), save);
+      if (discoveryActive()) {
+        const like = document.createElement('button');
+        like.type='button';like.dataset.hsFeedback='1'; like.textContent=state.discoveryFeedback.get(sound.id)?.vote==='like'?'✓ Hợp gu':'Hợp gu';
+        like.setAttribute('aria-pressed',String(state.discoveryFeedback.get(sound.id)?.vote==='like'));
+        like.addEventListener('click',()=>{
+          if (state.restCompleted) return;
+          if(state.discoveryFeedback.get(sound.id)?.vote==='like'){state.discoveryFeedback.delete(sound.id);like.textContent='Hợp gu';like.setAttribute('aria-pressed','false');}
+          else {state.discoveryFeedback.set(sound.id,{id:sound.id,vote:'like'});like.textContent='✓ Hợp gu';like.setAttribute('aria-pressed','true');toast('Các bài tiếp theo sẽ ưu tiên thêm nhạc cùng gu trong phiên này.');}
+        });
+        const skip = document.createElement('button'); skip.type='button';skip.dataset.hsFeedback='1'; skip.textContent='Không hợp gu'; skip.addEventListener('click',()=>rejectDiscovery(sound.id,true));
+        const mismatch=document.createElement('button'); mismatch.type='button';mismatch.dataset.hsFeedback='1'; mismatch.textContent='Không hợp mục tiêu'; mismatch.addEventListener('click',()=>rejectDiscovery(sound.id,false));
+        actions.append(like,skip,mismatch);
+      }
       card.append(rank, info, actions);
       host.append(card);
     });
@@ -231,29 +283,106 @@
   }
 
   function saveFavorite(sound, button) {
-    const list = safeRead(LIBRARY_KEY, []);
-    if (list.some((x) => x.id === sound.id)) {
-      toast('Bài hát đã nằm trong danh sách yêu thích.');
-      return;
+    const list=readFavorites();
+    const remove=list.some(x=>x.id===sound.id);
+    const song={id:sound.id,title:sound.title||'',artist:sound.artist||'',genre:sound.genre,
+      category:sound.category,bpm:sound.bpm,energy:sound.energy,mood:sound.mood,addedAt:new Date().toISOString()};
+    if(!safeWrite(LIBRARY_KEY,window.HSDiscoveryUI.changeFavorites(list,song,remove)))return;
+    // The free discovery layer reads explicit favorites directly; do not
+    // create a second, contradictory stored preference profile.
+    if(!discoveryActive()&&!remove&&window.HSRecommender)window.HSRecommender.favorite(sound);
+    syncFavoriteButtons();renderLibrary();
+    if (!remove) {
+      button.classList.remove('save-confirmed');
+      button.classList.add('save-confirmed');
     }
-    list.unshift({ id: sound.id, title: sound.title, artist: sound.artist, genre: sound.genre,
-      category: sound.category, bpm: sound.bpm, energy: sound.energy, mood: sound.mood,
-      addedAt: new Date().toISOString() });
-    if (!safeWrite(LIBRARY_KEY, list)) return;
-    if (window.HSRecommender) window.HSRecommender.favorite(sound);
-    button.textContent = '♥ Đã lưu';
-    button.classList.add('saved', 'save-confirmed');
-    renderLibrary();
-    toast('Đã lưu bài hát vào hồ sơ trên thiết bị này.');
+    toast(remove?'Đã bỏ bài khỏi bộ sưu tập.':'Đã lưu bài hát vào bộ sưu tập trên thiết bị này.');
   }
+
+  function makeListenButton(sound, card) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = '▶ Nghe nhạc';
+    button.addEventListener('click', () => {
+      if (state.condition === 'D' && !state.restCompleted) { toast('Điều kiện D yêu cầu nghỉ yên tĩnh.'); return; }
+      if (!window.HSPlayback) { toast('Chưa tải được trình phát.'); return; }
+      const mount=discoveryActive()&&$('playlist').contains(card)?$('discoveryPlayer'):null;
+      window.HSPlayback.open(sound, card, mount);
+    });
+    return button;
+  }
+
+  const listeningPageSize = 24;
+  let listeningPage = 0;
+  const listeningCatalog = (window.HS_LISTENING_CATALOG || []).map(([id, title, artist, edition]) => ({
+    id, title, artist, edition, search: normalize([title, artist, edition].filter(Boolean).join(' '))
+  }));
+
+  function renderListeningCatalog() {
+    const host = $('listeningTracks');
+    const terms = normalize($('listeningSearch').value).split(' ').filter(Boolean);
+    const matches = listeningCatalog.filter(track => terms.every(term => track.search.includes(term)));
+    const offset = listeningPage * listeningPageSize;
+    const pageCount = Math.ceil(matches.length / listeningPageSize);
+    $('listeningCount').textContent = pageCount
+      ? `${matches.length} bài · Trang ${listeningPage + 1}/${pageCount}`
+      : 'Không tìm thấy bài hát.';
+    $('listeningPrev').disabled = listeningPage === 0;
+    $('listeningNext').disabled = listeningPage + 1 >= pageCount;
+
+    if (host.querySelector('.hs-playback')) window.HSPlayback?.stop();
+    const cards = matches.slice(offset, offset + listeningPageSize).map(track => {
+      const card = document.createElement('article');
+      card.className = 'catalog-track listening-track';
+      const details = document.createElement('div');
+      details.className = 'track-info';
+      const title = document.createElement('strong');
+      title.textContent = track.title;
+      const artist = document.createElement('div');
+      artist.className = 'artist';
+      artist.textContent = track.artist;
+      details.append(title, artist);
+      if (track.edition) {
+        const edition = document.createElement('small');
+        edition.className = 'artist';
+        edition.textContent = track.edition;
+        details.append(edition);
+      }
+      const actions = document.createElement('div');
+      actions.className = 'track-actions';
+      const button = makeListenButton(track, card);
+      const sources = window.HSPlayback?.sourcesFor(track.id);
+      if (!sources?.youtube && !sources?.spotify) button.textContent = 'Tìm nguồn nghe';
+      actions.append(button);
+      card.append(details, actions);
+      return card;
+    });
+    host.replaceChildren(...cards);
+  }
+
+  $('listeningSearch').addEventListener('input', () => {
+    listeningPage = 0;
+    renderListeningCatalog();
+  });
+  $('listeningPrev').addEventListener('click', () => {
+    if (listeningPage === 0) return;
+    listeningPage -= 1;
+    renderListeningCatalog();
+    $('listeningCount').scrollIntoView({block: 'nearest'});
+  });
+  $('listeningNext').addEventListener('click', () => {
+    listeningPage += 1;
+    renderListeningCatalog();
+    $('listeningCount').scrollIntoView({block: 'nearest'});
+  });
 
   function renderLibrary() {
     const host = $('myLibrary');
     if (!host) return;
     const query = normalize($('myLibrarySearch')?.value || '');
-    const all = safeRead(LIBRARY_KEY, []);
+    const all = readFavorites();
     const items = all.filter((song) => !query || normalize(`${song.title} ${song.artist}`).includes(query));
     $('myMusicCount').textContent = `${all.length} bài đã lưu`;
+    if(host.querySelector('.hs-playback'))window.HSPlayback?.stop();
     host.replaceChildren();
     if (!items.length) {
       const empty = document.createElement('p');
@@ -286,10 +415,11 @@
       const remove = document.createElement('button');
       remove.type = 'button'; remove.textContent = 'Bỏ yêu thích';
       remove.addEventListener('click', () => {
-        const next = safeRead(LIBRARY_KEY, []).filter((item) => item.id !== song.id);
-        safeWrite(LIBRARY_KEY, next); renderLibrary(); toast('Đã bỏ bài hát khỏi bộ sưu tập.');
+        const next = window.HSDiscoveryUI.changeFavorites(readFavorites(),song,true);
+        if(!safeWrite(LIBRARY_KEY,next))return;
+        syncFavoriteButtons();renderLibrary();toast('Đã bỏ bài hát khỏi bộ sưu tập.');
       });
-      actions.append(remove); card.append(rank, info, actions); host.append(card);
+      actions.append(makeListenButton(song, card), remove); card.append(rank, info, actions); host.append(card);
     });
   }
   $('myLibrarySearch').addEventListener('input', renderLibrary);
@@ -298,24 +428,9 @@
   function hide(el) { el.classList.add('hidden'); }
 
   async function allocateParticipantCode() {
-    const config = window.HS_SUPABASE_CONFIG || {};
-    if (!config.url || !config.anonKey || config.url.includes('YOUR_PROJECT') || config.anonKey.includes('YOUR_PUBLISHABLE')) {
-      state.previewOnly = true;
-      state.participantCode = `XEM-TRƯỚC-${Date.now().toString().slice(-6)}`;
-      $('participantCode').value = state.participantCode;
-      return;
-    }
-    const base = config.url.replace(/\/$/, '');
-    const response = await fetch(`${base}/rest/v1/rpc/next_hs_participant_code`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', apikey: config.anonKey, Authorization: `Bearer ${config.anonKey}` },
-      body: '{}'
-    });
-    if (!response.ok) throw new Error(`Không cấp được mã tham gia (HTTP ${response.status}). ${await response.text()}`);
-    const code = await response.json();
-    state.participantCode = typeof code === 'string' ? code : String(code);
+    state.previewOnly = true;
+    state.participantCode = 'PREVIEW-LOCAL';
     $('participantCode').value = state.participantCode;
-    state.previewOnly = false;
   }
 
   function snapshotRecommendations(items, trigger) {
@@ -340,6 +455,87 @@
       })
     };
   }
+
+  function discoveryActive() { return state.previewOnly && state.condition === 'C'; }
+  function discoveryRemember(items) {
+    for (const r of items) { state.discoverySeen.add(r.sound.id); state.discoveryKeys.add(window.HSDiscovery.identity(r.sound)); }
+  }
+  function discoveryRank() {
+    const result = window.HSDiscovery.catalogRank({
+      engine: window.HSRecommender, sounds: window.SOUNDS,
+      activeIds: (window.HS_LISTENING_CATALOG || []).map(row => row[0]),
+      hasSource: id => { const p = window.HSPlayback?.sourcesFor(id) || {}; return !!(p.youtube || p.spotify); },
+      user: state.user, allowRelated: $('expandGenre').checked, allowLow: $('includeProvisional').checked,
+      excludedIds: [...state.discoveryExcluded], excludedKeys: [...state.discoveryExcludedKeys], feedback: [...state.discoveryFeedback.values()], likedIds: readFavorites().map(x => x.id)
+    });
+    state.ranked = result.items;
+    return result;
+  }
+  function updateDiscoveryGuide(result, items, exhausted = false, hasFresh = true) {
+    const textOf = id => Array.from($(id).options).find(o=>o.value===state.user[id])?.textContent.trim() || '';
+    const s = result.stats;
+    const view = window.HSDiscoveryUI.describe(s, items, {
+      genre: textOf('genre'), goal: textOf('goal').toLowerCase(), anyGenre: state.user.genre === 'any',
+      allowRelated: $('expandGenre').checked, allowLow: $('includeProvisional').checked, exhausted, hasFresh
+    });
+    $('discoveryTitle').textContent = view.title;
+    $('discoveryStatus').textContent = view.body;
+    $('discoveryGuidance').textContent = view.guidance;
+    (view.guidance ? show : hide)($('discoveryGuidance'));
+    (view.showRelated ? show : hide)($('expandGenreChoice'));
+    (view.showLow ? show : hide)($('includeProvisionalChoice'));
+    (view.showRelated || view.showLow ? show : hide)($('discoveryChoices'));
+    (view.showRestart ? show : hide)($('restartDiscovery'));
+    $('discoveryTechnical').textContent = 'Trong kho có ' + s.goalCandidates + ' bài qua bộ lọc mục tiêu và có nguồn phát được ánh xạ; ' + s.exactCandidates + ' bài khớp thể loại, trong đó ' + s.exactHigherConfidence + ' bài không mang nhãn độ tin cậy thấp. Các nhãn vẫn chưa được xác minh độc lập. Điểm phù hợp là điểm xếp hạng, không phải xác suất cải thiện cảm xúc.';
+    $('resultHint').textContent = items.length + ' bài gợi ý';
+    $('finishExplore').disabled = items.length === 0;
+    (state.discoveryUndo&&!state.restCompleted?show:hide)($('undoDiscovery'));
+    (view.showRefresh ? show : hide)($('refreshPlaylist'));
+  }
+  function discoveryNext(trigger, retained = state.top) {
+    const result = discoveryRank();
+    const plan = window.HSDiscovery.planBatch(state.ranked,{current:retained,seenIds:[...state.discoverySeen],seenKeys:[...state.discoveryKeys],trigger});
+    const next=plan.items;
+    const same=next.length===state.top.length&&next.every((r,i)=>r.sound.id===state.top[i].sound.id);
+    state.top=next;discoveryRemember(next);
+    state.recommendationHistory.push(snapshotRecommendations(next,trigger));
+    // Avoid stopping active playback when a filter change keeps the entire batch.
+    if(!same||trigger==='initial'||trigger==='restart'||trigger==='feedback_skip')renderTop(next);
+    updateDiscoveryGuide(result,next,plan.exhausted,plan.hasFresh);
+  }
+  function rejectDiscovery(id, taste = false) {
+    if (!discoveryActive() || state.restCompleted) return;
+    const target=state.top.find(x=>x.sound.id===id);
+    if (!target) return;
+    state.discoveryUndo={id,key:window.HSDiscovery.identity(target.sound),previous:state.discoveryFeedback.get(id)||null};
+    state.discoveryExcluded.add(id);
+    state.discoveryExcludedKeys.add(window.HSDiscovery.identity(target.sound));
+    const vote=window.HSDiscovery.rejectionVote(state.discoveryFeedback.get(id),id,taste);
+    if(taste&&vote){state.discoveryFeedback.delete(id);state.discoveryFeedback.set(id,vote);}
+    const retained = state.top.filter(x => x.sound.id !== id);
+    discoveryNext('feedback_skip', retained);
+    toast(taste?'Đã bỏ bài và điều chỉnh gợi ý theo gu của bạn.':'Đã bỏ bài khỏi phiên này. Không dùng phản hồi này để suy ra sở thích.');
+  }
+  $('undoDiscovery').addEventListener('click',()=>{
+    if(!discoveryActive()||state.restCompleted||!state.discoveryUndo)return;
+    const last=state.discoveryUndo;state.discoveryUndo=null;
+    state.discoveryExcluded.delete(last.id);state.discoveryExcludedKeys.delete(last.key);
+    if(last.previous)state.discoveryFeedback.set(last.id,last.previous);else state.discoveryFeedback.delete(last.id);
+    state.discoverySeen.delete(last.id);state.discoveryKeys.delete(last.key);
+    const result=discoveryRank();
+    const restored=window.HSDiscovery.undoRejection(last,result.items,state.top);
+    discoveryNext('feedback_skip',restored.current);
+    toast(restored.target?'Đã hoàn tác bỏ bài.':'Đã hoàn tác. Bài sẽ xuất hiện lại nếu phù hợp bộ lọc.');
+  });
+  for (const id of ['expandGenre','includeProvisional']) {
+    $(id).addEventListener('change', () => { if (discoveryActive() && !state.restCompleted) {
+      discoveryNext('filter_change');
+    } });
+  }
+  $('restartDiscovery').addEventListener('click', () => {
+    if (!discoveryActive() || state.restCompleted) return;
+    state.discoverySeen.clear(); state.discoveryKeys.clear(); discoveryNext('restart');
+  });
 
   // Refresh policy V2: preserve relevance before novelty.
   function refreshEligible(ranked, condition) {
@@ -383,6 +579,7 @@
   }
 
   function refreshRecommendations() {
+    if (discoveryActive() && !state.submitted && !state.restCompleted) { discoveryNext('refresh'); return; }
     if (!['B', 'C'].includes(state.condition) || !state.ranked.length || state.submitted || state.restCompleted) return;
     const next = weightedAlternativeBatch(
       state.ranked, state.condition, state.recommendationHistory, state.top, 5
@@ -398,12 +595,13 @@
   }
 
   async function createPlaylist() {
+    window.HSPlayback?.stop();
     const condition = $('researchCondition').value;
     if (!['A', 'B', 'C', 'D'].includes(condition)) {
-      toast('Nhóm nghiên cứu cần phân công điều kiện A/B/C/D trước.');
+      toast('Không tải được chế độ khám phá. Hãy tải lại trang.');
       return;
     }
-    if (!window.HSRecommender || !Array.isArray(window.SOUNDS)) {
+    if (!window.HSRecommender || !window.HSDiscovery || !window.HSDiscoveryUI || !Array.isArray(window.SOUNDS)) {
       toast('Không tải được thư viện nhạc hoặc thuật toán. Hãy tải lại trang.');
       return;
     }
@@ -412,7 +610,7 @@
     button.disabled = true;
     button.textContent = 'Đang chuẩn bị…';
     button.setAttribute('aria-busy', 'true');
-    $('researchStatus').textContent = 'Đang chuẩn bị phiên nghiên cứu…';
+    $('researchStatus').textContent = 'Đang chuẩn bị gợi ý…';
     try {
       if (!state.participantCode || state.submitted) await allocateParticipantCode();
     } catch (error) {
@@ -427,10 +625,20 @@
 
     state.condition = condition;
     state.user = getUser();
+    const context = JSON.stringify(state.user);
+    if (context !== state.discoveryContext) {
+      state.discoverySeen.clear();state.discoveryKeys.clear();state.discoveryUndo=null;
+      if(discoveryActive()){
+        const blocked=window.HSDiscovery.tasteExclusions([...state.discoveryFeedback.values()],window.HSRecommender.normalizeLibrary(window.SOUNDS));
+        state.discoveryExcluded=blocked.ids;state.discoveryExcludedKeys=blocked.keys;
+      }else{state.discoveryExcluded.clear();state.discoveryExcludedKeys.clear();state.discoveryFeedback.clear();}
+      state.top=[];state.discoveryContext=context;$('expandGenre').checked=false;$('includeProvisional').checked=false;
+    }
+    if (discoveryActive()) show($('discoveryOptions')); else hide($('discoveryOptions'));
     state.pre = { ...state.user, capturedAt: new Date().toISOString(), condition };
     stopRestTimer(false);
     state.submitted = false;
-    $('submitResearch').disabled = false;
+    $('submitResearch').disabled = true;
     state.restCompleted = false;
     state.exposureStartedAt = null;
     state.exposureCompletedAt = null;
@@ -443,7 +651,7 @@
     $('postEnergy').value = 3; $('postEnergyOut').textContent = '3/5';
     $('goalAchievement').value = '3'; $('researchSatisfaction').value = '3';
     $('researchConditionLabel').value = `${condition} — ${({ A: 'Bộ bài tham chiếu cố định', B: 'Theo thể loại yêu thích', C: 'Trạng thái + mục tiêu + sở thích', D: 'Nghỉ yên tĩnh' })[condition]}`;
-    $('submitStatus').textContent = '';
+    $('submitStatus').textContent = 'Khám phá tự do — không gửi dữ liệu nghiên cứu.';
 
     hide($('d-top5')); hide($('d-rest')); hide($('d-research'));
     state.ranked = [];
@@ -457,21 +665,23 @@
       $('startRest').disabled = false;
       show($('d-rest'));
       $('researchStatus').textContent = state.previewOnly
-        ? 'Đang ở chế độ xem trước; chưa kết nối Supabase nên không thể gửi dữ liệu nghiên cứu.'
+        ? 'Bản xem trước không gửi dữ liệu nghiên cứu.'
         : `Đã cấp mã tham gia ${state.participantCode}. Hoàn thành 2 phút nghỉ yên tĩnh rồi đánh giá sau.`;
     } else {
+      if (discoveryActive()) { discoveryNext('initial'); } else {
       const ranked = window.HSRecommender.recommendByCondition(window.SOUNDS, state.user, condition);
       state.ranked = ranked;
       state.top = (condition === 'B' ? refreshEligible(ranked, condition) : ranked).slice(0, 5);
       state.recommendationHistory.push(snapshotRecommendations(state.top, 'initial'));
       renderTop(state.top);
-      $('resultHint').textContent = `Điều kiện ${condition} · ${state.top.length} gợi ý`;
+      $('resultHint').textContent = `Điều kiện ${condition} · ${state.top.length} gợi ý${condition === 'C' ? ' · đã sàng lọc mục tiêu' : ''}`;
       if (condition === 'B' || condition === 'C') show($('refreshPlaylist'));
+      }
       show($('d-top5'));
       state.exposureStartedAt = new Date().toISOString();
       $('researchStatus').textContent = state.previewOnly
-        ? 'Đang ở chế độ xem trước; cần cấu hình Supabase và mã tham gia để lưu dữ liệu.'
-        : `Đã cấp mã tham gia ${state.participantCode}. Bạn có thể tự nghe bài hát trên nền tảng nhạc của mình, rồi quay lại đánh giá.`;
+        ? ''
+        : `Đã cấp mã tham gia ${state.participantCode}. Bạn có thể mở trình phát nhạc hoặc nghe trên nền tảng gốc, rồi đánh giá.`;
     }
     $('d-checkin').classList.add('completed');
     setDiscoverStep(1);
@@ -492,6 +702,7 @@
     }
   }
   function startExposure() {
+    window.HSPlayback?.stop();
     if (state.restInterval || state.restCompleted || state.condition !== 'D' || document.hidden) return;
     state.exposureStartedAt = new Date().toISOString();
     state.restRemaining = 120;
@@ -520,96 +731,22 @@
   });
 
   async function submitResearch() {
-    const status = $('submitStatus');
-    if (!state.pre || !state.condition) { status.textContent = 'Bạn cần hoàn thành phần tự đánh giá trước trải nghiệm.'; return; }
-    if (state.submitted) { status.textContent = 'Phiên này đã được gửi.'; return; }
-    if (!state.restCompleted) { status.textContent = state.condition === 'D' ? 'Bạn cần hoàn thành 2 phút nghỉ yên tĩnh.' : 'Hãy chuyển đến đánh giá sau trải nghiệm.'; return; }
-    if (state.condition !== 'D' && !['listened','not_listened'].includes($('listeningReport').value)) { status.textContent = 'Hãy cho biết bạn đã tự nghe bài gợi ý hay chưa.'; return; }
-    if (!state.participantCode || state.previewOnly) { status.textContent = 'Đang ở chế độ xem trước. Chưa thể gửi dữ liệu lên Supabase.'; return; }
-    if (!$('researchConsent').checked) { status.textContent = 'Bạn cần xác nhận đồng ý tham gia trước khi gửi.'; return; }
-
-    const config = window.HS_SUPABASE_CONFIG || {};
-    const condition = state.condition;
-    const recommendations = state.top.map((item, index) => {
-      const sound = item.sound || item;
-      return {
-        rank: index + 1, id: sound.id || null, title: sound.title || '', artist: sound.artist || '',
-        genre: sound.canonicalGenre || sound.genre || null, subgenre: sound.subgenre || null,
-        bpm: sound.bpm ?? null, energy: sound.energy ?? null, mood: sound.moodTag || null,
-        goal: sound.goal || null, score: Number.isFinite(item.score) ? item.score : null,
-        confidence: sound.confidence || null, source: sound.source || null,
-        score_breakdown: item.scoreBreakdown || null
-      };
-    });
-    const payload = {
-      participant_code: state.participantCode,
-      condition,
-      pre_discover: state.pre,
-      discover_data: {
-        algorithm_version: window.HSRecommender.version || '2.0.0',
-        refresh_policy_version: '2.1.0',
-        exposure_protocol_version: '2.0.0',
-        exposure_duration_seconds: condition === 'D' ? 120 : null,
-        exposure_mode: condition === 'D' ? 'quiet_rest_120s' : 'self_paced_external_listening',
-        listening_self_report: condition === 'D' ? null : $('listeningReport').value,
-        listening_verified: false,
-        exposure_started_at: state.exposureStartedAt,
-        exposure_completed_at: state.exposureCompletedAt,
-        rest_duration_seconds: state.condition === 'D' ? 120 : null,
-        assigned_condition: condition,
-        recommendation_method: condition === 'A' ? 'fixed_balanced_reference_set' : condition === 'B' ? 'genre_preference_only' : condition === 'C' ? 'state_goal_preference_content_matching' : 'quiet_rest',
-        recommendations,
-        recommendation_history: state.recommendationHistory,
-        refresh_count: state.refreshCount,
-        rest_completed: condition === 'D' ? state.restCompleted : null,
-        audio_played: false,
-        interaction_note: condition === 'D'
-          ? 'Condition D: quiet rest for 2 minutes; website does not play audio.'
-          : 'Self-paced recommendations; external listening is self-reported, not verified. No embedded playback or fixed listening duration.'
-      },
-      post_discover: {
-        stress: Number($('postStress').value),
-        energy: Number($('postEnergy').value),
-        goal_achievement: Number($('goalAchievement').value),
-        satisfaction: Number($('researchSatisfaction').value),
-        submitted_at: new Date().toISOString()
-      },
-      consent_to_submit: true
-    };
-
-    const submit = $('submitResearch');
-    submit.disabled = true;
-    status.textContent = 'Đang gửi câu trả lời…';
-    try {
-      const base = config.url.replace(/\/$/, '');
-      const response = await fetch(`${base}/rest/v1/hs_discover_submissions`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', apikey: config.anonKey, Authorization: `Bearer ${config.anonKey}`, Prefer: 'return=minimal' },
-        body: JSON.stringify(payload)
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);
-      state.submitted = true;
-      status.textContent = `Gửi thành công. Mã tham gia: ${state.participantCode}. Cảm ơn bạn đã tham gia.`;
-      $('researchCondition').value = '';
-      toast('Đã gửi dữ liệu nghiên cứu.');
-    } catch (error) {
-      console.warn('[HILL AND STILL] Không gửi được câu trả lời:', error);
-      status.textContent = 'Chưa gửi được câu trả lời. Bạn có thể thử lại.';
-    } finally {
-      submit.disabled = state.submitted;
-    }
+    $('submitStatus').textContent = 'Bản xem trước không gửi dữ liệu nghiên cứu.';
   }
   $('submitResearch').addEventListener('click', submitResearch);
 
   $('resetProfile').addEventListener('click', () => {
     if (!confirm('Đặt lại hồ sơ gợi ý và các tín hiệu yêu thích trên thiết bị này?')) return;
-    localStorage.removeItem(PROFILE_KEY);
-    localStorage.removeItem(LIBRARY_KEY);
+    try {localStorage.removeItem(PROFILE_KEY);localStorage.removeItem(LIBRARY_KEY);}
+    catch(_){toast('Không thể xóa toàn bộ dữ liệu đã lưu trên trình duyệt này.');return;}
+    state.discoverySeen.clear(); state.discoveryKeys.clear(); state.discoveryExcluded.clear(); state.discoveryExcludedKeys.clear(); state.discoveryFeedback.clear(); state.discoveryUndo=null;
+    syncFavoriteButtons();renderLibrary();
+    if(discoveryActive()&&!state.restCompleted){state.top=[];discoveryNext('restart',[]);}
     toast('Đã đặt lại hồ sơ trên thiết bị này.');
   });
 
   const audit = window.HSRecommender && window.HSRecommender.auditData(window.SOUNDS || []);
-  $('libraryCount').textContent = audit ? `${audit.total} bài hát · V2` : 'Không tải được thư viện';
+  $('libraryCount').textContent = audit ? `${audit.total} bài hát · Bản thử nghiệm V2.8` : 'Không tải được thư viện';
   if (audit && audit.warnings.length) console.warn('[HILL AND STILL] Library audit warnings:', audit.warnings);
   const progress = $('scrollProgress');
   function updateScrollProgress() {

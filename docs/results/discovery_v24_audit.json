@@ -1,0 +1,121 @@
+{
+  "version": "2.4.0-preview",
+  "checks": 438,
+  "stats": {
+    "profiles": 72,
+    "baselineUnmapped": 7,
+    "baselineMismatch": 41,
+    "baselineLow": 263,
+    "baselineItems": 360,
+    "defaultItems": 159,
+    "defaultEmpty": 33,
+    "defaultFull": 27,
+    "expandedItems": 360,
+    "expandedEmpty": 0,
+    "expandedFull": 72,
+    "refreshItems": 360,
+    "refreshRepeat": 0,
+    "defaultMismatch": 0,
+    "defaultLow": 0,
+    "defaultUnmapped": 0
+  },
+  "example": {
+    "input": {
+      "stress": 3,
+      "energy": 2,
+      "mood": "tense",
+      "goal": "energize",
+      "genre": "ballad"
+    },
+    "strictCount": 0,
+    "stats": {
+      "screened": 182,
+      "missingSource": 0,
+      "goalConflict": 0,
+      "goalCandidates": 182,
+      "exactCandidates": 0,
+      "exactHigherConfidence": 0,
+      "lowerConfidence": 182,
+      "eligible": 0
+    },
+    "expanded": [
+      {
+        "id": "S730",
+        "title": "Dynamite",
+        "artist": "BTS",
+        "score": 79.6,
+        "exact": false,
+        "confidence": "LOW"
+      },
+      {
+        "id": "S788",
+        "title": "Rush Hour (Feat. j-hope of BTS)",
+        "artist": "Crush, j-hope",
+        "score": 79.6,
+        "exact": false,
+        "confidence": "LOW"
+      },
+      {
+        "id": "S936",
+        "title": "Harleys In Hawaii",
+        "artist": "Katy Perry",
+        "score": 79.6,
+        "exact": false,
+        "confidence": "LOW"
+      },
+      {
+        "id": "S937",
+        "title": "Cheap Thrills",
+        "artist": "Sia",
+        "score": 79.6,
+        "exact": false,
+        "confidence": "LOW"
+      },
+      {
+        "id": "S944",
+        "title": "きらり",
+        "artist": "Fujii Kaze",
+        "score": 79.6,
+        "exact": false,
+        "confidence": "LOW"
+      }
+    ]
+  },
+  "focus": [
+    {
+      "id": "S070",
+      "title": "Nuvole Bianche",
+      "artist": "Ludovico Einaudi",
+      "confidence": "MEDIUM",
+      "score": 97
+    },
+    {
+      "id": "S068",
+      "title": "Kiss the Rain",
+      "artist": "Yiruma",
+      "confidence": "MEDIUM",
+      "score": 91
+    },
+    {
+      "id": "S082",
+      "title": "One Summer's Day",
+      "artist": "Joe Hisaishi",
+      "confidence": "MEDIUM",
+      "score": 90.7
+    },
+    {
+      "id": "S072",
+      "title": "Una Mattina",
+      "artist": "Ludovico Einaudi",
+      "confidence": "MEDIUM",
+      "score": 91
+    },
+    {
+      "id": "S069",
+      "title": "River Flows in You",
+      "artist": "Yiruma",
+      "confidence": "MEDIUM",
+      "score": 90.7
+    }
+  ]
+}
