@@ -55,6 +55,8 @@
     const result={};if(valid(raw.youtube,11))result.youtube=raw.youtube;if(valid(raw.spotify,22))result.spotify=raw.spotify;return result;
   }
   function open(sound, card, mount = null) {
+    // A delayed click from a removed list item must not stop the current track.
+    if (!card?.isConnected || (mount && !mount.isConnected)) return;
     stop();
     const id = String(sound.id || sound.ID || '');
     activeTrack=id;activeMount=mount;
@@ -75,7 +77,7 @@
     heading.textContent = title + ' — ' + artist;
     const close = document.createElement('button');
     close.type = 'button'; close.className = 'secondary'; close.textContent = 'Đóng trình phát';
-    close.addEventListener('click', stop);
+    close.addEventListener('click', () => { if (panel === owner && owner.isConnected) stop(); });
     header.append(heading, close);
     const notice = document.createElement('p');
     notice.textContent = 'YouTube / Spotify — thời lượng phát tùy nền tảng.';
@@ -142,7 +144,7 @@
     panel.append(header, notice, controls, frameHost, fallback);
     if(mount)mount.append(panel);else card.after(panel);
     if (yt) embed('YouTube'); else if (sp) embed('Spotify');
-    panel.scrollIntoView({block:'nearest',behavior:'smooth'});
+    if (panel === owner && owner.isConnected) owner.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
   function retainFor(mount,ids){
     if(!panel)return false;
