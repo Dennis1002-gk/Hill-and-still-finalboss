@@ -292,16 +292,13 @@
     // create a second, contradictory stored preference profile.
     if(!discoveryActive()&&!remove&&window.HSRecommender)window.HSRecommender.favorite(sound);
     syncFavoriteButtons();renderLibrary();
-    if (!remove) {
-      button.classList.remove('save-confirmed');
-      button.classList.add('save-confirmed');
-    }
+    button.classList.toggle('save-confirmed', !remove);
     toast(remove?'Đã bỏ bài khỏi bộ sưu tập.':'Đã lưu bài hát vào bộ sưu tập trên thiết bị này.');
   }
 
   function makeListenButton(sound, card) {
     const button = document.createElement('button');
-    button.type = 'button'; button.textContent = '▶ Nghe nhạc';
+    button.type = 'button'; button.className = 'listen-button'; button.textContent = 'Nghe nhạc';
     button.addEventListener('click', () => {
       if (state.condition === 'D' && !state.restCompleted) { toast('Điều kiện D yêu cầu nghỉ yên tĩnh.'); return; }
       if (!window.HSPlayback) { toast('Chưa tải được trình phát.'); return; }
@@ -351,7 +348,10 @@
       actions.className = 'track-actions';
       const button = makeListenButton(track, card);
       const sources = window.HSPlayback?.sourcesFor(track.id);
-      if (!sources?.youtube && !sources?.spotify) button.textContent = 'Tìm nguồn nghe';
+      if (!sources?.youtube && !sources?.spotify) {
+        button.classList.remove('listen-button');
+        button.textContent = 'Tìm nguồn nghe';
+      }
       actions.append(button);
       card.append(details, actions);
       return card;

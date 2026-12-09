@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HILL AND STILL — Playback test</title><link rel="stylesheet" href="style.css"><style>body{margin:0;background:#101522;color:#eef1f6;font:16px system-ui,sans-serif}main{max-width:720px;margin:auto;padding:24px 16px}article{padding:16px;margin:12px 0;border:1px solid #485166;border-radius:12px}button{cursor:pointer;padding:10px 16px;border-radius:8px}a{color:inherit}p{line-height:1.55}</style></head><body><main><p><a href="./">← Về HILL AND STILL</a></p><h1>Test trình phát nhạc</h1><p>Chọn một bài để thử trực tiếp YouTube và Spotify, không cần thực hiện check-in. Đây là trang kiểm thử riêng, không thu dữ liệu nghiên cứu.</p><div id="samples"></div><script src="data/sounds.js"></script><script src="data/playback-links.js"></script><script src="playback.js"></script><script>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HILL AND STILL — Kiểm tra trình phát</title><link rel="stylesheet" href="style.css"></head><body class="utility-page"><main><p><a href="./">← Về HILL AND STILL</a></p><h1>Kiểm tra trình phát nhạc</h1><p>Chọn một bài để thử trực tiếp YouTube và Spotify, không cần tự đánh giá tâm trạng. Đây là trang kiểm thử riêng, không thu dữ liệu nghiên cứu.</p><div id="samples"></div><script src="data/sounds.js"></script><script src="data/playback-links.js"></script><script src="playback.js"></script><script>
 const songs = window.SOUNDS || [];
 const root=document.getElementById('samples');
 function add(id, label, description, simulate=false) {
@@ -20,9 +20,9 @@ function add(id, label, description, simulate=false) {
   });
   article.append(title,p,button);root.append(article);
 }
-add('S580','Would That I — Hozier','Test phát YouTube bình thường, chuyển Spotify thủ công.');
-add('S445','In the End — Linkin Park','Test cả hai nguồn phát.');
-add('S455','Creep — Radiohead','Test cả hai nguồn phát.');
-add('S566','Work Song — Hozier','Test cả hai nguồn phát.');
-add('S580','Test lỗi YouTube → Spotify','Dùng mã video thử nghiệm không hợp lệ về nội dung, không đổi dữ liệu thư viện. Nếu YouTube báo lỗi, trình phát phải tự chuyển sang Spotify của Would That I.',true);
+add('S580','Would That I — Hozier','Kiểm tra phát YouTube bình thường, chuyển Spotify thủ công.');
+add('S445','In the End — Linkin Park','Kiểm tra cả hai nguồn phát.');
+add('S455','Creep — Radiohead','Kiểm tra cả hai nguồn phát.');
+add('S566','Work Song — Hozier','Kiểm tra cả hai nguồn phát.');
+add('S580','Kiểm tra chuyển sang Spotify khi YouTube lỗi','Dùng mã video thử nghiệm không hợp lệ về nội dung, không đổi dữ liệu thư viện. Nếu YouTube báo lỗi, trình phát phải tự chuyển sang Spotify của Would That I.',true);
 </script></main></body></html>

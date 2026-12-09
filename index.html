@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1f3ef">
+  <meta name="theme-color" content="#111715">
   <meta name="description" content="HILL AND STILL — khám phá gợi ý âm nhạc theo trạng thái, mục tiêu và sở thích cá nhân.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,13 +17,13 @@
 
   <header class="topbar">
     <a class="brand" href="#top" data-go="intro" aria-label="HILL AND STILL - trang chủ">
-      <span class="brand-mark">H</span>
-      <span class="brand-word"><strong>HILL AND STILL</strong><small>Tìm nhịp điệu của riêng bạn</small></span>
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-word">HILL AND STILL</span>
     </a>
     <nav class="nav-links" aria-label="Điều hướng chính">
       <button class="nav-tab active" data-tab="intro" aria-current="page" type="button">Trang chủ</button>
       <button class="nav-tab" data-tab="discover" type="button">Khám phá</button>
-      <button class="nav-tab" data-tab="mymusic" type="button">Nhạc đã lưu</button>
+      <button class="nav-tab" data-tab="mymusic" type="button">Thư viện</button>
       <button class="nav-tab" data-tab="settings" type="button">Cài đặt</button>
     </nav>
   </header>
@@ -33,9 +33,9 @@
       <section class="hero">
         <div class="hero-feature">
           <div class="hero-copy">
-            <h1 tabindex="-1">Mỗi cảm xúc có một nhịp riêng</h1>
-            <p class="hero-lead">Chọn tâm trạng và điều bạn muốn hướng đến. HILL AND STILL sẽ gợi ý nhạc theo lựa chọn của bạn.</p>
-            <button class="primary" data-go="discover" type="button">Khám phá nhạc</button>
+            <h1 tabindex="-1">Mỗi cảm xúc có <em>một nhịp riêng</em></h1>
+            <p class="hero-lead">Tìm nhạc theo tâm trạng, mục tiêu và thể loại bạn yêu thích.</p>
+            <button class="primary action-arrow" data-go="discover" type="button">Khám phá nhạc</button>
           </div>
           <div class="hero-art" aria-label="Phong cảnh theo cảm xúc">
             <img id="heroMoodImage" src="assets/moods/neutral.webp" fetchpriority="high" alt="Bờ biển lúc chạng vạng — ảnh tạo bằng AI">
@@ -66,11 +66,11 @@
         <div class="how-heading">
           <h2>Cách tìm nhạc phù hợp</h2>
         </div>
-        <div class="how-steps">
-          <div class="how-step"><b>01</b><span><strong>Tự đánh giá</strong></span></div>
-          <div class="how-step"><b>02</b><span><strong>Chọn mục tiêu</strong></span></div>
-          <div class="how-step"><b>03</b><span><strong>Xem gợi ý</strong></span></div>
-        </div>
+        <ol class="how-steps">
+          <li class="how-step"><strong>Chọn tâm trạng</strong></li>
+          <li class="how-step"><strong>Chọn mục tiêu</strong></li>
+          <li class="how-step"><strong>Nghe gợi ý</strong></li>
+        </ol>
       </section>
     </section>
 
@@ -90,20 +90,17 @@
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="studyEntryTitle" style="margin-bottom:18px"><h2 id="studyEntryTitle">Tham gia nghiên cứu (tùy chọn)</h2><p>Chỉ tham gia nếu bạn tự nguyện và đã được giáo viên giải thích. Kết quả trước và sau trải nghiệm sẽ được gửi khi hoàn tất phiên nghiên cứu. Bạn có thể bỏ qua và khám phá nhạc ngay bên dưới.</p><p>Hiện chưa mở thu thập dữ liệu thật.</p><a class="secondary" href="research-study.html">Xem quy trình nghiên cứu</a></section>
       <section class="panel checkin-panel discover-checkin" id="d-checkin">
         <div class="discover-panel-intro">
           <div>
 
-            <h2>Hôm nay bạn đang cảm thấy thế nào?</h2>
-            <p>Chọn câu trả lời gần nhất với mình. Không có đáp án đúng hay sai.</p>
+            <h2>Tâm trạng và mục tiêu</h2>
           </div>
         </div>
 
         <div class="discover-input-grid">
           <section class="input-card state-card" aria-labelledby="stateCardTitle">
             <div class="input-card-heading">
-              <span class="input-card-index">A</span>
               <h3 id="stateCardTitle">Trạng thái hiện tại</h3>
             </div>
             <div class="form-grid state-fields">
@@ -117,7 +114,6 @@
 
           <section class="input-card direction-card" aria-labelledby="directionCardTitle">
             <div class="input-card-heading">
-              <span class="input-card-index">B</span>
               <h3 id="directionCardTitle">Bạn muốn cảm thấy thế nào?</h3>
             </div>
             <div class="form-grid direction-fields">
@@ -131,18 +127,18 @@
               </label>
               <input id="researchCondition" type="hidden" value="C">
             </div>
-            <div class="condition-explainer"><a class="text-button" href="#hsUsage" data-go="settings">Thông tin sử dụng và quyền riêng tư</a></div>
           </section>
         </div>
 
         <div class="discover-submit-row">
-          <button id="makePlaylist" class="primary" type="button">Xem gợi ý</button>
+          <div class="condition-explainer"><a class="text-button" href="#hsUsage" data-go="settings">Thông tin sử dụng và quyền riêng tư</a></div>
+          <button id="makePlaylist" class="primary action-arrow" type="button">Xem gợi ý</button>
         </div>
         <p id="researchStatus" class="status-line" role="status" aria-live="polite"></p>
       </section>
 
       <section class="panel results-panel hidden" id="d-top5">
-        <div class="panel-heading"><div><span class="step-number">02</span><div><h2 id="recommendationsHeading">Gợi ý âm nhạc cho bạn</h2></div></div><span class="pill" id="resultHint">Chưa tạo gợi ý</span></div>
+        <div class="panel-heading"><div><div><h2 id="recommendationsHeading">Gợi ý âm nhạc cho bạn</h2></div></div><span class="pill" id="resultHint">Chưa tạo gợi ý</span></div>
 
 
         <div id="discoveryOptions" class="condition-explainer discovery-guide hidden">
@@ -165,7 +161,7 @@
       </section>
 
       <section class="panel rest-panel hidden" id="d-rest">
-        <div class="panel-heading"><div><span class="step-number">02</span><div><h2>Khoảng nghỉ yên tĩnh</h2></div></div></div>
+        <div class="panel-heading"><div><div><h2>Khoảng nghỉ yên tĩnh</h2></div></div></div>
         <p class="section-copy">Dành 2 phút nghỉ ngơi trong không gian yên tĩnh, không mở nhạc. Khi hoàn tất, bạn có thể chuyển sang đánh giá sau trải nghiệm.</p>
         <div class="timer" id="restTimer">02:00</div>
         <p class="timer-status" id="restStatus">Sẵn sàng bắt đầu khoảng nghỉ 2 phút.</p>
@@ -173,7 +169,7 @@
       </section>
 
       <section class="panel research-panel hidden" id="d-research">
-        <div class="panel-heading"><div><span class="step-number">03</span><div><h2>Đánh giá sau trải nghiệm</h2></div></div></div>
+        <div class="panel-heading"><div><div><h2>Đánh giá sau trải nghiệm</h2></div></div></div>
         <p class="section-copy">Với A/B/C, hãy đánh giá trải nghiệm của bạn sau khi xem hoặc tự nghe bài hát gợi ý. Với D, hãy đánh giá sau khoảng nghỉ yên tĩnh.</p>
         <div class="form-grid">
           <label>Mã người tham gia<input id="participantCode" type="text" readonly value="Đang chờ cấp mã"></label>
@@ -194,20 +190,22 @@
         <button id="submitResearch" class="primary full-button" type="button" disabled>Không gửi dữ liệu — khám phá tự do</button>
         <p id="submitStatus" class="status-line" role="status" aria-live="polite"></p>
       </section>
+      <section class="study-entry" aria-labelledby="studyEntryTitle"><h2 id="studyEntryTitle">Tham gia nghiên cứu (tùy chọn)</h2><p>Chỉ tham gia nếu bạn tự nguyện và đã được giáo viên giải thích. Kết quả trước và sau trải nghiệm sẽ được gửi khi hoàn tất phiên nghiên cứu. Mục Khám phá luôn dùng được mà không cần tham gia.</p><p>Hiện chưa mở thu thập dữ liệu thật.</p><a class="secondary" href="research-study.html">Xem quy trình nghiên cứu</a></section>
     </section>
 
     <section class="main-view" id="view-mymusic" data-view="mymusic">
-      <section class="page-heading"><h1 tabindex="-1">Nhạc đã lưu</h1></section>
-      <section class="panel settings-panel">
-        <div class="panel-heading"><div><div><h2>Bộ sưu tập của bạn</h2></div></div><span class="pill" id="myMusicCount">0 bài đã lưu</span></div>
+      <section class="page-heading"><h1 tabindex="-1">Thư viện nhạc</h1></section>
+      <div class="library-layout">
+      <section class="panel saved-panel">
+        <div class="panel-heading"><h2>Nhạc đã lưu</h2><span class="pill" id="myMusicCount">0 bài đã lưu</span></div>
         <label class="search-label" for="myLibrarySearch">Tìm bài hát hoặc nghệ sĩ
           <input id="myLibrarySearch" type="search" placeholder="Nhập tên bài hát hoặc nghệ sĩ...">
         </label>
         <div id="myLibrary" class="playlist library-list"><p class="empty-library">Bạn chưa lưu bài hát nào. Bạn có thể lưu bài hát từ danh sách gợi ý.</p></div>
 
       </section>
-      <section class="panel settings-panel">
-        <div class="panel-heading"><div><h2>Thư viện nghe nhạc V3</h2></div></div>
+      <section class="panel catalog-panel">
+        <div class="panel-heading"><h2>Danh mục nghe nhạc</h2></div>
         <label class="search-label" for="listeningSearch">Tìm bài hát hoặc nghệ sĩ
           <input id="listeningSearch" type="search" placeholder="Nhập tên bài hát hoặc nghệ sĩ…">
         </label>
@@ -218,11 +216,12 @@
           <button id="listeningNext" class="secondary" type="button" disabled>Trang sau</button>
         </div>
       </section>
+      </div>
     </section>
 
     <section class="main-view" id="view-settings" data-view="settings">
       <section class="page-heading"><h1 tabindex="-1">Cài đặt</h1></section>
-      <section class="panel settings-panel">
+      <section class="panel settings-panel" aria-label="Tùy chọn trên thiết bị">
         <div class="setting-row"><div><strong>Hồ sơ gợi ý</strong><p>Xóa các tín hiệu yêu thích và phản hồi được lưu trên thiết bị này.</p></div><button id="resetProfile" class="secondary" type="button">Đặt lại hồ sơ</button></div>
         <div class="setting-row"><div><strong>Bộ bài gợi ý</strong><p>Danh mục dùng cho trải nghiệm A/B/C/D.</p></div><span class="setting-value" id="libraryCount">Đang tải danh mục…</span></div>
         <section id="hsUsage" tabindex="-1" aria-labelledby="hsUsageTitle"><h3 id="hsUsageTitle">Thông tin sử dụng và quyền riêng tư</h3><p>HILL AND STILL gợi ý âm nhạc theo tự đánh giá, mục tiêu và sở thích. Điểm tương thích không phải xác suất. Gợi ý không bảo đảm cải thiện cảm xúc và không thay thế chẩn đoán, tư vấn hay điều trị sức khỏe. Thông tin cảm xúc và phản hồi khám phá chỉ dùng trong trang đang mở; bài yêu thích lưu trên trình duyệt này. Bản xem trước không gửi dữ liệu nghiên cứu. Khi chọn nghe, trình phát kết nối YouTube hoặc Spotify; khả năng phát và thời lượng phụ thuộc nền tảng. Nhãn bài tham khảo có thể thiếu dữ liệu hoặc chưa được xác minh. Bạn có thể bỏ qua bất kỳ bài nào.</p></section>
