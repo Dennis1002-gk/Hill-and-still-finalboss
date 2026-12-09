@@ -44,5 +44,19 @@
     else if(!item.discovery.quality)parts.push('Chưa đủ dữ liệu');
     return parts.length?parts.join(' · '):'Khớp bộ lọc theo dữ liệu hiện có';
   }
-  global.HSDiscoveryUI=Object.freeze({describe,trackLabel});
+  function cleanFavorites(value){
+    if(!Array.isArray(value))return [];
+    const seen=new Set(),out=[];
+    for(const row of value){
+      if(!row||typeof row.id!=='string'||!row.id.trim()||seen.has(row.id)||typeof row.title!=='string'||typeof row.artist!=='string')continue;
+      seen.add(row.id);out.push(row);
+    }
+    return out;
+  }
+  function changeFavorites(list,song,remove=false){
+    const clean=cleanFavorites(list);
+    if(remove)return clean.filter(r=>r.id!==song.id);
+    return cleanFavorites([song,...clean.filter(r=>r.id!==song.id)]);
+  }
+  global.HSDiscoveryUI=Object.freeze({describe,trackLabel,cleanFavorites,changeFavorites});
 })(typeof window!=='undefined'?window:globalThis);

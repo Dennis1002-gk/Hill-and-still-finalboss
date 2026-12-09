@@ -24,5 +24,5 @@ ok(ui.describe(stats,[],{genre:'Ballad'}).guidance.includes('cả hai'),'both ne
 ok(ui.describe(stats,[],{allowRelated:true}).guidance.includes('bài tham khảo'),'remaining low');
 ok(ui.describe(stats,[],{allowLow:true}).guidance.includes('thể loại khác'),'remaining genre');
 const item={discovery:{exact:true,quality:1}};const v=ui.describe({...stats,eligible:1,exactCandidates:1,exactHigherConfidence:1},[item],{exhausted:true,hasFresh:false});ok(v.title.includes('1 bài')&&v.showRestart&&!v.showRefresh,'exhausted nonempty');
-ok(e.version==='2.6.0-preview'&&HSRecommender.version==='2.3.0','versions');
+ok(e.version==='2.7.0-preview'&&HSRecommender.version==='2.3.0','versions');
 return {checks,profiles,retainedTotal,emptyAfterExpand,oldEmptyAfterExpand};})();console.log(result);

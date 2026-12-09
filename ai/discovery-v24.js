@@ -1,7 +1,7 @@
-/* HILL AND STILL — free discovery V2.6. Independent of frozen A/B/C/D research. */
+/* HILL AND STILL — free discovery V2.7. Independent of frozen A/B/C/D research. */
 (function(global){
   'use strict';
-  const VERSION='2.6.0-preview';
+  const VERSION='2.7.0-preview';
   const W=Object.freeze({state:.2111,goal:.4350,preference:.3539});
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   const norm=x=>String(x??'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
@@ -92,7 +92,7 @@
         familiar?'Có nghệ sĩ từng được lưu yêu thích':null,
         adaptive>0.5?'Ưu tiên theo phản hồi hợp gu trong phiên này':null].filter(Boolean).join('. ')+'.';
       items.push({...r,score,goalFit:g,preference:p,scoreBreakdown:{stateFit:r.stateFit,goalFit:g,preferenceFit:p,weights:{...W}},reason,
-        discovery:{exact,quality:q,familiar,adaptive,incomplete,focusDescriptor:goal==='FOCUS'&&focusDescriptor(t)},method:'free_discovery_v26'});
+        discovery:{exact,quality:q,familiar,adaptive,incomplete,focusDescriptor:goal==='FOCUS'&&focusDescriptor(t)},method:'free_discovery_v27'});
     }
     items.sort((a,b)=>Number(b.discovery.exact)-Number(a.discovery.exact)||Number(b.discovery.quality>0)-Number(a.discovery.quality>0)||b.score-a.score||b.discovery.quality-a.discovery.quality||String(a.sound.id).localeCompare(String(b.sound.id),'en',{numeric:true}));
     stats.eligible=items.length;
@@ -135,5 +135,20 @@
     const hasFresh=select(items,{seenIds:seen,seenKeys:keys,limit:1}).length>0;
     return {items:next,hasFresh,exhausted:!hasFresh&&items.length>0};
   }
-  global.HSDiscovery=Object.freeze({version:VERSION,weights:W,catalogRank,select,planBatch,identity,exactGenre,affinity,feedbackFit});
+  // Reset goal-specific exclusions on a new check-in, but retain explicit taste
+  // feedback for the lifetime of this page. No persistence or server telemetry.
+  function tasteExclusions(feedback,sounds){
+    const byId=new Map(sounds.map(s=>[s.id,s])),ids=new Set(),keys=new Set();
+    for(const vote of feedback){
+      if(vote.vote!=='dislike'||!byId.has(vote.id))continue;
+      ids.add(vote.id);keys.add(identity(byId.get(vote.id)));
+    }
+    return {ids,keys};
+  }
+  function undoRejection(snapshot,ranked,current){
+    const target=ranked.find(r=>r.sound.id===snapshot.id);
+    if(!target)return {target:null,current};
+    return {target,current:[target,...current.filter(r=>r.sound.id!==snapshot.id&&identity(r.sound)!==identity(target.sound))].slice(0,5)};
+  }
+  global.HSDiscovery=Object.freeze({version:VERSION,weights:W,catalogRank,select,planBatch,identity,exactGenre,affinity,feedbackFit,tasteExclusions,undoRejection});
 })(typeof window!=='undefined'?window:globalThis);
