@@ -90,13 +90,15 @@
         </div>
       </section>
 
-      <section class="panel checkin-panel discover-checkin" id="d-checkin">
+      <section class="panel checkin-panel discover-checkin" id="d-checkin" tabindex="-1" aria-labelledby="checkinHeading">
         <div class="discover-panel-intro">
           <div>
 
-            <h2>Tâm trạng và mục tiêu</h2>
+            <h2 id="checkinHeading">Tâm trạng và mục tiêu</h2>
           </div>
         </div>
+
+        <p id="discoveryError" role="alert"></p>
 
         <div class="discover-input-grid">
           <section class="input-card state-card" aria-labelledby="stateCardTitle">
@@ -145,7 +147,6 @@
           <div role="status" aria-live="polite">
             <strong id="discoveryTitle"></strong>
             <p id="discoveryStatus"></p>
-            <p id="discoveryGuidance" class="hidden"><a href="#d-checkin">Đổi tâm trạng, mục tiêu hoặc thể loại</a></p>
           </div>
           <button id="undoDiscovery" class="secondary hidden" type="button">Hoàn tác bỏ bài gần nhất</button>
           <button id="restartDiscovery" class="secondary hidden" type="button">Xem lại các bài đã gợi ý</button>

@@ -480,7 +480,6 @@
     });
     $('discoveryTitle').textContent = view.title;
     $('discoveryStatus').textContent = view.body;
-    (!items.length || exhausted ? show : hide)($('discoveryGuidance'));
     (view.showRestart ? show : hide)($('restartDiscovery'));
     $('discoveryTechnical').textContent = 'Trong kho có ' + s.goalCandidates + ' bài qua bộ lọc mục tiêu và có nguồn phát được ánh xạ; ' + s.exactCandidates + ' bài khớp thể loại, trong đó ' + s.exactHigherConfidence + ' bài không mang nhãn độ tin cậy thấp. Các nhãn vẫn chưa được xác minh độc lập. Điểm phù hợp là điểm xếp hạng, không phải xác suất cải thiện cảm xúc.';
     $('resultHint').textContent = items.length + ' bài gợi ý';
@@ -497,7 +496,24 @@
     state.recommendationHistory.push(snapshotRecommendations(next,trigger));
     // Avoid stopping active playback when a filter change keeps the entire batch.
     if(!same||trigger==='initial'||trigger==='restart'||trigger==='feedback_skip')renderTop(next);
-    updateDiscoveryGuide(result,next,plan.exhausted,plan.hasFresh);
+    const error = $('discoveryError');
+    const checkin = $('d-checkin');
+    if (!next.length) {
+      hide($('d-top5'));
+      checkin.classList.remove('completed');
+      setDiscoverStep(0);
+      if (checkin.closest('.main-view.active')) {
+        checkin.focus({ preventScroll: true });
+        checkin.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+      }
+      error.textContent = 'Không thể tạo gợi ý. Vui lòng chọn lại.';
+      return false;
+    }
+    error.textContent = '';
+    updateDiscoveryGuide(result, next, plan.exhausted, plan.hasFresh);
+    show($('d-top5'));
+    setDiscoverStep(1);
+    return true;
   }
   function rejectDiscovery(id, taste = false) {
     if (!discoveryActive() || state.restCompleted) return;
@@ -509,7 +525,7 @@
     const vote=window.HSDiscovery.rejectionVote(state.discoveryFeedback.get(id),id,taste);
     if(taste&&vote){state.discoveryFeedback.delete(id);state.discoveryFeedback.set(id,vote);}
     const retained = state.top.filter(x => x.sound.id !== id);
-    discoveryNext('feedback_skip', retained);
+    if (!discoveryNext('feedback_skip', retained)) return;
     toast(taste?'Đã bỏ bài và điều chỉnh gợi ý theo gu của bạn.':'Đã bỏ bài khỏi phiên này. Không dùng phản hồi này để suy ra sở thích.');
   }
   $('undoDiscovery').addEventListener('click',()=>{
@@ -520,7 +536,7 @@
     state.discoverySeen.delete(last.id);state.discoveryKeys.delete(last.key);
     const result=discoveryRank();
     const restored=window.HSDiscovery.undoRejection(last,result.items,state.top);
-    discoveryNext('feedback_skip',restored.current);
+    if (!discoveryNext('feedback_skip', restored.current)) return;
     toast(restored.target?'Đã hoàn tác bỏ bài.':'Đã hoàn tác. Bài sẽ xuất hiện lại nếu phù hợp bộ lọc.');
   });
   $('restartDiscovery').addEventListener('click', () => {
@@ -601,6 +617,7 @@
     button.disabled = true;
     button.textContent = 'Đang chuẩn bị…';
     button.setAttribute('aria-busy', 'true');
+    $('discoveryError').textContent = '';
     $('researchStatus').textContent = 'Đang chuẩn bị gợi ý…';
     try {
       if (!state.participantCode || state.submitted) await allocateParticipantCode();
@@ -659,7 +676,9 @@
         ? 'Bản xem trước không gửi dữ liệu nghiên cứu.'
         : `Đã cấp mã tham gia ${state.participantCode}. Hoàn thành 2 phút nghỉ yên tĩnh rồi đánh giá sau.`;
     } else {
-      if (discoveryActive()) { discoveryNext('initial'); } else {
+      if (discoveryActive()) {
+        if (!discoveryNext('initial')) return;
+      } else {
       const ranked = window.HSRecommender.recommendByCondition(window.SOUNDS, state.user, condition);
       state.ranked = ranked;
       state.top = (condition === 'B' ? refreshEligible(ranked, condition) : ranked).slice(0, 5);
