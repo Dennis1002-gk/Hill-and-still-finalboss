@@ -46,9 +46,30 @@ assert.equal(normalized.goal, 'RELAX');
 
 const positiveUser = { stress: 2, energy: 4, mood: 'positive', goal: 'uplift', genre: 'electronic' };
 const neutralUser = { ...positiveUser, mood: 'neutral' };
-const positiveScores = HSRecommender.recommendByCondition(songs, positiveUser, 'C');
-const neutralScores = HSRecommender.recommendByCondition(songs, neutralUser, 'C');
-assert.notDeepEqual(positiveScores.map(x => x.score), neutralScores.map(x => x.score), 'UI mood=positive must be recognized as UPLIFTING, not NEUTRAL');
+// V2.3 intentionally excludes missing Valence from positive-goal C.
+assert.equal(HSRecommender.recommendByCondition(songs, positiveUser, 'C').length, 0);
+assert.equal(HSRecommender.recommendByCondition(songs, neutralUser, 'C').length, 0);
+// Separate synthetic fixture only; no inferred labels for real recordings.
+const eligiblePositive = {...songs[3], ID:'TEST-POSITIVE', Title:'Synthetic fixture', Artist:'Synthetic test artist', Valence_0_1:0.7};
+const positiveScores = HSRecommender.recommendByCondition([eligiblePositive], positiveUser, 'C');
+const neutralScores = HSRecommender.recommendByCondition([eligiblePositive], neutralUser, 'C');
+assert.equal(positiveScores.length,1);
+assert.equal(neutralScores.length,1);
+assert.equal(positiveScores[0].sound.id,neutralScores[0].sound.id);
+assert.equal(positiveScores[0].stateFit,100);
+assert.equal(neutralScores[0].stateFit,81.8);
+assert.ok(positiveScores[0].score>neutralScores[0].score,'Positive input must be recognized as UPLIFTING');
+for(const valence of [null,'NA',0,0.4999,-1,1.01]){
+  assert.equal(HSRecommender.recommendByCondition([{...eligiblePositive,Valence_0_1:valence}],positiveUser,'C').length,0);
+}
+assert.equal(HSRecommender.recommendByCondition([{...eligiblePositive,Valence_0_1:0.5}],positiveUser,'C').length,1);
+assert.equal(HSRecommender.recommendByCondition([{...eligiblePositive,Mood:'SAD'}],positiveUser,'C').length,0);
+assert.equal(HSRecommender.recommendByCondition([{...eligiblePositive,Goal:'RELEASE'}],positiveUser,'C').length,0);
+assert.equal(HSRecommender.recommendByCondition([{...eligiblePositive,ID:'S009'}],positiveUser,'C').length,0);
+const energyUser={...positiveUser,goal:'energize'};
+assert.equal(HSRecommender.recommendByCondition([{...eligiblePositive,Energy_1_5:3}],energyUser,'C').length,0);
+assert.equal(HSRecommender.recommendByCondition([eligiblePositive],energyUser,'C').length,1);
+
 
 const audit = HSRecommender.auditData(songs);
 assert.equal(audit.total, 6);
