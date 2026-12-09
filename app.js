@@ -179,6 +179,7 @@
         const label = document.createElement('p');
         label.className = 'discovery-track-label' + (!item.discovery.exact || !item.discovery.quality ? ' is-reference' : '');
         label.textContent = window.HSDiscoveryUI.trackLabel(item);
+        if(item.discovery.exact&&item.discovery.quality)label.hidden=true;
         const details = document.createElement('details');
         details.className = 'discovery-details';
         const summary = document.createElement('summary');
@@ -602,7 +603,7 @@
       show($('d-top5'));
       state.exposureStartedAt = new Date().toISOString();
       $('researchStatus').textContent = state.previewOnly
-        ? `Khám phá tự do — gợi ý từ ${window.SOUNDS.length} bài; không gửi dữ liệu nghiên cứu.`
+        ? ''
         : `Đã cấp mã tham gia ${state.participantCode}. Bạn có thể mở trình phát nhạc hoặc nghe trên nền tảng gốc, rồi đánh giá.`;
     }
     $('d-checkin').classList.add('completed');

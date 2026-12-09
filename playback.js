@@ -78,7 +78,7 @@
     close.addEventListener('click', stop);
     header.append(heading, close);
     const notice = document.createElement('p');
-    notice.textContent = 'Trình phát của bên thứ ba; có thể có quảng cáo, giới hạn vùng hoặc bản nghe thử. Bản thu chưa được kiểm tra phát trực tiếp.';
+    notice.textContent = 'YouTube / Spotify — thời lượng phát tùy nền tảng.';
     notice.style.fontSize = '0.85rem';
     const frameHost = document.createElement('div');
     const controls = document.createElement('div');
@@ -100,11 +100,11 @@
         iframe.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?enablejsapi=1&origin=' + encodeURIComponent(window.location.origin);
         iframe.style.aspectRatio = '16/9';
         iframe.style.minHeight = '200px';
-        notice.textContent = 'YouTube có thể phát toàn bài nếu video cho phép nhúng. Có thể có quảng cáo hoặc giới hạn vùng; bản thu chưa được kiểm tra phát trực tiếp.';
+        notice.textContent = 'YouTube · Thời lượng tùy video.';
       } else if (provider === 'Spotify' && sp) {
         iframe.src = 'https://open.spotify.com/embed/track/' + sp;
         iframe.height = '152';
-        notice.textContent = reason + 'Nếu Spotify chỉ phát Preview, hãy đăng nhập Spotify và kiểm tra trình duyệt cho phép phát nội dung được bảo vệ. ' + (yt ? 'Bạn cũng có thể chọn Nghe bằng YouTube.' : 'Bạn có thể mở đúng bài trên Spotify hoặc tìm trên YouTube.') + ' Thời lượng phát phụ thuộc nền tảng; chưa được kiểm chứng.';
+        notice.textContent = reason + 'Spotify · Có thể chỉ phát đoạn nghe thử.';
       } else return;
       frameHost.append(iframe);
       if (provider !== 'YouTube') return;
