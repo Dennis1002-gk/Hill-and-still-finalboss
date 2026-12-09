@@ -96,6 +96,7 @@
         state.restCompleted = true;
         state.exposureCompletedAt = new Date().toISOString();
         hide($('refreshPlaylist'));
+        if(discoveryActive()){hide($('discoveryChoices'));hide($('restartDiscovery'));hide($('undoDiscovery'));$('playlist').querySelectorAll('[data-hs-feedback]').forEach(b=>b.disabled=true);}
         show($('d-research'));
       }
       if (state.restCompleted) $('d-research').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -140,7 +141,7 @@
   }
 
   function renderTop(items) {
-    window.HSPlayback?.stop();
+    if(discoveryActive())window.HSPlayback?.retainFor($('discoveryPlayer'),items.map(r=>(r.sound||r).id));else window.HSPlayback?.stop();
     const host = $('playlist');
     host.replaceChildren();
     if (!items.length) {
@@ -198,15 +199,15 @@
       actions.append(makeListenButton(sound, card), save);
       if (discoveryActive()) {
         const like = document.createElement('button');
-        like.type='button'; like.textContent=state.discoveryFeedback.get(sound.id)?.vote==='like'?'✓ Hợp gu':'Hợp gu';
+        like.type='button';like.dataset.hsFeedback='1'; like.textContent=state.discoveryFeedback.get(sound.id)?.vote==='like'?'✓ Hợp gu':'Hợp gu';
         like.setAttribute('aria-pressed',String(state.discoveryFeedback.get(sound.id)?.vote==='like'));
         like.addEventListener('click',()=>{
           if (state.restCompleted) return;
           if(state.discoveryFeedback.get(sound.id)?.vote==='like'){state.discoveryFeedback.delete(sound.id);like.textContent='Hợp gu';like.setAttribute('aria-pressed','false');}
           else {state.discoveryFeedback.set(sound.id,{id:sound.id,vote:'like'});like.textContent='✓ Hợp gu';like.setAttribute('aria-pressed','true');toast('Các bài tiếp theo sẽ ưu tiên thêm nhạc cùng gu trong phiên này.');}
         });
-        const skip = document.createElement('button'); skip.type='button'; skip.textContent='Không hợp gu'; skip.addEventListener('click',()=>rejectDiscovery(sound.id,true));
-        const mismatch=document.createElement('button'); mismatch.type='button'; mismatch.textContent='Không hợp mục tiêu'; mismatch.addEventListener('click',()=>rejectDiscovery(sound.id,false));
+        const skip = document.createElement('button'); skip.type='button';skip.dataset.hsFeedback='1'; skip.textContent='Không hợp gu'; skip.addEventListener('click',()=>rejectDiscovery(sound.id,true));
+        const mismatch=document.createElement('button'); mismatch.type='button';mismatch.dataset.hsFeedback='1'; mismatch.textContent='Không hợp mục tiêu'; mismatch.addEventListener('click',()=>rejectDiscovery(sound.id,false));
         actions.append(like,skip,mismatch);
       }
       card.append(rank, info, actions);
@@ -233,7 +234,8 @@
     button.addEventListener('click', () => {
       if (state.condition === 'D' && !state.restCompleted) { toast('Điều kiện D yêu cầu nghỉ yên tĩnh.'); return; }
       if (!window.HSPlayback) { toast('Chưa tải được trình phát.'); return; }
-      window.HSPlayback.open(sound, card);
+      const mount=discoveryActive()&&$('playlist').contains(card)?$('discoveryPlayer'):null;
+      window.HSPlayback.open(sound, card, mount);
     });
     return button;
   }
@@ -437,8 +439,8 @@
     state.discoveryUndo={id,key:window.HSDiscovery.identity(target.sound),previous:state.discoveryFeedback.get(id)||null};
     state.discoveryExcluded.add(id);
     state.discoveryExcludedKeys.add(window.HSDiscovery.identity(target.sound));
-    if(taste){state.discoveryFeedback.delete(id);state.discoveryFeedback.set(id,{id,vote:'dislike'});}
-    else state.discoveryFeedback.delete(id);
+    const vote=window.HSDiscovery.rejectionVote(state.discoveryFeedback.get(id),id,taste);
+    if(taste&&vote){state.discoveryFeedback.delete(id);state.discoveryFeedback.set(id,vote);}
     const retained = state.top.filter(x => x.sound.id !== id);
     discoveryNext('feedback_skip', retained);
     toast(taste?'Đã bỏ bài và điều chỉnh gợi ý theo gu của bạn.':'Đã bỏ bài khỏi phiên này. Không dùng phản hồi này để suy ra sở thích.');
@@ -664,7 +666,7 @@
   });
 
   const audit = window.HSRecommender && window.HSRecommender.auditData(window.SOUNDS || []);
-  $('libraryCount').textContent = audit ? `${audit.total} bài hát · Discover V2.7 thử nghiệm` : 'Không tải được thư viện';
+  $('libraryCount').textContent = audit ? `${audit.total} bài hát · Discover V2.8 thử nghiệm` : 'Không tải được thư viện';
   if (audit && audit.warnings.length) console.warn('[HILL AND STILL] Library audit warnings:', audit.warnings);
   const progress = $('scrollProgress');
   window.addEventListener('scroll', () => {

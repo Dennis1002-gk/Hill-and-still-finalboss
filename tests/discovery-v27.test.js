@@ -26,5 +26,5 @@ ok(u.cleanFavorites([null,{},row,row,{id:'x',title:'no artist'},row2]).length===
 ok(u.changeFavorites([row],row,true).length===0,'remove');
 ok(u.changeFavorites([row],row2).length===2,'add');
 ok(u.changeFavorites([row],row).length===1,'duplicate add');
-ok(e.version==='2.7.0-preview'&&engine.version==='2.3.0','versions');
+ok(e.version==='2.8.0-preview'&&engine.version==='2.3.0','versions');
 return {checks,profiles,undoRestored,persistentDislikes};})();console.log(result);
