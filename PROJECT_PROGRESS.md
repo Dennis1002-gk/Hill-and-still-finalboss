@@ -1,6 +1,6 @@
 # HILL AND STILL — shared project progress
 
-Updated: 2026-12-07 (Vietnam time). Coordination document for Chat and Work/Codex. Read the current branch and latest commits before starting; this file is a handoff, not a live status service.
+Updated: 2026-12-09 (Vietnam time). Coordination document for Chat and Work/Codex. Read the current branch and latest commits before starting; this file is a handoff, not a live status service.
 
 ## Agreed objective
 Support listening to the exact recommended recording directly on the website, preferably in full and without requiring Premium. Preserve the emotion-target recommendation research and algorithm. This is a music discovery tool, not a medical treatment.
@@ -18,6 +18,8 @@ Support listening to the exact recommended recording directly on the website, pr
 - Main/production is not to be modified without explicit approval.
 
 ## Division of work
+
+The owner revised these assignments on 2026-12-09. The latest UI sync entry below governs new work.
 - Work/Codex: reconcile 1,516-track catalog, find and validate official/authorized YouTube/Spotify sources, playback integration and tests. Use a separate feature branch and PR. Inspect existing audit branches before repeating work.
 - Chat: metadata evidence, model training/evaluation, recommendation quality and research methodology. Avoid concurrent edits to playback/catalog files owned by Work; coordinate proposed catalog schema changes via PR.
 - Shared: quality review, truthful coverage, reproducible tests, documented exceptions.
@@ -147,3 +149,12 @@ Applies to BOTH Chat and Work/Codex on every resumed task:
 
 ### 2026-12-09 — Chat: compact website notes and Work handoff
 - PR #19 head `b77be2a67d336cff6df0c0379e61b9fff6f9fa5b`. Removed redundant small notes on hero, mood picker, how-step subtitles, check-in submit, recommendation instructions, collection, footer. Consolidated safety/privacy context in Settings accessible from Discover; preserve research voluntary/status disclosures, incomplete-data and off-genre indicators, empty/error guidance and short provider limits. All 73 existing DOM IDs preserved; 75 total, JS syntax checks passed. No scoring/model/data/DB changes. Work's proposed codex/vietnamese-interface ref returned 404; current cloud-only UI unavailable. Shared coordination rules at docs/CHAT_WORK_HANDOFF.md on PR #19; Work to push UI separately, compare changes and keep progress updated. Do not force-push or merge main/demo without review.
+
+### 2026-12-09 — Work/Codex: first shared UI sync
+
+- The owner assigns interface design, UX, and interface testing to Work on `codex/vietnamese-interface`. Chat owns AI, recommendations, player behavior, data, and bug fixes. Before edits, fetch the current heads, read this log and the active handoff, and compare overlapping files. After each completed task, append the branch, starting SHA, resulting SHA, changed paths, tests, and open issues to this file. Use normal pushes on the assigned branches and leave `main` unmerged.
+- Published [`codex/vietnamese-interface`](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/tree/codex/vietnamese-interface) at `b7b9e2e001e01378e6cef888a5f3e5496e94ab46`. This integrates [PR #19](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/pull/19) head `b77be2a67d336cff6df0c0379e61b9fff6f9fa5b` with prior local UI head `2498fbd`. The remote UI branch was absent before the push.
+- UI delta against PR #19: `index.html`, `style.css`, `app.js`, `assets/fonts/Literata-OFL.txt`, `assets/fonts/literata-latin.woff2`, and `assets/fonts/literata-vietnamese.woff2`. Kept the Vietnamese layout, scene crossfades, navigation and result motion. Removed redundant notes and grouped general safety, privacy, score interpretation, and provider context under Settings, with a direct link from Discover. Kept recording uncertainty labels, choice controls and the optional study entry.
+- Compared Git contents against PR #19. `ai/`, `playback.js`, `data/`, `research/`, and `tests/` match that head. The integrated preview keeps research submission disabled and keeps the stable player mount, recommendation filters, undo and listening catalog.
+- Playwright passed at 390 px with reduced motion and 1440 px with normal motion. Checked mood scenery, Settings link and focus, five recommendations, keyboard detail disclosure, favorites, mounted player retention after rejecting a different track, undo, local review and listening pagination. Media responses were mocked, so live provider playback remains unverified.
+- Node suite: 9 files passed and 1 failed. `tests/recommender.test.js:51` reproduces the same positive mood assertion on the untouched PR #19 head. Chat owns triage for that test. Main stayed at `81d2c9469ef0f3ab7fed4b45bd76b9319f7ee032` during this sync.
