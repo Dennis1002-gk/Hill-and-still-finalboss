@@ -173,17 +173,24 @@
       </section>
 
       <section class="panel results-panel hidden" id="d-top5">
-        <div class="panel-heading"><div><span class="step-number">02</span><div><p class="section-kicker">MATCHED TO YOUR INPUT</p><h2>Top 5 recommendations</h2></div></div><span class="pill" id="resultHint">Chưa tạo gợi ý</span></div>
-        <p class="section-copy">Khám phá V2.4: ưu tiên đúng thể loại, có nguồn phát và không lặp trong lượt khám phá. Nhãn lịch sử còn cần xác minh. Điểm tương thích không phải xác suất hay cam kết về thay đổi cảm xúc.</p>
-        <p class="section-copy">Bạn có thể tìm và nghe bài hát trên nền tảng nhạc quen thuộc, sau đó quay lại đánh giá. Không giới hạn thời gian.</p>
-        <div id="discoveryOptions" class="condition-explainer hidden">
-          <p id="discoveryStatus" role="status"></p>
-          <label><input type="checkbox" id="expandGenre"> Cho phép gợi ý ngoài thể loại đã chọn</label>
-          <label><input type="checkbox" id="includeProvisional"> Xem thêm bài có nhãn độ tin cậy thấp (tham khảo)</label>
-          <button id="restartDiscovery" class="secondary" type="button">Bắt đầu lại danh sách</button>
+        <div class="panel-heading"><div><span class="step-number">02</span><div><p class="section-kicker">MATCHED TO YOUR INPUT</p><h2 id="recommendationsHeading">Gợi ý âm nhạc cho bạn</h2></div></div><span class="pill" id="resultHint">Chưa tạo gợi ý</span></div>
+        <p class="section-copy">Chọn bài bạn muốn nghe. Gợi ý dựa trên thông tin bạn cung cấp, không bảo đảm thay đổi cảm xúc.</p>
+        <p class="section-copy">Bạn có thể nghe nhạc rồi tự đánh giá lại cảm xúc nếu muốn.</p>
+        <div id="discoveryOptions" class="condition-explainer discovery-guide hidden">
+          <div role="status" aria-live="polite">
+            <strong id="discoveryTitle"></strong>
+            <p id="discoveryStatus"></p>
+            <p id="discoveryGuidance" class="hidden"></p>
+          </div>
+          <div id="discoveryChoices" class="discovery-choices">
+            <label id="expandGenreChoice"><input type="checkbox" id="expandGenre"><span><strong>Xem thêm thể loại khác</strong><small>Vẫn ưu tiên mục tiêu bạn chọn, nhưng có thể không phải thể loại yêu thích.</small></span></label>
+            <label id="includeProvisionalChoice"><input type="checkbox" id="includeProvisional"><span><strong>Xem thêm bài tham khảo</strong><small>Thông tin cảm xúc chưa đủ tin cậy; bạn tự nghe để quyết định.</small></span></label>
+          </div>
+          <button id="restartDiscovery" class="secondary hidden" type="button">Xem lại các bài đã gợi ý</button>
+          <details class="discovery-details"><summary>Vì sao hệ thống chọn những bài này?</summary><p id="discoveryTechnical"></p></details>
         </div>
         <div id="playlist" class="playlist"></div>
-        <div class="result-actions"><button id="refreshPlaylist" class="secondary hidden" type="button">↻ Tạo lại gợi ý</button><button class="text-button" id="finishExplore" data-show-research type="button">Chuyển đến đánh giá sau trải nghiệm ↓</button></div>
+        <div class="result-actions"><button id="refreshPlaylist" class="secondary hidden" type="button">↻ Xem bài khác</button><button class="text-button" id="finishExplore" data-show-research type="button">Đánh giá sau khi nghe ↓</button></div>
       </section>
 
       <section class="panel rest-panel hidden" id="d-rest">
@@ -263,6 +270,7 @@
   <script src="data/listening-catalog.js"></script>
   <script src="playback.js"></script>
   <script src="ai/discovery-v24.js"></script>
+  <script src="ai/discovery-ui.js"></script>
   <script src="app.js"></script>
 
   <script>
