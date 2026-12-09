@@ -25,6 +25,8 @@
     discoverySeen: new Set(),
     discoveryKeys: new Set(),
     discoveryExcluded: new Set(),
+    discoveryExcludedKeys: new Set(),
+    discoveryFeedback: new Map(),
     discoveryContext: ''
   };
 
@@ -183,7 +185,19 @@
       save.textContent = alreadySaved ? '♥ Đã lưu' : '♡ Yêu thích';
       save.addEventListener('click', () => saveFavorite(sound, save));
       actions.append(makeListenButton(sound, card), save);
-      if (discoveryActive()) { const skip = document.createElement('button'); skip.type='button'; skip.textContent='Không phù hợp'; skip.addEventListener('click',()=>rejectDiscovery(sound.id)); actions.append(skip); }
+      if (discoveryActive()) {
+        const like = document.createElement('button');
+        like.type='button'; like.textContent=state.discoveryFeedback.get(sound.id)?.vote==='like'?'✓ Hợp gu':'Hợp gu';
+        like.setAttribute('aria-pressed',String(state.discoveryFeedback.get(sound.id)?.vote==='like'));
+        like.addEventListener('click',()=>{
+          if (state.restCompleted) return;
+          if(state.discoveryFeedback.get(sound.id)?.vote==='like'){state.discoveryFeedback.delete(sound.id);like.textContent='Hợp gu';like.setAttribute('aria-pressed','false');}
+          else {state.discoveryFeedback.set(sound.id,{id:sound.id,vote:'like'});like.textContent='✓ Hợp gu';like.setAttribute('aria-pressed','true');toast('Các bài tiếp theo sẽ ưu tiên thêm nhạc cùng gu trong phiên này.');}
+        });
+        const skip = document.createElement('button'); skip.type='button'; skip.textContent='Không hợp gu'; skip.addEventListener('click',()=>rejectDiscovery(sound.id,true));
+        const mismatch=document.createElement('button'); mismatch.type='button'; mismatch.textContent='Không hợp mục tiêu'; mismatch.addEventListener('click',()=>rejectDiscovery(sound.id,false));
+        actions.append(like,skip,mismatch);
+      }
       card.append(rank, info, actions);
       host.append(card);
     });
@@ -370,7 +384,7 @@
       activeIds: (window.HS_LISTENING_CATALOG || []).map(row => row[0]),
       hasSource: id => { const p = window.HSPlayback?.sourcesFor(id) || {}; return !!(p.youtube || p.spotify); },
       user: state.user, allowRelated: $('expandGenre').checked, allowLow: $('includeProvisional').checked,
-      excludedIds: [...state.discoveryExcluded], likedIds: safeRead(LIBRARY_KEY, []).map(x => x.id)
+      excludedIds: [...state.discoveryExcluded], excludedKeys: [...state.discoveryExcludedKeys], feedback: [...state.discoveryFeedback.values()], likedIds: safeRead(LIBRARY_KEY, []).map(x => x.id)
     });
     state.ranked = result.items;
     return result;
@@ -407,16 +421,21 @@
     renderTop(next);
     updateDiscoveryGuide(result, next);
   }
-  function rejectDiscovery(id) {
+  function rejectDiscovery(id, taste = false) {
     if (!discoveryActive() || state.restCompleted) return;
+    const target=state.top.find(x=>x.sound.id===id);
+    if (!target) return;
     state.discoveryExcluded.add(id);
+    state.discoveryExcludedKeys.add(window.HSDiscovery.identity(target.sound));
+    if(taste)state.discoveryFeedback.set(id,{id,vote:'dislike'});
+    else state.discoveryFeedback.delete(id);
     const retained = state.top.filter(x => x.sound.id !== id);
     discoveryNext('feedback_skip', retained);
-    toast('Đã bỏ bài không phù hợp trong phiên này.');
+    toast(taste?'Đã bỏ bài và điều chỉnh gợi ý theo gu của bạn.':'Đã bỏ bài khỏi phiên này. Không dùng phản hồi này để suy ra sở thích.');
   }
   for (const id of ['expandGenre','includeProvisional']) {
     $(id).addEventListener('change', () => { if (discoveryActive() && !state.restCompleted) {
-      state.discoverySeen.clear(); state.discoveryKeys.clear(); discoveryNext('filter_change');
+      discoveryNext('filter_change');
     } });
   }
   $('restartDiscovery').addEventListener('click', () => {
@@ -506,7 +525,7 @@
     state.condition = condition;
     state.user = getUser();
     const context = JSON.stringify(state.user);
-    if (context !== state.discoveryContext) { state.discoverySeen.clear(); state.discoveryKeys.clear(); state.discoveryExcluded.clear(); state.discoveryContext = context; $('expandGenre').checked = false; $('includeProvisional').checked = false; }
+    if (context !== state.discoveryContext) { state.discoverySeen.clear(); state.discoveryKeys.clear(); state.discoveryExcluded.clear(); state.discoveryExcludedKeys.clear(); state.discoveryFeedback.clear(); state.discoveryContext = context; $('expandGenre').checked = false; $('includeProvisional').checked = false; }
     if (discoveryActive()) show($('discoveryOptions')); else hide($('discoveryOptions'));
     state.pre = { ...state.user, capturedAt: new Date().toISOString(), condition };
     stopRestTimer(false);
@@ -610,12 +629,12 @@
     if (!confirm('Đặt lại hồ sơ gợi ý và các tín hiệu yêu thích trên thiết bị này?')) return;
     localStorage.removeItem(PROFILE_KEY);
     localStorage.removeItem(LIBRARY_KEY);
-    state.discoverySeen.clear(); state.discoveryKeys.clear(); state.discoveryExcluded.clear();
+    state.discoverySeen.clear(); state.discoveryKeys.clear(); state.discoveryExcluded.clear(); state.discoveryExcludedKeys.clear(); state.discoveryFeedback.clear();
     toast('Đã đặt lại hồ sơ trên thiết bị này.');
   });
 
   const audit = window.HSRecommender && window.HSRecommender.auditData(window.SOUNDS || []);
-  $('libraryCount').textContent = audit ? `${audit.total} bài hát · Discover V2.4 thử nghiệm` : 'Không tải được thư viện';
+  $('libraryCount').textContent = audit ? `${audit.total} bài hát · Discover V2.5 thử nghiệm` : 'Không tải được thư viện';
   if (audit && audit.warnings.length) console.warn('[HILL AND STILL] Library audit warnings:', audit.warnings);
   const progress = $('scrollProgress');
   window.addEventListener('scroll', () => {

@@ -1,0 +1,60 @@
+{
+  "version": "2.5.0-preview",
+  "checks": 564,
+  "stats": {
+    "profiles": 72,
+    "strictIdentical": 72,
+    "oldExactProvisional": 310,
+    "newExactProvisional": 315,
+    "oldExactFull": 59,
+    "newExactFull": 60,
+    "oldExactEmpty": 6,
+    "newExactEmpty": 4,
+    "newIncompleteShown": 53,
+    "feedbackCases": 72,
+    "feedbackChanged": 34,
+    "refreshRepeats": 0
+  },
+  "examples": {
+    "energize": [
+      {
+        "id": "S005",
+        "title": "Sau Tất Cả",
+        "artist": "ERIK",
+        "score": 90.2,
+        "energy": 4,
+        "valence": null,
+        "provisional": true
+      }
+    ],
+    "uplift": [
+      {
+        "id": "S007",
+        "title": "Hơn Cả Yêu",
+        "artist": "Đức Phúc",
+        "score": 91.6,
+        "energy": 3,
+        "valence": null,
+        "provisional": true
+      },
+      {
+        "id": "S211",
+        "title": "Từ Đó",
+        "artist": "Phan Mạnh Quỳnh",
+        "score": 91.6,
+        "energy": 3,
+        "valence": null,
+        "provisional": true
+      },
+      {
+        "id": "S005",
+        "title": "Sau Tất Cả",
+        "artist": "ERIK",
+        "score": 89.1,
+        "energy": 4,
+        "valence": null,
+        "provisional": true
+      }
+    ]
+  }
+}

@@ -34,7 +34,8 @@
   function trackLabel(item){
     const parts=[];
     if(!item.discovery.exact)parts.push('Ngoài thể loại đã chọn');
-    if(!item.discovery.quality)parts.push('Chưa đủ dữ liệu');
+    if(item.discovery.incomplete)parts.push('Thiếu dữ liệu sắc thái cảm xúc');
+    else if(!item.discovery.quality)parts.push('Chưa đủ dữ liệu');
     return parts.length?parts.join(' · '):'Khớp lựa chọn của bạn';
   }
   global.HSDiscoveryUI=Object.freeze({describe,trackLabel});
