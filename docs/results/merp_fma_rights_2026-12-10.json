@@ -1,0 +1,1407 @@
+{
+  "hf_revision": "04d90b60d92f079f2e25759e48f233094f7af84a",
+  "selection_revision": "cdbc3d5f9fcf0d5d51896c468528866ed9878241",
+  "annotations_sha256": "0469927620c4d9fb8a20cdcef7badd1eff15860f5af563d5c2101d654f73a13f",
+  "fma_raw_tracks_sha256": "b025dc407ed663c10a0e3fd03b7b98154674bab043dff3ed8883f255010f7147",
+  "annotation_rows": 3482,
+  "excluded_deam_anchors": [
+    "deam_115",
+    "deam_1334",
+    "deam_343",
+    "deam_745"
+  ],
+  "status_counts": {
+    "exact_recording_license_unconfirmed": 4,
+    "exact_url_and_credit_archive_license_only": 7,
+    "header_and_fma_agree": 28,
+    "header_license_only": 2,
+    "license_conflict": 3,
+    "license_missing": 2,
+    "title_artist_album_candidate": 2,
+    "title_artist_candidate": 2
+  },
+  "deam_metadata_overlap": {
+    "metadata_sha256": "3d1d5ab42e852803a770f2cfbd685c6b464e1ebe76f26b0e10954597902b90f8",
+    "candidate_exact_title_artist_overlaps": [
+      "00_35",
+      "01_177",
+      "01_333",
+      "0505_184",
+      "0505_33",
+      "0505_46",
+      "0505_58",
+      "0505_62",
+      "0505_80",
+      "0505_85",
+      "11_505",
+      "11_648",
+      "11_693",
+      "11_801"
+    ],
+    "corroborated_exact_title_artist_overlaps": [
+      "00_35",
+      "01_333",
+      "0505_33",
+      "0505_46",
+      "0505_58",
+      "0505_62",
+      "0505_80",
+      "0505_85",
+      "11_648",
+      "11_801"
+    ],
+    "corroborated_artist_overlaps": [
+      "00_145",
+      "00_275",
+      "00_35",
+      "00_839",
+      "01_175",
+      "01_333",
+      "01_897",
+      "0505_33",
+      "0505_46",
+      "0505_58",
+      "0505_62",
+      "0505_80",
+      "0505_85",
+      "0505_90",
+      "10_243",
+      "10_828",
+      "11_648",
+      "11_801"
+    ],
+    "priority_by_or_by_sa_without_exact_deam_artist_match": [
+      "00_883",
+      "10_130",
+      "10_942"
+    ]
+  },
+  "experiment_ready_tracks": 0,
+  "limitations": [
+    "The three priority WAV files can be verified separately. Other WAV checksums are published metadata.",
+    "No audio fingerprints, emotion predictions or external benchmark metrics were computed.",
+    "Cross-corpus recording overlap and license obligations still require review before evaluation."
+  ],
+  "tracks": [
+    {
+      "song_id": "00_145",
+      "selection_id": "Chart_145",
+      "wav_sha256_published": "998a998464dca63fdf50bedc2d2d9899bd0d6959e4996a5b94ae69bbaad47518",
+      "wav_size_published": 30611796,
+      "title": "Cylinder Five",
+      "artist": "Chris Zabriskie",
+      "album": "Cylinders",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Chris_Zabriskie/2014010103336111/Chris_Zabriskie_-_Cylinders_-_05_-_Cylinder_Five/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "97150",
+          "track_title": "Cylinder Five",
+          "artist_name": "Chris Zabriskie",
+          "album_title": "Cylinders",
+          "track_url": "http://freemusicarchive.org/music/Chris_Zabriskie/2014010103336111/Chris_Zabriskie_-_Cylinders_-_05_-_Cylinder_Five",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "track_duration": "02:53"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "00_275",
+      "selection_id": "Chart_275",
+      "wav_sha256_published": "3a3662efd01db78b144e1ce9cedb4d14cfb5168172a6b1897c6484a947fbafaf",
+      "wav_size_published": 38919848,
+      "title": "Squinting at the Sun (radio edit)",
+      "artist": "Lee Rosevere",
+      "album": "Time-Lapse Volume 2: meditations",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Lee_Rosevere/Time-Lapse_Volume_2_meditations/Lee_Rosevere_-_TimeLapseVol2_08_-_Squinting_at_the_Sun__radio_edit/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "84195",
+          "track_title": "Squinting at the Sun (radio edit)",
+          "artist_name": "Lee Rosevere",
+          "album_title": "Time-Lapse Volume 2: meditations",
+          "track_url": "http://freemusicarchive.org/music/Lee_Rosevere/Time-Lapse_Volume_2_meditations/Lee_Rosevere_-_TimeLapseVol2_08_-_Squinting_at_the_Sun__radio_edit",
+          "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+          "track_duration": "03:40"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "00_35",
+      "selection_id": "Chart_35",
+      "wav_sha256_published": "c784e0fbf4f65ecfeda4638f12e838f959d39b2bc86b4289d603aef7cc5fa65c",
+      "wav_size_published": 36971200,
+      "title": "Chantiers Navals 412",
+      "artist": "LJ Kruzer",
+      "album": "Dance Audit Hour",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/LJ_Kruzer/Dance_Audit_Hour/Chantiers_Navals_412/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "33936",
+          "track_title": "Chantiers Navals 412",
+          "artist_name": "LJ Kruzer",
+          "album_title": "Dance Audit Hour",
+          "track_url": "http://freemusicarchive.org/music/LJ_Kruzer/Dance_Audit_Hour/Chantiers_Navals_412",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "track_duration": "03:29"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "00_366",
+      "selection_id": "Chart_366",
+      "wav_sha256_published": "d789bda402d61ed23f3f87a43b11aa673be6eb961366d03983037b2a017a01a5",
+      "wav_size_published": 21732790,
+      "title": "VIII. Catacombae. Sepulcrum romanum Largo",
+      "artist": "Skidmore College Orchestra",
+      "album": "Mussorgsky's Pictures at an Exhibition",
+      "license_urls_in_header": [],
+      "fma_track_url": "https://freemusicarchive.org/music/Skidmore_College_Orchestra/Mussorgskys_Pictures_at_an_Exhibition/VIII_Catacombae_Sepulcrum_romanum_Largo/",
+      "status": "exact_recording_license_unconfirmed",
+      "fma_matches": [
+        {
+          "track_id": "10043",
+          "track_title": "VIII. Catacombae. Sepulcrum romanum Largo",
+          "artist_name": "Skidmore College Orchestra",
+          "album_title": "Mussorgsky's Pictures at an Exhibition",
+          "track_url": "http://freemusicarchive.org/music/Skidmore_College_Orchestra/Mussorgskys_Pictures_at_an_Exhibition/VIII_Catacombae_Sepulcrum_romanum_Largo",
+          "license_url": "http://creativecommons.org/licenses/publicdomain/",
+          "track_duration": "01:53"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "00_661",
+      "selection_id": "Chart_661",
+      "wav_sha256_published": "9158c687d14c1610412ac2b61e78d6ec4815698fbb0b7169b98d193a58b0f2fb",
+      "wav_size_published": 52561748,
+      "title": "Mist and Clouds",
+      "artist": "Kai Engel",
+      "album": "The Scope",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Kai_Engel/The_Scope/Kai_Engel_-_The_Scope_-_01_Mist_and_Clouds/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "122323",
+          "track_title": "Mist and Clouds",
+          "artist_name": "Kai Engel",
+          "album_title": "The Scope",
+          "track_url": "http://freemusicarchive.org/music/Kai_Engel/The_Scope/Kai_Engel_-_The_Scope_-_01_Mist_and_Clouds",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/",
+          "track_duration": "04:58"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "00_695",
+      "selection_id": "Chart_695",
+      "wav_sha256_published": "340f5cb729f8b7d34d0d611ac93d4a7bec0021cf802aa67607d04e61f243c4b7",
+      "wav_size_published": 39583616,
+      "title": "Laserdisc",
+      "artist": "Chris Zabriskie",
+      "album": "I Am a Man Who Will Fight for Your Honor",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Chris_Zabriskie/I_Am_a_Man_Who_Will_Fight_for_Your_Honor/Laserdisc/",
+      "status": "license_conflict",
+      "fma_matches": [
+        {
+          "track_id": "53805",
+          "track_title": "Laserdisc",
+          "artist_name": "Chris Zabriskie",
+          "album_title": "I Am a Man Who Will Fight for Your Honor",
+          "track_url": "http://freemusicarchive.org/music/Chris_Zabriskie/I_Am_a_Man_Who_Will_Fight_for_Your_Honor/Laserdisc",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "track_duration": "03:44"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "00_702",
+      "selection_id": "Chart_702",
+      "wav_sha256_published": "cc82b33b0c9733f62a8286b518f819c1a937ca4566bb8c65ce313bc4fb0795f6",
+      "wav_size_published": 49340442,
+      "title": "Public Squeegee",
+      "artist": "Michael Sandler",
+      "album": null,
+      "license_urls_in_header": [],
+      "fma_track_url": "https://freemusicarchive.org/music/Michael_Sandler/~/Public_Squeegee/",
+      "status": "title_artist_candidate",
+      "fma_matches": [
+        {
+          "track_id": "11718",
+          "track_title": "Public Squeegee",
+          "artist_name": "Michael Sandler",
+          "album_title": "",
+          "track_url": "",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "track_duration": "04:40"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "00_839",
+      "selection_id": "Chart_839",
+      "wav_sha256_published": "1c5fa7f2f6c47d073fb592aaaa5d4fe8affab162f9856e8652f3c6553191ceac",
+      "wav_size_published": 19759624,
+      "title": "Hash God",
+      "artist": "Welcome Wizard",
+      "album": "Ob/Gyn",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by/3.0/us/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Welcome_Wizard/ObGyn/Hash_God/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "9423",
+          "track_title": "Hash God",
+          "artist_name": "Welcome Wizard",
+          "album_title": "Ob/Gyn",
+          "track_url": "http://freemusicarchive.org/music/Welcome_Wizard/ObGyn/Hash_God",
+          "license_url": "http://creativecommons.org/licenses/by/3.0/us/",
+          "track_duration": "01:52"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "00_882",
+      "selection_id": "Chart_882",
+      "wav_sha256_published": "d8b49ed5bcf3e1f59cb4f5d27fa2270ccc1df329a7a0dd25bf37d81fe9931a5d",
+      "wav_size_published": 37145434,
+      "title": "Impact Lento",
+      "artist": "Kevin MacLeod",
+      "album": "Impact",
+      "license_urls_in_header": [],
+      "fma_track_url": "https://freemusicarchive.org/music/Kevin_MacLeod/Impact/Impact_Lento_1421/",
+      "status": "exact_url_and_credit_archive_license_only",
+      "fma_matches": [
+        {
+          "track_id": "111087",
+          "track_title": "Impact Lento",
+          "artist_name": "Kevin MacLeod",
+          "album_title": "Impact",
+          "track_url": "http://freemusicarchive.org/music/Kevin_MacLeod/Impact/Impact_Lento_1421",
+          "license_url": "http://creativecommons.org/licenses/by/3.0/",
+          "track_duration": "03:30"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "00_883",
+      "selection_id": "Chart_883",
+      "wav_sha256_published": "5b7d4239c8d25e43e37d2c4f5baed849f52aa9eae2816b2966cdb9aebaa33600",
+      "wav_size_published": 36108826,
+      "title": "Gymnopedie 2",
+      "artist": "nisei23",
+      "album": "elevenandtwelve",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/nisei23/elevenandtwelve/07_-_nisei23_-_Gymnopedie_2_-_elevenandtwelve/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "86659",
+          "track_title": "Gymnopedie 2",
+          "artist_name": "nisei23",
+          "album_title": "elevenandtwelve",
+          "track_url": "http://freemusicarchive.org/music/nisei23/elevenandtwelve/07_-_nisei23_-_Gymnopedie_2_-_elevenandtwelve",
+          "license_url": "http://creativecommons.org/licenses/by/3.0/",
+          "track_duration": "25:01"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "01_139",
+      "selection_id": "Chart_139",
+      "wav_sha256_published": "8710be5aa01ba8e316735e97550e313b5ec839832eb5f79661fe58b6e1b77750",
+      "wav_size_published": 37983992,
+      "title": "Dance! Dance! (Collapsing Mind)",
+      "artist": "The Rope River Blues Band",
+      "album": "Waltzing In Analogue; or, WWIII",
+      "license_urls_in_header": [],
+      "fma_track_url": null,
+      "status": "license_missing",
+      "fma_matches": [],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "01_143",
+      "selection_id": "Chart_143",
+      "wav_sha256_published": "1a65663784d9968d4a3975b5b97b9e251f2afce314035650c45cabf1e2a978e1",
+      "wav_size_published": 27523712,
+      "title": "Horses With Fake Legs",
+      "artist": "Noisewaves",
+      "album": "Noisewaves",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/us/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Noisewaves/Noisewaves/04HorsesWithFakeLegs/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "54662",
+          "track_title": "Horses With Fake Legs",
+          "artist_name": "Noisewaves",
+          "album_title": "Noisewaves",
+          "track_url": "http://freemusicarchive.org/music/Noisewaves/Noisewaves/04HorsesWithFakeLegs",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+          "track_duration": "02:36"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "01_154",
+      "selection_id": "Chart_154",
+      "wav_sha256_published": "62101d5b90c396e0d7253039eb0c1d6763fe0d7abac25bca3d65e13ba1211288",
+      "wav_size_published": 8202318,
+      "title": null,
+      "artist": null,
+      "album": null,
+      "license_urls_in_header": [],
+      "fma_track_url": null,
+      "status": "license_missing",
+      "fma_matches": [],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "01_175",
+      "selection_id": "Chart_175",
+      "wav_sha256_published": "ea565666426e5c812be6185a6a7302d167646c514833a168411d96420fbaf579",
+      "wav_size_published": 5530212,
+      "title": "Téki (with Les Gauchers Orchestra)",
+      "artist": "Lee Maddeford",
+      "album": "Instrumentals 1",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Lee_Maddeford/Instrumentals_1/12_-_lee_maddeford_les_gauchers_orchestra_-_tki/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "23164",
+          "track_title": "Téki (with Les Gauchers Orchestra)",
+          "artist_name": "Lee Maddeford",
+          "album_title": "Instrumentals 1",
+          "track_url": "http://freemusicarchive.org/music/Lee_Maddeford/Instrumentals_1/12_-_lee_maddeford_les_gauchers_orchestra_-_tki",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "track_duration": "00:31"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "01_177",
+      "selection_id": "Chart_177",
+      "wav_sha256_published": "0261f3213554436014696ddc2afc277aad6e85c73506cefd9d43b624edbc382d",
+      "wav_size_published": 21994336,
+      "title": "Suck City",
+      "artist": "Black Math",
+      "album": "Phantom Power",
+      "license_urls_in_header": [],
+      "fma_track_url": "https://freemusicarchive.org/music/Black_Math/Counterfeit_Unrealities/08_Suck_City_1307/",
+      "status": "exact_url_and_credit_archive_license_only",
+      "fma_matches": [
+        {
+          "track_id": "35558",
+          "track_title": "Suck City",
+          "artist_name": "Black Math",
+          "album_title": "Phantom Power",
+          "track_url": "http://freemusicarchive.org/music/Black_Math/Counterfeit_Unrealities/08_Suck_City_1307",
+          "license_url": "http://creativecommons.org/licenses/by/3.0/",
+          "track_duration": "02:04"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "01_228",
+      "selection_id": "Chart_228",
+      "wav_sha256_published": "528ab47482a2765974ae60184e4aa61b477c506d3a344367556aec984315b245",
+      "wav_size_published": 41472214,
+      "title": "Elephant_01",
+      "artist": "Saito Koji",
+      "album": "[EPV_132] Elephant",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Saito_Koji/Elephant/Elephant_01_1483/",
+      "status": "title_artist_album_candidate",
+      "fma_matches": [
+        {
+          "track_id": "85202",
+          "track_title": "Elephant_01",
+          "artist_name": "Saito Koji",
+          "album_title": "[EPV_132] Elephant",
+          "track_url": "http://freemusicarchive.org/music/Saito_Koji/2014080655645038/Elephant_01_1483",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "track_duration": "03:55"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "01_333",
+      "selection_id": "Chart_333",
+      "wav_sha256_published": "469f1d7f2e5da03a044e7b4151092466d9bd928f201404e6c1d38665b8dc6433",
+      "wav_size_published": 42246710,
+      "title": "Night Beach",
+      "artist": "Psychadelik Pedestrian",
+      "album": "Best Bytes Volume 1",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Psychadelik_Pedestrian/Best_Bytes_Volume_1/17--Psychadelik_Pedestrian--Night_Beach/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "69209",
+          "track_title": "Night Beach",
+          "artist_name": "Psychadelik Pedestrian",
+          "album_title": "Best Bytes Volume 1",
+          "track_url": "http://freemusicarchive.org/music/Psychadelik_Pedestrian/Best_Bytes_Volume_1/17--Psychadelik_Pedestrian--Night_Beach",
+          "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+          "track_duration": "03:59"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "01_71",
+      "selection_id": "Chart_71",
+      "wav_sha256_published": "d7323245d329e79eda76afa0de60776ca1e4b5119d86a4b4b4c8cdee9d8a7c4a",
+      "wav_size_published": 7216340,
+      "title": "Interlude - \"Reading The Greens\"",
+      "artist": "Hogan Grip",
+      "album": "Stance Gives You Balance",
+      "license_urls_in_header": [],
+      "fma_track_url": null,
+      "status": "title_artist_candidate",
+      "fma_matches": [
+        {
+          "track_id": "35150",
+          "track_title": "Interlude - \"Reading The Greens\"",
+          "artist_name": "Hogan Grip",
+          "album_title": "Hogan Grip - Stance Gives You Balance",
+          "track_url": "http://freemusicarchive.org/music/Hogan_Grip/Hogan_Grip_-_Stance_Gives_You_Balance/4_Interlude_-_Reading_The_Greens",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "track_duration": "00:40"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "01_890",
+      "selection_id": "Chart_890",
+      "wav_sha256_published": "974347d59372e397b22112b150ed219624cdee229288fd3c0fe2b23e0d7b93f1",
+      "wav_size_published": 14124012,
+      "title": "A Surprising Power {117 and 4/4}",
+      "artist": "Mid-Air Machine",
+      "album": null,
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Ask/",
+      "status": "header_license_only",
+      "fma_matches": [],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "01_897",
+      "selection_id": "Chart_897",
+      "wav_sha256_published": "d17a41fa9332430494d6483fea1c784002074b28963c20e61f23e15f041e61b8",
+      "wav_size_published": 36703392,
+      "title": "(I'm So) Over God's Horizons",
+      "artist": "The Rope River Blues Band",
+      "album": "The Some Bluesman Recording Company",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/us/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/The_Rope_River_Blues_Band/The_Some_Bluesman_Recording_Company/Im_So_Over_Gods_Horizons/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "108351",
+          "track_title": "(I'm So) Over God's Horizons",
+          "artist_name": "The Rope River Blues Band",
+          "album_title": "The Some Bluesman Recording Company",
+          "track_url": "http://freemusicarchive.org/music/The_Rope_River_Blues_Band/The_Some_Bluesman_Recording_Company/Im_So_Over_Gods_Horizons",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+          "track_duration": "03:28"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "0505_102",
+      "selection_id": "Chart_102",
+      "wav_sha256_published": "a6f3a2921e40fde61d7403cd8b87acf0e6a43a1894dbd8aa422ee724771db3ba",
+      "wav_size_published": 33516588,
+      "title": "Raro Bueno",
+      "artist": "Chuzausen",
+      "album": "Awesome Is Grey",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Chuzausen/Awesome_Is_Grey/06_chuzausen_-_raro_bueno/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "89192",
+          "track_title": "Raro Bueno",
+          "artist_name": "Chuzausen",
+          "album_title": "Awesome Is Grey",
+          "track_url": "http://freemusicarchive.org/music/Chuzausen/Awesome_Is_Grey/06_chuzausen_-_raro_bueno",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "track_duration": "03:10"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "0505_184",
+      "selection_id": "Chart_184",
+      "wav_sha256_published": "6292fdfa70c526713a1c96ce80f46a88e2a168a8be0c40b0bd7044ad06a28b76",
+      "wav_size_published": 27667046,
+      "title": "The Entertainer (1902, piano roll)",
+      "artist": "Scott Joplin",
+      "album": "Frog Legs: Ragtime Era Favorites",
+      "license_urls_in_header": [],
+      "fma_track_url": "https://freemusicarchive.org/music/Scott_Joplin/Frog_Legs_Ragtime_Era_Favorites/04_-_scott_joplin_-_the_entertainer/",
+      "status": "exact_recording_license_unconfirmed",
+      "fma_matches": [
+        {
+          "track_id": "30389",
+          "track_title": "The Entertainer (1902, piano roll)",
+          "artist_name": "Scott Joplin",
+          "album_title": "Frog Legs: Ragtime Era Favorites",
+          "track_url": "http://freemusicarchive.org/music/Scott_Joplin/Frog_Legs_Ragtime_Era_Favorites/04_-_scott_joplin_-_the_entertainer",
+          "license_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+          "track_duration": "02:37"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "0505_199",
+      "selection_id": "Chart_199",
+      "wav_sha256_published": "8ac298ac69896c28f8669ae3fa0a8bcb8a6124a2a5f9f9271a1b7d75168d2730",
+      "wav_size_published": 25690132,
+      "title": "Something (Intro)",
+      "artist": "Action Davis",
+      "album": "Action Potential",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Action_Davis/Action_Potential/Action_Davis_-_Action_Potential_-_01_Something_Intro/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "64983",
+          "track_title": "Something (Intro)",
+          "artist_name": "Action Davis",
+          "album_title": "Action Potential",
+          "track_url": "http://freemusicarchive.org/music/Action_Davis/Action_Potential/Action_Davis_-_Action_Potential_-_01_Something_Intro",
+          "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+          "track_duration": "02:25"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "0505_33",
+      "selection_id": "Chart_33",
+      "wav_sha256_published": "2e23f1cbec5bc305bfb7af6a4eb4c058e222bee364e6f0005bca6c6f44d96f95",
+      "wav_size_published": 25939014,
+      "title": "Jupiter the Blue",
+      "artist": "Gillicuddy",
+      "album": "...Plays Guitar",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/gillicuddy/Plays_Guitar/01-jupiter-the-blue/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "66049",
+          "track_title": "Jupiter The Blue",
+          "artist_name": "Gillicuddy",
+          "album_title": "...Plays Guitar",
+          "track_url": "http://freemusicarchive.org/music/gillicuddy/Plays_Guitar/01-jupiter-the-blue",
+          "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+          "track_duration": "02:27"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "0505_46",
+      "selection_id": "Chart_46",
+      "wav_sha256_published": "cb57fee5d37e15cfe0f5a8e4bcebde36559a1acd18c65a91fa8533ed385a4e94",
+      "wav_size_published": 35459192,
+      "title": "Wonderland (Instrumental)",
+      "artist": "Dexter Britain",
+      "album": "Creative Commons Volume 2",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/us/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Dexter_Britain/Creative_Commons_Volume_2/Wonderland_Instrumental/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "66906",
+          "track_title": "Wonderland (Instrumental)",
+          "artist_name": "Dexter Britain",
+          "album_title": "Creative Commons Vol. 2",
+          "track_url": "http://freemusicarchive.org/music/Dexter_Britain/Creative_Commons_Volume_2/Wonderland_Instrumental",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+          "track_duration": "03:20"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "0505_58",
+      "selection_id": "Chart_58",
+      "wav_sha256_published": "9ec2ba704f634f0bec64a2a86ef2ebd8f7609db9fdb698aba2bc7e01a068d6ec",
+      "wav_size_published": 33777196,
+      "title": "SOLO ACOUSTIC GUITAR",
+      "artist": "Jason Shaw",
+      "album": "Audionautix: Acoustic",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by/3.0/us/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Jason_Shaw/Audionautix_Acoustic/SOLO_ACOUSTIC_GUITAR_3-11/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "52684",
+          "track_title": "SOLO ACOUSTIC GUITAR",
+          "artist_name": "Jason Shaw",
+          "album_title": "Audionautix: Acoustic",
+          "track_url": "http://freemusicarchive.org/music/Jason_Shaw/Audionautix_Acoustic/SOLO_ACOUSTIC_GUITAR_3-11",
+          "license_url": "http://creativecommons.org/licenses/by/3.0/us/",
+          "track_duration": "03:11"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "0505_62",
+      "selection_id": "Chart_62",
+      "wav_sha256_published": "5596cad06d0682c2e859c5e7a1165565f2de17b81644ee44ccef430e91e29108",
+      "wav_size_published": 34689634,
+      "title": "Summers Coming",
+      "artist": "Dexter Britain",
+      "album": "Creative Commons Volume 2",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/us/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Dexter_Britain/Creative_Commons_Volume_2/Summers_Coming/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "66903",
+          "track_title": "Summers Coming",
+          "artist_name": "Dexter Britain",
+          "album_title": "Creative Commons Vol. 2",
+          "track_url": "http://freemusicarchive.org/music/Dexter_Britain/Creative_Commons_Volume_2/Summers_Coming",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+          "track_duration": "03:16"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "0505_80",
+      "selection_id": "Chart_80",
+      "wav_sha256_published": "f81c434d59374fb5d45b9d8cc30c2835fb9616975d0e7cd8ed33130e126e6da5",
+      "wav_size_published": 41343670,
+      "title": "Spring Mvt 1 Allegro",
+      "artist": "John Harrison with the Wichita State University Chamber Players",
+      "album": "The Four Seasons (Vivaldi)",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/John_Harrison_with_the_Wichita_State_University_Chamber_Players/The_Four_Seasons_Vivaldi/01_-_Vivaldi_Spring_mvt_1_Allegro_-_John_Harrison_violin/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "55947",
+          "track_title": "Spring Mvt 1 Allegro",
+          "artist_name": "John Harrison with the Wichita State University Chamber Players",
+          "album_title": "The Four Seasons (Vivaldi)",
+          "track_url": "http://freemusicarchive.org/music/John_Harrison_with_the_Wichita_State_University_Chamber_Players/The_Four_Seasons_Vivaldi/01_-_Vivaldi_Spring_mvt_1_Allegro_-_John_Harrison_violin",
+          "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "track_duration": "03:35"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "0505_85",
+      "selection_id": "Chart_85",
+      "wav_sha256_published": "7cded4b3dbdf124206c85902db154e84eb2fbe641696c750042ef6b58d210627",
+      "wav_size_published": 42712128,
+      "title": "Computer",
+      "artist": "State Shirt",
+      "album": "This Is Old",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/State_Shirt/This_Is_Old/04_Computer/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "28550",
+          "track_title": "Computer",
+          "artist_name": "State Shirt",
+          "album_title": "This Is Old",
+          "track_url": "http://freemusicarchive.org/music/State_Shirt/This_Is_Old/04_Computer",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "track_duration": "04:02"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "0505_90",
+      "selection_id": "Chart_90",
+      "wav_sha256_published": "e109f2d9c6215e1e98776bdce7ab4c06c22ebad72bb9546edf131aad897bbd07",
+      "wav_size_published": 35447586,
+      "title": "Sorry",
+      "artist": "Comfort Fit",
+      "album": "Forget And Remember",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-nd/3.0/de/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Comfort_Fit/Forget_And_Remember/03_Sorry/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "22295",
+          "track_title": "Sorry",
+          "artist_name": "Comfort Fit",
+          "album_title": "Forget And Remember",
+          "track_url": "http://freemusicarchive.org/music/Comfort_Fit/Forget_And_Remember/03_Sorry",
+          "license_url": "http://creativecommons.org/licenses/by-nc-nd/3.0/de/",
+          "track_duration": "03:20"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "10_130",
+      "selection_id": "Chart_130",
+      "wav_sha256_published": "0a9463c21edd89c374eda4b2e81fd428904610eccaafc681ce89fd0c270c826d",
+      "wav_size_published": 19617104,
+      "title": "Many Happy Returns",
+      "artist": "Guillaume Tucker",
+      "album": "The New Birthday Song Contest",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Guillaume_Tucker/The_New_Birthday_Song_Contest/ManyHappyReturns-GTucker_256k/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "74010",
+          "track_title": "Many Happy Returns",
+          "artist_name": "Guillaume Tucker",
+          "album_title": "Entries",
+          "track_url": "http://freemusicarchive.org/music/Guillaume_Tucker/The_New_Birthday_Song_Contest/ManyHappyReturns-GTucker_256k",
+          "license_url": "http://creativecommons.org/licenses/by/3.0/",
+          "track_duration": "01:42"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "10_150",
+      "selection_id": "Chart_150",
+      "wav_sha256_published": "5f598ffbb7890b0d5a12766840768f8c6088f632b39c52d4e9dd44d276fedfef",
+      "wav_size_published": 22063486,
+      "title": "Monkeys Spinning Monkeys",
+      "artist": "Kevin MacLeod",
+      "album": "Best of 2014",
+      "license_urls_in_header": [],
+      "fma_track_url": "https://freemusicarchive.org/music/Kevin_MacLeod/Best_of_2014_1461/Monkeys_Spinning_Monkeys/",
+      "status": "exact_url_and_credit_archive_license_only",
+      "fma_matches": [
+        {
+          "track_id": "111329",
+          "track_title": "Monkeys Spinning Monkeys",
+          "artist_name": "Kevin MacLeod",
+          "album_title": "Best of 2014",
+          "track_url": "http://freemusicarchive.org/music/Kevin_MacLeod/Best_of_2014_1461/Monkeys_Spinning_Monkeys",
+          "license_url": "http://creativecommons.org/licenses/by/3.0/",
+          "track_duration": "02:05"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "10_216",
+      "selection_id": "Chart_216",
+      "wav_sha256_published": "6e3fb6eca7d8b2d2a4a074b2800429755ea16ad73faa57908130fd122eeacf1d",
+      "wav_size_published": 13114736,
+      "title": "Cambodean Odessy",
+      "artist": "Kevin MacLeod",
+      "album": "Global Sampler",
+      "license_urls_in_header": [],
+      "fma_track_url": "https://freemusicarchive.org/music/Kevin_MacLeod/Global_Sampler/Cambodian_Odyssey/",
+      "status": "exact_url_and_credit_archive_license_only",
+      "fma_matches": [
+        {
+          "track_id": "51003",
+          "track_title": "Cambodean Odessy",
+          "artist_name": "Kevin MacLeod",
+          "album_title": "Global Sampler",
+          "track_url": "http://freemusicarchive.org/music/Kevin_MacLeod/Global_Sampler/Cambodian_Odyssey",
+          "license_url": "http://creativecommons.org/licenses/by/3.0/",
+          "track_duration": "01:14"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "10_243",
+      "selection_id": "Chart_243",
+      "wav_sha256_published": "e694c19feed5404c3a5278a8918a923781af8c160a120e8e49906e6868b9e3b3",
+      "wav_size_published": 27681136,
+      "title": "Belview",
+      "artist": "C. Scott",
+      "album": "Stage Theory (Beats vol. 3)",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/C_Scott/Stage_Theory_Beats_vol_3/CScott_-_Stage_Theory_Beats_vol_3_-_06_Belview1/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "75017",
+          "track_title": "Belview",
+          "artist_name": "C. Scott",
+          "album_title": "Stage Theory (Beats vol. 3)",
+          "track_url": "http://freemusicarchive.org/music/C_Scott/Stage_Theory_Beats_vol_3/CScott_-_Stage_Theory_Beats_vol_3_-_06_Belview1",
+          "license_url": "http://creativecommons.org/licenses/by/3.0/",
+          "track_duration": "02:37"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "10_288",
+      "selection_id": "Chart_288",
+      "wav_sha256_published": "8451cc03ad75bb9caa0f0916a99293259dcb22e1e3fb14d7a8d0ec4bfc1b7051",
+      "wav_size_published": 7944536,
+      "title": "Building Time Lapse",
+      "artist": "Podington Bear",
+      "album": "Piano II - Felt",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Podington_Bear/Piano_II_-_Felt/Building_Time_Lapse/",
+      "status": "header_license_only",
+      "fma_matches": [],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "10_404",
+      "selection_id": "Chart_404",
+      "wav_sha256_published": "4ec5ad513447b76ed6abfcc593059fb1ad768be42728164231bc0ac5b3c1e954",
+      "wav_size_published": 8474056,
+      "title": "Toy Shop",
+      "artist": "David Szesztay",
+      "album": "Commercial",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/David_Szesztay/Commercial/Toy_Shop/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "134685",
+          "track_title": "Toy Shop",
+          "artist_name": "David Szesztay",
+          "album_title": "Commercial",
+          "track_url": "http://freemusicarchive.org/music/David_Szesztay/Commercial/Toy_Shop",
+          "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+          "track_duration": "00:48"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "10_487",
+      "selection_id": "Chart_487",
+      "wav_sha256_published": "c3aeb43ff169bfd1429b39b593718931023340a1932610bdb50a0b78f5b11ff2",
+      "wav_size_published": 36339298,
+      "title": "Trail",
+      "artist": "Nobara Hayakawa",
+      "album": "Trail EP",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Nobara_Hayakawa/Trail_EP/Nobara_Hayakawa_-_Trail_EP_-_Trail/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "23011",
+          "track_title": "Trail",
+          "artist_name": "Nobara Hayakawa",
+          "album_title": "Trail EP",
+          "track_url": "http://freemusicarchive.org/music/Nobara_Hayakawa/Trail_EP/Nobara_Hayakawa_-_Trail_EP_-_Trail",
+          "license_url": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+          "track_duration": "03:26"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "10_828",
+      "selection_id": "Chart_828",
+      "wav_sha256_published": "936d203e95258718385fb51f3c0eeede4d2c8f39bfd57eb77ad07803f43c8a14",
+      "wav_size_published": 24731752,
+      "title": "Equal Value (Ode To A Squirrel)",
+      "artist": "Jared C. Balogh",
+      "album": "Bird and Squirrel",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Balogh/Bird_and_Squirrel/Equal_Value_Ode_To_A_Squirrel_1550/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "96949",
+          "track_title": "Equal Value (Ode To A Squirrel)",
+          "artist_name": "Jared C. Balogh",
+          "album_title": "Bird and Squirrel",
+          "track_url": "http://freemusicarchive.org/music/Balogh/Bird_and_Squirrel/Equal_Value_Ode_To_A_Squirrel_1550",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "track_duration": "02:20"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "10_93",
+      "selection_id": "Chart_93",
+      "wav_sha256_published": "27a52a0bf89d197d2e381d168af8dc0c3360239ba4026e43781ab2859fb38bd3",
+      "wav_size_published": 5584586,
+      "title": "Cheese",
+      "artist": "David Szesztay",
+      "album": "Commercial",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/David_Szesztay/20170730112627440/Cheese_1247/",
+      "status": "title_artist_album_candidate",
+      "fma_matches": [
+        {
+          "track_id": "134670",
+          "track_title": "Cheese",
+          "artist_name": "David Szesztay",
+          "album_title": "Commercial",
+          "track_url": "http://freemusicarchive.org/music/David_Szesztay/Commercial/Cheese_1247",
+          "license_url": "http://creativecommons.org/licenses/by-nc/3.0/",
+          "track_duration": "00:31"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "10_942",
+      "selection_id": "Chart_942",
+      "wav_sha256_published": "547b5c927c653ff3fcad310a95a6ccf35bf943cef842db2e94967573ee085291",
+      "wav_size_published": 5783572,
+      "title": "Birthday blues",
+      "artist": "Backyard Music",
+      "album": "The New Birthday Song Contest",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Backyard_Music/The_New_Birthday_Song_Contest/Birthday_blues/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "75567",
+          "track_title": "Birthday blues",
+          "artist_name": "Backyard Music",
+          "album_title": "Entries",
+          "track_url": "http://freemusicarchive.org/music/Backyard_Music/The_New_Birthday_Song_Contest/Birthday_blues",
+          "license_url": "http://creativecommons.org/licenses/by/3.0/",
+          "track_duration": "00:32"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "11_209",
+      "selection_id": "Chart_209",
+      "wav_sha256_published": "2eec6be10d3bbe0b11787993fe395bd823a448da1a5230b1bf59a481a1d7443b",
+      "wav_size_published": 26966260,
+      "title": "Opening para Songo 21",
+      "artist": "SONGO 21",
+      "album": "SONGO 21 - Studio sessions 2003",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/SONGO_21/SONGO_21_-_Studio_sessions_2003/01_-_Opening_para_Songo_21/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "44952",
+          "track_title": "Opening para Songo 21",
+          "artist_name": "SONGO 21",
+          "album_title": "SONGO 21 - Studio sessions 2003",
+          "track_url": "http://freemusicarchive.org/music/SONGO_21/SONGO_21_-_Studio_sessions_2003/01_-_Opening_para_Songo_21",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "track_duration": "02:32"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "11_411",
+      "selection_id": "Chart_411",
+      "wav_sha256_published": "63c266147cda1090d31647900462c29aef3dcf848c47994c2894dd8114427a46",
+      "wav_size_published": 46283068,
+      "title": "Hot salsa trip",
+      "artist": "arsonist",
+      "album": "hot salsa trip",
+      "license_urls_in_header": [],
+      "fma_track_url": "https://freemusicarchive.org/music/arsonist/hot_salsa_trip/01_-_Hot_salsa_trip/",
+      "status": "exact_url_and_credit_archive_license_only",
+      "fma_matches": [
+        {
+          "track_id": "44946",
+          "track_title": "Hot salsa trip",
+          "artist_name": "arsonist",
+          "album_title": "hot salsa trip",
+          "track_url": "http://freemusicarchive.org/music/arsonist/hot_salsa_trip/01_-_Hot_salsa_trip",
+          "license_url": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+          "track_duration": "04:22"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "11_427",
+      "selection_id": "Chart_427",
+      "wav_sha256_published": "65a129c12d17a26fc49e64177a198856c0d2507fa8dd5422b9579c0b83a556f6",
+      "wav_size_published": 41160470,
+      "title": "De Cuba",
+      "artist": "SONGO 21",
+      "album": "SONGO 21 - Studio sessions 2003",
+      "license_urls_in_header": [],
+      "fma_track_url": "https://freemusicarchive.org/music/SONGO_21/SONGO_21_-_Studio_sessions_2003/05_-_De_Cuba/",
+      "status": "exact_url_and_credit_archive_license_only",
+      "fma_matches": [
+        {
+          "track_id": "44951",
+          "track_title": "De Cuba",
+          "artist_name": "SONGO 21",
+          "album_title": "SONGO 21 - Studio sessions 2003",
+          "track_url": "http://freemusicarchive.org/music/SONGO_21/SONGO_21_-_Studio_sessions_2003/05_-_De_Cuba",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "track_duration": "03:53"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "11_459",
+      "selection_id": "Chart_459",
+      "wav_sha256_published": "07e86bfa1a67410c56601aa47ed33f81b9323df47ae0fba846febb2b38491e24",
+      "wav_size_published": 23335982,
+      "title": "Beach Wedding Dance",
+      "artist": "Rolemusic",
+      "album": "The Pirate And The Dancer",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Rolemusic/The_Pirate_And_The_Dancer/07_rolemusic_-_beach_wedding_dance/",
+      "status": "license_conflict",
+      "fma_matches": [
+        {
+          "track_id": "89326",
+          "track_title": "Beach Wedding Dance",
+          "artist_name": "Rolemusic",
+          "album_title": "The Pirate And The Dancer",
+          "track_url": "http://freemusicarchive.org/music/Rolemusic/The_Pirate_And_The_Dancer/07_rolemusic_-_beach_wedding_dance",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "track_duration": "04:24"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": false
+    },
+    {
+      "song_id": "11_505",
+      "selection_id": "Chart_505",
+      "wav_sha256_published": "15ce8d22741474e623504371370255adaf6d79cb291e82d2638803150218dcdb",
+      "wav_size_published": 46204992,
+      "title": "Volksing Ferretismico",
+      "artist": "Goto80 and the Uwe Schenk Band",
+      "album": "The Ferret Show",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Goto80_and_the_Uwe_Schenk_Band/The_Ferret_Show/05_Volksing_Ferretismico/",
+      "status": "exact_recording_license_unconfirmed",
+      "fma_matches": [
+        {
+          "track_id": "73657",
+          "track_title": "Volksing Ferretismico",
+          "artist_name": "Goto80 and the Uwe Schenk Band",
+          "album_title": "The Ferret Show",
+          "track_url": "http://freemusicarchive.org/music/Goto80_and_the_Uwe_Schenk_Band/The_Ferret_Show/05_Volksing_Ferretismico",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+          "track_duration": "04:21"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "11_528",
+      "selection_id": "Chart_528",
+      "wav_sha256_published": "01feeccb3ea9008ff680e34420cebdea2c0019b840aa52868017e89275250938",
+      "wav_size_published": 43042240,
+      "title": "Watch Your Dubstep Version 2",
+      "artist": "Decktonic",
+      "album": "Stars",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Decktonic/Stars/Decktonic_-_Stars_-_06_Watch_Your_Dubstep_Version_2/",
+      "status": "license_conflict",
+      "fma_matches": [
+        {
+          "track_id": "72072",
+          "track_title": "Watch Your Dubstep Version 2",
+          "artist_name": "Decktonic",
+          "album_title": "Stars",
+          "track_url": "http://freemusicarchive.org/music/Decktonic/Stars/Decktonic_-_Stars_-_06_Watch_Your_Dubstep_Version_2",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "track_duration": "04:04"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "11_648",
+      "selection_id": "Chart_648",
+      "wav_sha256_published": "19697e74436f696e532ea1789c67224245d4b18d4ce76866653717a7dfc66e89",
+      "wav_size_published": 47638098,
+      "title": "Five Nine Seven Eight",
+      "artist": "Virt",
+      "album": "FM FUNK MADDNESS!!",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc-sa/3.0/us/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/Virt/FM_FUNK_MADDNESS/07_Five_Nine_Seven_Eight/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "43491",
+          "track_title": "Five Nine Seven Eight",
+          "artist_name": "Virt",
+          "album_title": "FM FUNK MADDNESS!!",
+          "track_url": "http://freemusicarchive.org/music/Virt/FM_FUNK_MADDNESS/07_Five_Nine_Seven_Eight",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/us/",
+          "track_duration": "04:30"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "11_693",
+      "selection_id": "Chart_693",
+      "wav_sha256_published": "f3ba7caf918e0fcfd3481c425ba80536680c28b15cb1c6e4160d42c04467b392",
+      "wav_size_published": 28791508,
+      "title": "The Third Man Theme (Live @ KEXP)",
+      "artist": "Rat City Brass",
+      "album": "Rat City Brass - Live @ KEXP 3/26/2010",
+      "license_urls_in_header": [],
+      "fma_track_url": "https://freemusicarchive.org/music/Rat_City_Brass/Rat_City_Brass_-_Live__KEXP_3262010/TheThirdManTheme/",
+      "status": "exact_recording_license_unconfirmed",
+      "fma_matches": [
+        {
+          "track_id": "28849",
+          "track_title": "The Third Man Theme (Live @ KEXP)",
+          "artist_name": "Rat City Brass",
+          "album_title": "Rat City Brass - Live @ KEXP 3/26/2010",
+          "track_url": "http://freemusicarchive.org/music/Rat_City_Brass/Rat_City_Brass_-_Live__KEXP_3262010/TheThirdManTheme",
+          "license_url": "http://freemusicarchive.org/FMA_License",
+          "track_duration": "02:30"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "11_748",
+      "selection_id": "Chart_748",
+      "wav_sha256_published": "4a6e2b4f5bd940db9df33e6ee2f15b8cf436c394bf6ac642ee984f72eb217be4",
+      "wav_size_published": 47379872,
+      "title": "New Town Klezmer",
+      "artist": "The Underscore Orkestra",
+      "album": "Tales from the Road...",
+      "license_urls_in_header": [],
+      "fma_track_url": "https://freemusicarchive.org/music/The_Underscore_Orkestra/Tales_from_the_Road_1855/14_-_New_Town_Klezmer/",
+      "status": "exact_url_and_credit_archive_license_only",
+      "fma_matches": [
+        {
+          "track_id": "112364",
+          "track_title": "New Town Klezmer",
+          "artist_name": "The Underscore Orkestra",
+          "album_title": "Tales from the Road...",
+          "track_url": "http://freemusicarchive.org/music/The_Underscore_Orkestra/Tales_from_the_Road_1855/14_-_New_Town_Klezmer",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "track_duration": "04:28"
+        }
+      ],
+      "deam_title_artist_overlap": false,
+      "deam_artist_overlap": true
+    },
+    {
+      "song_id": "11_801",
+      "selection_id": "Chart_801",
+      "wav_sha256_published": "139ba582874f71b62393be4ed626b212e2beb88e01ec5ba88e2566b8ab584c66",
+      "wav_size_published": 38251572,
+      "title": "Late as Usual",
+      "artist": "The Freak Fandango Orchestra",
+      "album": "Tales Of A Dead Fish",
+      "license_urls_in_header": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "fma_track_url": "https://freemusicarchive.org/music/The_Freak_Fandango_Orchestra/Tales_Of_A_Dead_Fish/Late_as_Usual_1052/",
+      "status": "header_and_fma_agree",
+      "fma_matches": [
+        {
+          "track_id": "56189",
+          "track_title": "Late as Usual",
+          "artist_name": "The Freak Fandango Orchestra",
+          "album_title": "Tales Of A Dead Fish",
+          "track_url": "http://freemusicarchive.org/music/The_Freak_Fandango_Orchestra/Tales_Of_A_Dead_Fish/Late_as_Usual_1052",
+          "license_url": "http://creativecommons.org/licenses/by-nc/4.0/",
+          "track_duration": "03:36"
+        }
+      ],
+      "deam_title_artist_overlap": true,
+      "deam_artist_overlap": true
+    }
+  ],
+  "priority_wav_integrity": [
+    {
+      "song_id": "00_883",
+      "sha256": "5b7d4239c8d25e43e37d2c4f5baed849f52aa9eae2816b2966cdb9aebaa33600",
+      "bytes": 36108826,
+      "decode": "ok",
+      "audio": {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "44100",
+        "channels": 2,
+        "duration": "204.695510"
+      }
+    },
+    {
+      "song_id": "10_130",
+      "sha256": "0a9463c21edd89c374eda4b2e81fd428904610eccaafc681ce89fd0c270c826d",
+      "bytes": 19617104,
+      "decode": "ok",
+      "audio": {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "48000",
+        "channels": 2,
+        "duration": "102.169521"
+      }
+    },
+    {
+      "song_id": "10_942",
+      "sha256": "547b5c927c653ff3fcad310a95a6ccf35bf943cef842db2e94967573ee085291",
+      "bytes": 5783572,
+      "decode": "ok",
+      "audio": {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "44100",
+        "channels": 2,
+        "duration": "32.783673"
+      }
+    }
+  ]
+}
