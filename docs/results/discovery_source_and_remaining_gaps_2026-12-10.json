@@ -1,0 +1,1674 @@
+{
+  "source": {
+    "url": "https://github.com/KamDaXay/vietnam-music-data/blob/main/Data%20(1).csv",
+    "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+    "license": "Not established; no raw source redistribution or new values imported",
+    "method": "Exact Spotify ID join, compare stored valence; exact title and artist normalization for candidate discovery only"
+  },
+  "stats": {
+    "sourceRows": 2456,
+    "uniqueIds": 2055,
+    "malformed": 0,
+    "linked": 152,
+    "consistentValence": 152,
+    "conflictValence": 0,
+    "missingId": 0,
+    "titleArtistExact": 152,
+    "missingValenceNameCandidates": 53,
+    "consistentValenceExact": 150,
+    "consistentValenceRounded": 2,
+    "missingValenceMappedIdCandidates": 23,
+    "missingValenceUnmappedTitleArtistCandidates": 30,
+    "missingValenceMultipleCandidateIds": 19,
+    "mappedIdCandidateIds": [
+      "S103",
+      "S104",
+      "S108",
+      "S117",
+      "S120",
+      "S139",
+      "S149",
+      "S202",
+      "S204",
+      "S208",
+      "S213",
+      "S214",
+      "S220",
+      "S227",
+      "S231",
+      "S233",
+      "S238",
+      "S241",
+      "S243",
+      "S250",
+      "S251",
+      "S257",
+      "S265"
+    ]
+  },
+  "rows": [
+    {
+      "id": "S001",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "1w3eUC89GPspKpi62tPwjt",
+        "2LykruN1mQlg9nuUaE7dvQ"
+      ]
+    },
+    {
+      "id": "S002",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "6uxuJ8Fr1AAfSPJUF9N1yr",
+        "7wkX67ruxr3x2GFz6vyIX9"
+      ]
+    },
+    {
+      "id": "S003",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "2NEzxeMKW0mk5pr7tcrvs2"
+      ]
+    },
+    {
+      "id": "S004",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "1Y1GDXcjsnIODQfog5sYdw"
+      ]
+    },
+    {
+      "id": "S008",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "53zusvCJkyGYjEZ6bnLIjh"
+      ]
+    },
+    {
+      "id": "S014",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "5hkAuvgkOrd4KpDOlCNsvW"
+      ]
+    },
+    {
+      "id": "S015",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "5Bti0azlFhMattVY76qFr9",
+        "1ayp8veQBb6NRZepn7ENm6"
+      ]
+    },
+    {
+      "id": "S021",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "25edeHHueINMguqu9emCyV",
+        "22F7P7QnaVspdf5rKveBaS"
+      ]
+    },
+    {
+      "id": "S034",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "7C0r5NQ9MDToiXXZIwRLCD"
+      ]
+    },
+    {
+      "id": "S101",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "4pWF7uyalOeveT6oansXmy",
+        "6dndvU2xjHp22MwnbH8Wsy"
+      ]
+    },
+    {
+      "id": "S103",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "7oX6qKTnKeVG6iT0qG1i29"
+      ]
+    },
+    {
+      "id": "S104",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "2IRMoSVwaDxBw0huQabuKY"
+      ]
+    },
+    {
+      "id": "S106",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "6QqLjFssCtiZWKET97Qv3n",
+        "5HbLlcJogki9rRq2KfkGQP"
+      ]
+    },
+    {
+      "id": "S108",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "2bxZcLEdwoyzrlm39Uqtmd"
+      ]
+    },
+    {
+      "id": "S117",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "1adL8rn0WJhN7VTf7vtneq",
+        "5wOpabdhyumRX782o8J4rS",
+        "58ll2hFYb7bcdEN6YHbODP"
+      ]
+    },
+    {
+      "id": "S118",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "0VBv6oyMgeEBOIysaSV9aE"
+      ]
+    },
+    {
+      "id": "S120",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "6qtrL9Np30qyQpy1Od4AmG"
+      ]
+    },
+    {
+      "id": "S139",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "5vODf231esazyTFBRN6Tdc"
+      ]
+    },
+    {
+      "id": "S143",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "02Jf3KszL1FB1kG6CILEWE"
+      ]
+    },
+    {
+      "id": "S149",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "1ZrADntHAYV84R2y1Op3Eg"
+      ]
+    },
+    {
+      "id": "S202",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "3b34161QoxLwsqhWSPy9i5"
+      ]
+    },
+    {
+      "id": "S204",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "1MiJk3dXC5jzhvLFP0dUM7"
+      ]
+    },
+    {
+      "id": "S207",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "50cmxP6KlnQA9IG3q5ckKD",
+        "2Jaaw8PrdUfPlU6o6tL5dl"
+      ]
+    },
+    {
+      "id": "S208",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "1503Da6qbgNifRnRwIjtZe"
+      ]
+    },
+    {
+      "id": "S213",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "7oBUoEbCDF748UkHnLusUB"
+      ]
+    },
+    {
+      "id": "S214",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "16YX7SfThwFHdSYYWO6VaL"
+      ]
+    },
+    {
+      "id": "S215",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "2OZTkXYCNbZS9TwPRy52Js",
+        "6KuLKUejQQM6P686D0e36l"
+      ]
+    },
+    {
+      "id": "S220",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "2vi7mKwVAYDM4OkiTOn8Ng"
+      ]
+    },
+    {
+      "id": "S221",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "0zCGKGZB5aySnQQSHWRGIT",
+        "54UNNgtE3zzERwTuWSQLqd"
+      ]
+    },
+    {
+      "id": "S222",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "6jcLKVmEKAQIXIVHJZ8vzS"
+      ]
+    },
+    {
+      "id": "S223",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "17iGUekw5nFt5mIRJcUm3R",
+        "1J3SmWwlYAG68LGKr86MVH"
+      ]
+    },
+    {
+      "id": "S224",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "5fFLotKS1286huYIMQHqz7",
+        "4vfhartd7HDWGJbdVIycEu"
+      ]
+    },
+    {
+      "id": "S225",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "6aaNsCMWPBaUuJE1grH6Po",
+        "2z9iLlNBt1aLZUCFgXby97"
+      ]
+    },
+    {
+      "id": "S227",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "6HGOxrNik4iPurqStawTFQ"
+      ]
+    },
+    {
+      "id": "S229",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "4XvupevGa7MNCj51XpAJO9",
+        "2g9jxHI2KqSS1MRwS7e95x"
+      ]
+    },
+    {
+      "id": "S231",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "0Cy7uOfTjJrmHkNEPBBZxf"
+      ]
+    },
+    {
+      "id": "S232",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "1ZgiJ8fiSEwd07OpB9ZuRz"
+      ]
+    },
+    {
+      "id": "S233",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "1jtrGtWxnZUeKtSN4Xxh1e"
+      ]
+    },
+    {
+      "id": "S238",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "45Mswno1F7FoZkcmQkp7fi"
+      ]
+    },
+    {
+      "id": "S239",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "3un8UkiPHJjlsrTHQnisXH"
+      ]
+    },
+    {
+      "id": "S240",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "25h0TqC9H3BcMA7KjK5nHK"
+      ]
+    },
+    {
+      "id": "S241",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "7bFFUPBiF15n8m8RziqS4o"
+      ]
+    },
+    {
+      "id": "S243",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "5U30iZBlmxkpHqzb1OSnBS"
+      ]
+    },
+    {
+      "id": "S244",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "3zzyygDizZyE08d1yT9sXd",
+        "4S0uLMXRoAjFfIJOW7A8aW"
+      ]
+    },
+    {
+      "id": "S250",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "3um9XWTQKYoNUgwkywCRJ8"
+      ]
+    },
+    {
+      "id": "S251",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "04bm7NsIhRfTlLGDoKMEw8"
+      ]
+    },
+    {
+      "id": "S257",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "4tjWbnuqRtd1VIdPqiSSkn"
+      ]
+    },
+    {
+      "id": "S258",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "4zFgUpC8z88A9aEo7dnRPN",
+        "5zH2inEP6THOY8tomr3DdZ"
+      ]
+    },
+    {
+      "id": "S260",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "1gIaX9HEGZsWSd5HDJatSr",
+        "6jS9KdVErfIauI0XXX64sw"
+      ]
+    },
+    {
+      "id": "S261",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "3clfEGdaeSmWM6pDekmZ2G",
+        "3YYZiqz0IqEm9FnbOfPwxj"
+      ]
+    },
+    {
+      "id": "S265",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "2PspjfdPnw78FIkUypoluk"
+      ]
+    },
+    {
+      "id": "S266",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "5YW0J0Rg3VpeHP6rn1iVDv",
+        "1f1GoXHCqK9mCnVXMMRyrm",
+        "4awSuSjyloOc06OyytIgJ7"
+      ]
+    },
+    {
+      "id": "S267",
+      "status": "TITLE_ARTIST_CANDIDATE_NOT_VERIFIED",
+      "candidates": [
+        "1rJyVbXb3njXbN3lokllKf"
+      ]
+    },
+    {
+      "id": "S309",
+      "status": "VALENCE_MATCH",
+      "spotify": "0kHgteR4TV4LO80wrasDSR",
+      "stored": 0.356,
+      "identityExact": true
+    },
+    {
+      "id": "S310",
+      "status": "VALENCE_MATCH",
+      "spotify": "6KgZf5gZgF1KLNxq1qZgHP",
+      "stored": 0.791,
+      "identityExact": true
+    },
+    {
+      "id": "S311",
+      "status": "VALENCE_MATCH",
+      "spotify": "4acXEYw7ayyJnm9GXDrqiL",
+      "stored": 0.451,
+      "identityExact": true
+    },
+    {
+      "id": "S312",
+      "status": "VALENCE_MATCH",
+      "spotify": "1o6cYDMHvKOfizi4d9Lqxr",
+      "stored": 0.442,
+      "identityExact": true
+    },
+    {
+      "id": "S313",
+      "status": "VALENCE_MATCH",
+      "spotify": "5J3m0taZ0W1E9HTE0MwcSv",
+      "stored": 0.224,
+      "identityExact": true
+    },
+    {
+      "id": "S314",
+      "status": "VALENCE_MATCH",
+      "spotify": "3YctJXK6kznnWl68TnYobN",
+      "stored": 0.338,
+      "identityExact": true
+    },
+    {
+      "id": "S315",
+      "status": "VALENCE_MATCH",
+      "spotify": "6VXVYATpQXEIoZ97NnWCmn",
+      "stored": 0.524,
+      "identityExact": true
+    },
+    {
+      "id": "S316",
+      "status": "VALENCE_MATCH",
+      "spotify": "4CUvVaAYuXtvYURLFz7EIL",
+      "stored": 0.453,
+      "identityExact": true
+    },
+    {
+      "id": "S317",
+      "status": "VALENCE_MATCH",
+      "spotify": "2doGmsaPLdot51o80juiYU",
+      "stored": 0.556,
+      "identityExact": true
+    },
+    {
+      "id": "S318",
+      "status": "VALENCE_MATCH",
+      "spotify": "08ULi904W2Po6pVj8nN7KC",
+      "stored": 0.644,
+      "identityExact": true
+    },
+    {
+      "id": "S319",
+      "status": "VALENCE_MATCH",
+      "spotify": "3CyGK8BeJ5iCunpzvHyINs",
+      "stored": 0.234,
+      "identityExact": true
+    },
+    {
+      "id": "S320",
+      "status": "VALENCE_MATCH",
+      "spotify": "7wj9sGlHGTMQ28liyi48hz",
+      "stored": 0.348,
+      "identityExact": true
+    },
+    {
+      "id": "S321",
+      "status": "VALENCE_MATCH",
+      "spotify": "0gzpqwLf1jhNjnSJEyweAX",
+      "stored": 0.481,
+      "identityExact": true
+    },
+    {
+      "id": "S322",
+      "status": "VALENCE_MATCH",
+      "spotify": "28bxbqNcAuNxYDZYet6eZ7",
+      "stored": 0.358,
+      "identityExact": true
+    },
+    {
+      "id": "S323",
+      "status": "VALENCE_MATCH",
+      "spotify": "3ukrFH17Zl6iEZ2QJ1Zwiy",
+      "stored": 0.361,
+      "identityExact": true
+    },
+    {
+      "id": "S324",
+      "status": "VALENCE_MATCH",
+      "spotify": "0SLhB9JLM4Ksz1XdwK3aQD",
+      "stored": 0.365,
+      "identityExact": true
+    },
+    {
+      "id": "S325",
+      "status": "VALENCE_MATCH",
+      "spotify": "5ECHJ1llWBNYLVCYrllD3x",
+      "stored": 0.617,
+      "identityExact": true
+    },
+    {
+      "id": "S326",
+      "status": "VALENCE_MATCH",
+      "spotify": "4jWmhzf53Q0ZvZMuGdiR9x",
+      "stored": 0.379,
+      "identityExact": true
+    },
+    {
+      "id": "S327",
+      "status": "VALENCE_MATCH",
+      "spotify": "1xoadYaxtOp9gHDwgmPDuz",
+      "stored": 0.354,
+      "identityExact": true
+    },
+    {
+      "id": "S328",
+      "status": "VALENCE_MATCH",
+      "spotify": "7jLSThU5Kg1RWt19Leiaxm",
+      "stored": 0.502,
+      "identityExact": true
+    },
+    {
+      "id": "S329",
+      "status": "VALENCE_MATCH",
+      "spotify": "5iZHnufFUgATzrpGgH1K0W",
+      "stored": 0.268,
+      "identityExact": true
+    },
+    {
+      "id": "S330",
+      "status": "VALENCE_MATCH",
+      "spotify": "255vSRpVq5YYKBJiem1BVx",
+      "stored": 0.484,
+      "identityExact": true
+    },
+    {
+      "id": "S331",
+      "status": "VALENCE_MATCH",
+      "spotify": "27Z9T0mSWHYWSj9SNOGvyt",
+      "stored": 0.574,
+      "identityExact": true
+    },
+    {
+      "id": "S332",
+      "status": "VALENCE_MATCH",
+      "spotify": "3a2Oftcs10wtzw6AmxuTMU",
+      "stored": 0.221,
+      "identityExact": true
+    },
+    {
+      "id": "S333",
+      "status": "VALENCE_MATCH",
+      "spotify": "1EmMFSLRVkOszCa4ul9z0F",
+      "stored": 0.469,
+      "identityExact": true
+    },
+    {
+      "id": "S334",
+      "status": "VALENCE_MATCH",
+      "spotify": "7kpNUrBDYDoX6QKGzrBD1R",
+      "stored": 0.718,
+      "identityExact": true
+    },
+    {
+      "id": "S335",
+      "status": "VALENCE_MATCH",
+      "spotify": "5T6j0rfpCDBzAxC8Fpd0N7",
+      "stored": 0.907,
+      "identityExact": true
+    },
+    {
+      "id": "S336",
+      "status": "VALENCE_MATCH",
+      "spotify": "76dD9BdSOzsRJSGGBjOcUf",
+      "stored": 0.533,
+      "identityExact": true
+    },
+    {
+      "id": "S337",
+      "status": "VALENCE_MATCH",
+      "spotify": "4AgFXIVT7hVhBZ5DEOaLu3",
+      "stored": 0.693,
+      "identityExact": true
+    },
+    {
+      "id": "S338",
+      "status": "VALENCE_MATCH",
+      "spotify": "62SFLTN7txImu8pQwBMP6A",
+      "stored": 0.619,
+      "identityExact": true
+    },
+    {
+      "id": "S339",
+      "status": "VALENCE_MATCH",
+      "spotify": "3QD2NfLEIvMRbzv2uTu4B7",
+      "stored": 0.343,
+      "identityExact": true
+    },
+    {
+      "id": "S340",
+      "status": "VALENCE_MATCH",
+      "spotify": "5uyNAX6MazVAjBjVeOsTvp",
+      "stored": 0.479,
+      "identityExact": true
+    },
+    {
+      "id": "S341",
+      "status": "VALENCE_MATCH",
+      "spotify": "0vkExWiBJSrfWnlMC7x48b",
+      "stored": 0.27,
+      "identityExact": true
+    },
+    {
+      "id": "S342",
+      "status": "VALENCE_MATCH",
+      "spotify": "2WOpp4vm16unl0N3i3BNNv",
+      "stored": 0.701,
+      "identityExact": true
+    },
+    {
+      "id": "S343",
+      "status": "VALENCE_MATCH",
+      "spotify": "3hqOrxH5qPlvrApcb7Ac8c",
+      "stored": 0.204,
+      "identityExact": true
+    },
+    {
+      "id": "S344",
+      "status": "VALENCE_MATCH",
+      "spotify": "5qbjUmVV1yOOjcMOInNPYD",
+      "stored": 0.626,
+      "identityExact": true
+    },
+    {
+      "id": "S345",
+      "status": "VALENCE_MATCH",
+      "spotify": "45PPoUgqs3JrhkZGEzSUHT",
+      "stored": 0.46,
+      "identityExact": true
+    },
+    {
+      "id": "S346",
+      "status": "VALENCE_MATCH",
+      "spotify": "7h2zqUH4bYyknNUxsYnS5V",
+      "stored": 0.321,
+      "identityExact": true
+    },
+    {
+      "id": "S347",
+      "status": "VALENCE_MATCH",
+      "spotify": "1Vla7vXcM0zimotYpresDT",
+      "stored": 0.189,
+      "identityExact": true
+    },
+    {
+      "id": "S348",
+      "status": "VALENCE_MATCH",
+      "spotify": "5Msoarj5hk9LguTtiIyqug",
+      "stored": 0.356,
+      "identityExact": true
+    },
+    {
+      "id": "S349",
+      "status": "VALENCE_MATCH",
+      "spotify": "05X3a0YGmS1rbH50aL8lGF",
+      "stored": 0.241,
+      "identityExact": true
+    },
+    {
+      "id": "S350",
+      "status": "VALENCE_MATCH",
+      "spotify": "4Iz5EWPCAT8jYNk4IpLoll",
+      "stored": 0.503,
+      "identityExact": true
+    },
+    {
+      "id": "S351",
+      "status": "VALENCE_MATCH",
+      "spotify": "3rx7g2qRxKscgtQUiKwQvN",
+      "stored": 0.617,
+      "identityExact": true
+    },
+    {
+      "id": "S352",
+      "status": "VALENCE_MATCH",
+      "spotify": "1yo967mk7CpjvruNxBecOY",
+      "stored": 0.796,
+      "identityExact": true
+    },
+    {
+      "id": "S353",
+      "status": "VALENCE_MATCH",
+      "spotify": "1izPmgSW7FV6XFdEOiTvOY",
+      "stored": 0.387,
+      "identityExact": true
+    },
+    {
+      "id": "S354",
+      "status": "VALENCE_MATCH",
+      "spotify": "6A1IbMKwjvXibcrU1sdqKH",
+      "stored": 0.289,
+      "identityExact": true
+    },
+    {
+      "id": "S355",
+      "status": "VALENCE_MATCH",
+      "spotify": "3g0Dwgd36QRmPecFIoubg4",
+      "stored": 0.241,
+      "identityExact": true
+    },
+    {
+      "id": "S356",
+      "status": "VALENCE_MATCH",
+      "spotify": "1wvLeW8THXNent0N2sGSgF",
+      "stored": 0.678,
+      "identityExact": true
+    },
+    {
+      "id": "S357",
+      "status": "VALENCE_MATCH",
+      "spotify": "0wwfocY1CfXcKfMcWSoGXc",
+      "stored": 0.114,
+      "identityExact": true
+    },
+    {
+      "id": "S358",
+      "status": "VALENCE_MATCH",
+      "spotify": "7eDrdQ7PK9Xm1CZCKWsgmH",
+      "stored": 0.324,
+      "identityExact": true
+    },
+    {
+      "id": "S359",
+      "status": "VALENCE_MATCH",
+      "spotify": "5cvW3PYJeQjRTnj9vHP5Va",
+      "stored": 0.664,
+      "identityExact": true
+    },
+    {
+      "id": "S360",
+      "status": "VALENCE_MATCH",
+      "spotify": "5nD5PVXUkIpv0WcwfNFrgS",
+      "stored": 0.466,
+      "identityExact": true
+    },
+    {
+      "id": "S361",
+      "status": "VALENCE_MATCH",
+      "spotify": "4I2ne5vm5LJmrXAfqgjAG4",
+      "stored": 0.689,
+      "identityExact": true
+    },
+    {
+      "id": "S362",
+      "status": "VALENCE_MATCH",
+      "spotify": "1K3CXUYKhLYN7koLW5WQjX",
+      "stored": 0.172,
+      "identityExact": true
+    },
+    {
+      "id": "S363",
+      "status": "VALENCE_MATCH",
+      "spotify": "4h3K653rm69JYWpO4du2BJ",
+      "stored": 0.34,
+      "identityExact": true
+    },
+    {
+      "id": "S364",
+      "status": "VALENCE_MATCH",
+      "spotify": "4N99EuIjwSSFFFMDfTeOLU",
+      "stored": 0.571,
+      "identityExact": true
+    },
+    {
+      "id": "S365",
+      "status": "VALENCE_MATCH",
+      "spotify": "1fh5Sf3fFESFOS8D82RQiI",
+      "stored": 0.374,
+      "identityExact": true
+    },
+    {
+      "id": "S366",
+      "status": "MATCH_AFTER_3_DECIMAL_ROUNDING",
+      "spotify": "3wn8HJNjkY4wzTBy35ZvQ6",
+      "stored": 0.086,
+      "identityExact": true,
+      "note": "Source precision rounds to stored three-decimal value; not a substantive conflict."
+    },
+    {
+      "id": "S367",
+      "status": "VALENCE_MATCH",
+      "spotify": "37od1g713ZvI32VA2diR9L",
+      "stored": 0.546,
+      "identityExact": true
+    },
+    {
+      "id": "S368",
+      "status": "VALENCE_MATCH",
+      "spotify": "23SUnSd024ACX7u1AUXsGc",
+      "stored": 0.284,
+      "identityExact": true
+    },
+    {
+      "id": "S369",
+      "status": "VALENCE_MATCH",
+      "spotify": "2ZJTmYNOA8k21yUtLXJG57",
+      "stored": 0.756,
+      "identityExact": true
+    },
+    {
+      "id": "S370",
+      "status": "VALENCE_MATCH",
+      "spotify": "70hEVaGwwat644nPWkhKNW",
+      "stored": 0.622,
+      "identityExact": true
+    },
+    {
+      "id": "S371",
+      "status": "VALENCE_MATCH",
+      "spotify": "5YiqPAVbiFUj1G1qvbXo0X",
+      "stored": 0.348,
+      "identityExact": true
+    },
+    {
+      "id": "S372",
+      "status": "VALENCE_MATCH",
+      "spotify": "3dvkpe9FEekxxgaQtxOHQI",
+      "stored": 0.697,
+      "identityExact": true
+    },
+    {
+      "id": "S373",
+      "status": "VALENCE_MATCH",
+      "spotify": "2zRzmGerfTxc2epZHgaTdh",
+      "stored": 0.595,
+      "identityExact": true
+    },
+    {
+      "id": "S374",
+      "status": "VALENCE_MATCH",
+      "spotify": "1dUmmBh2nw8XzEI3au0uFs",
+      "stored": 0.382,
+      "identityExact": true
+    },
+    {
+      "id": "S375",
+      "status": "VALENCE_MATCH",
+      "spotify": "2o4dDfLK6NVI7TjBm5VoMv",
+      "stored": 0.692,
+      "identityExact": true
+    },
+    {
+      "id": "S376",
+      "status": "VALENCE_MATCH",
+      "spotify": "2a5hng9yXtbjtTVVm9UviC",
+      "stored": 0.191,
+      "identityExact": true
+    },
+    {
+      "id": "S377",
+      "status": "VALENCE_MATCH",
+      "spotify": "71Q8QWLpvwvfQ6zM5BdCnm",
+      "stored": 0.475,
+      "identityExact": true
+    },
+    {
+      "id": "S378",
+      "status": "VALENCE_MATCH",
+      "spotify": "4NjYMfjV1bonlQxQFUjE4Y",
+      "stored": 0.365,
+      "identityExact": true
+    },
+    {
+      "id": "S379",
+      "status": "VALENCE_MATCH",
+      "spotify": "6Wi18yv3aoO0ZF4uulguof",
+      "stored": 0.641,
+      "identityExact": true
+    },
+    {
+      "id": "S380",
+      "status": "VALENCE_MATCH",
+      "spotify": "64qXPpH0c7GkJOQcUj79Ia",
+      "stored": 0.519,
+      "identityExact": true
+    },
+    {
+      "id": "S381",
+      "status": "VALENCE_MATCH",
+      "spotify": "4rPrBNnDgdZpS5gosHv0yr",
+      "stored": 0.536,
+      "identityExact": true
+    },
+    {
+      "id": "S382",
+      "status": "VALENCE_MATCH",
+      "spotify": "27F22WcGDyl4Z2KylVJkXL",
+      "stored": 0.174,
+      "identityExact": true
+    },
+    {
+      "id": "S383",
+      "status": "VALENCE_MATCH",
+      "spotify": "0AJi38NumMDXqo8pRw6zdh",
+      "stored": 0.139,
+      "identityExact": true
+    },
+    {
+      "id": "S384",
+      "status": "VALENCE_MATCH",
+      "spotify": "73fFRs03s0gtjggfMW213L",
+      "stored": 0.656,
+      "identityExact": true
+    },
+    {
+      "id": "S385",
+      "status": "VALENCE_MATCH",
+      "spotify": "2YkWEClnZUYazZxq6GQ8OT",
+      "stored": 0.696,
+      "identityExact": true
+    },
+    {
+      "id": "S386",
+      "status": "VALENCE_MATCH",
+      "spotify": "3Sg9sJ1VxG91hvcRFrVuH7",
+      "stored": 0.299,
+      "identityExact": true
+    },
+    {
+      "id": "S387",
+      "status": "VALENCE_MATCH",
+      "spotify": "0B1ZnYwYefkNhZeE8ZQpv5",
+      "stored": 0.143,
+      "identityExact": true
+    },
+    {
+      "id": "S388",
+      "status": "VALENCE_MATCH",
+      "spotify": "6qyK9SquQSHvNzrGHEUYNV",
+      "stored": 0.147,
+      "identityExact": true
+    },
+    {
+      "id": "S389",
+      "status": "VALENCE_MATCH",
+      "spotify": "7lZ07tAiDnmUE7cKw0jfSZ",
+      "stored": 0.813,
+      "identityExact": true
+    },
+    {
+      "id": "S390",
+      "status": "VALENCE_MATCH",
+      "spotify": "3LGNVNZeEIUwdzDvnUO73V",
+      "stored": 0.157,
+      "identityExact": true
+    },
+    {
+      "id": "S391",
+      "status": "VALENCE_MATCH",
+      "spotify": "0Bk064jKjWtfdOD8UkcImR",
+      "stored": 0.329,
+      "identityExact": true
+    },
+    {
+      "id": "S392",
+      "status": "VALENCE_MATCH",
+      "spotify": "5CrMjhv8QSfw8uCmq94B5Z",
+      "stored": 0.454,
+      "identityExact": true
+    },
+    {
+      "id": "S393",
+      "status": "VALENCE_MATCH",
+      "spotify": "6Zg0jDwwyywj8nFz8FJoRS",
+      "stored": 0.944,
+      "identityExact": true
+    },
+    {
+      "id": "S394",
+      "status": "VALENCE_MATCH",
+      "spotify": "7wHBNIBO353lf9aVvmUydT",
+      "stored": 0.288,
+      "identityExact": true
+    },
+    {
+      "id": "S395",
+      "status": "VALENCE_MATCH",
+      "spotify": "696w9BHmEY62myVCSDyrYW",
+      "stored": 0.5,
+      "identityExact": true
+    },
+    {
+      "id": "S396",
+      "status": "VALENCE_MATCH",
+      "spotify": "3OYUB0HqRozD99o4ogp2TT",
+      "stored": 0.342,
+      "identityExact": true
+    },
+    {
+      "id": "S397",
+      "status": "VALENCE_MATCH",
+      "spotify": "5aUZ7HIZwjVoBnnAYjT7tU",
+      "stored": 0.4,
+      "identityExact": true
+    },
+    {
+      "id": "S398",
+      "status": "VALENCE_MATCH",
+      "spotify": "6GYRuxkUdaDQdQd7WzXlLU",
+      "stored": 0.439,
+      "identityExact": true
+    },
+    {
+      "id": "S399",
+      "status": "VALENCE_MATCH",
+      "spotify": "3sFETpYTA3yFROBSzDvSLq",
+      "stored": 0.781,
+      "identityExact": true
+    },
+    {
+      "id": "S400",
+      "status": "VALENCE_MATCH",
+      "spotify": "71eMu1Oir9Hv2UUnj3lpO2",
+      "stored": 0.557,
+      "identityExact": true
+    },
+    {
+      "id": "S401",
+      "status": "VALENCE_MATCH",
+      "spotify": "5UuB5YlnUR9s5KMeVi37Ml",
+      "stored": 0.891,
+      "identityExact": true
+    },
+    {
+      "id": "S402",
+      "status": "VALENCE_MATCH",
+      "spotify": "1MUepQJGcoLNVsg3I0KqBg",
+      "stored": 0.367,
+      "identityExact": true
+    },
+    {
+      "id": "S403",
+      "status": "VALENCE_MATCH",
+      "spotify": "4qJSUFwZFouto5VZUlln75",
+      "stored": 0.609,
+      "identityExact": true
+    },
+    {
+      "id": "S404",
+      "status": "VALENCE_MATCH",
+      "spotify": "5BTzf3doGTigDIYUFtbkI9",
+      "stored": 0.179,
+      "identityExact": true
+    },
+    {
+      "id": "S405",
+      "status": "VALENCE_MATCH",
+      "spotify": "08GUMwJRpisuxHGyRzoSuu",
+      "stored": 0.38,
+      "identityExact": true
+    },
+    {
+      "id": "S606",
+      "status": "VALENCE_MATCH",
+      "spotify": "7td8DTWoGC9u9db37mGHX6",
+      "stored": 0.547,
+      "identityExact": true
+    },
+    {
+      "id": "S607",
+      "status": "VALENCE_MATCH",
+      "spotify": "486dVHo58R4EhBQjcYF2NX",
+      "stored": 0.288,
+      "identityExact": true
+    },
+    {
+      "id": "S608",
+      "status": "VALENCE_MATCH",
+      "spotify": "4X2vrRE8Pi5hBMbWRjofAU",
+      "stored": 0.554,
+      "identityExact": true
+    },
+    {
+      "id": "S609",
+      "status": "VALENCE_MATCH",
+      "spotify": "1RGA13K66cABN7nYek6WNk",
+      "stored": 0.566,
+      "identityExact": true
+    },
+    {
+      "id": "S610",
+      "status": "VALENCE_MATCH",
+      "spotify": "0Qs29ApstkrU5T8S5Hxazw",
+      "stored": 0.454,
+      "identityExact": true
+    },
+    {
+      "id": "S611",
+      "status": "VALENCE_MATCH",
+      "spotify": "2QUU1AtY5fndKDNbr17EFk",
+      "stored": 0.321,
+      "identityExact": true
+    },
+    {
+      "id": "S612",
+      "status": "VALENCE_MATCH",
+      "spotify": "769IjpjHNrN36SPvj2ZBKu",
+      "stored": 0.28,
+      "identityExact": true
+    },
+    {
+      "id": "S613",
+      "status": "VALENCE_MATCH",
+      "spotify": "4W2poMwGzKQHtpNCthoGhC",
+      "stored": 0.703,
+      "identityExact": true
+    },
+    {
+      "id": "S614",
+      "status": "VALENCE_MATCH",
+      "spotify": "3440g8awr2l0E5Yy2X5Epk",
+      "stored": 0.552,
+      "identityExact": true
+    },
+    {
+      "id": "S615",
+      "status": "VALENCE_MATCH",
+      "spotify": "6iXGivPFpsqKmrINhIbPvx",
+      "stored": 0.386,
+      "identityExact": true
+    },
+    {
+      "id": "S616",
+      "status": "VALENCE_MATCH",
+      "spotify": "7j3XQm7RR8T2EzaYtYK4rc",
+      "stored": 0.785,
+      "identityExact": true
+    },
+    {
+      "id": "S617",
+      "status": "VALENCE_MATCH",
+      "spotify": "2UtFCtiSoc30GJ4MUcHDKr",
+      "stored": 0.459,
+      "identityExact": true
+    },
+    {
+      "id": "S618",
+      "status": "VALENCE_MATCH",
+      "spotify": "3fw9v7CztM2mqu1jCtbg9f",
+      "stored": 0.27,
+      "identityExact": true
+    },
+    {
+      "id": "S619",
+      "status": "VALENCE_MATCH",
+      "spotify": "6DyotcCWPqKQT8YWireU6L",
+      "stored": 0.432,
+      "identityExact": true
+    },
+    {
+      "id": "S620",
+      "status": "VALENCE_MATCH",
+      "spotify": "3DLtPObflLQBodZN8qGODT",
+      "stored": 0.759,
+      "identityExact": true
+    },
+    {
+      "id": "S621",
+      "status": "VALENCE_MATCH",
+      "spotify": "2PYDUM2IC01FOTDLQdFxJP",
+      "stored": 0.315,
+      "identityExact": true
+    },
+    {
+      "id": "S622",
+      "status": "VALENCE_MATCH",
+      "spotify": "57FeZINjlat9NLEhYUejmd",
+      "stored": 0.458,
+      "identityExact": true
+    },
+    {
+      "id": "S623",
+      "status": "VALENCE_MATCH",
+      "spotify": "5FFVQGnZuJt9iAYpasTeq4",
+      "stored": 0.59,
+      "identityExact": true
+    },
+    {
+      "id": "S624",
+      "status": "VALENCE_MATCH",
+      "spotify": "6IUEwlNgVnT5CYeBuq6DTH",
+      "stored": 0.634,
+      "identityExact": true
+    },
+    {
+      "id": "S625",
+      "status": "VALENCE_MATCH",
+      "spotify": "5cml547MByVlaVrKU2lJTg",
+      "stored": 0.402,
+      "identityExact": true
+    },
+    {
+      "id": "S626",
+      "status": "VALENCE_MATCH",
+      "spotify": "76KYaCx7UjHwlnrqzcovLZ",
+      "stored": 0.415,
+      "identityExact": true
+    },
+    {
+      "id": "S627",
+      "status": "VALENCE_MATCH",
+      "spotify": "2nFXaYb2fWOoUJXMPb6y4C",
+      "stored": 0.844,
+      "identityExact": true
+    },
+    {
+      "id": "S628",
+      "status": "VALENCE_MATCH",
+      "spotify": "5K2VTtm9skwbbVP54E0I4E",
+      "stored": 0.369,
+      "identityExact": true
+    },
+    {
+      "id": "S629",
+      "status": "VALENCE_MATCH",
+      "spotify": "5HuDnBhNLj5m865LowtgZQ",
+      "stored": 0.502,
+      "identityExact": true
+    },
+    {
+      "id": "S630",
+      "status": "VALENCE_MATCH",
+      "spotify": "3rigEvSPZYJI3rAt9gVdXy",
+      "stored": 0.538,
+      "identityExact": true
+    },
+    {
+      "id": "S631",
+      "status": "VALENCE_MATCH",
+      "spotify": "3nw5vYaH4qVx8joq3qhtNx",
+      "stored": 0.336,
+      "identityExact": true
+    },
+    {
+      "id": "S632",
+      "status": "VALENCE_MATCH",
+      "spotify": "0pQ67Kp2kED4ISy1ieGPEq",
+      "stored": 0.287,
+      "identityExact": true
+    },
+    {
+      "id": "S633",
+      "status": "VALENCE_MATCH",
+      "spotify": "41aMYNen9G7uUbqLfV65cF",
+      "stored": 0.431,
+      "identityExact": true
+    },
+    {
+      "id": "S634",
+      "status": "VALENCE_MATCH",
+      "spotify": "3J3nv18iIrOhca1ZWNeuyW",
+      "stored": 0.484,
+      "identityExact": true
+    },
+    {
+      "id": "S635",
+      "status": "VALENCE_MATCH",
+      "spotify": "4MRXbWH2BzuUZcoabj6HRh",
+      "stored": 0.46,
+      "identityExact": true
+    },
+    {
+      "id": "S636",
+      "status": "VALENCE_MATCH",
+      "spotify": "4Rbnxa7kFSpCHNPJ3uZhtR",
+      "stored": 0.773,
+      "identityExact": true
+    },
+    {
+      "id": "S637",
+      "status": "VALENCE_MATCH",
+      "spotify": "11OxuU5y7ebAJyKaY8dOl0",
+      "stored": 0.159,
+      "identityExact": true
+    },
+    {
+      "id": "S638",
+      "status": "VALENCE_MATCH",
+      "spotify": "3XEspwit4d8gwKKgeopfCv",
+      "stored": 0.157,
+      "identityExact": true
+    },
+    {
+      "id": "S639",
+      "status": "VALENCE_MATCH",
+      "spotify": "5sCATdnR2mWbHgdmIXBFHa",
+      "stored": 0.851,
+      "identityExact": true
+    },
+    {
+      "id": "S640",
+      "status": "VALENCE_MATCH",
+      "spotify": "7hkvAaJNRlnetwv8Se2kDA",
+      "stored": 0.653,
+      "identityExact": true
+    },
+    {
+      "id": "S641",
+      "status": "VALENCE_MATCH",
+      "spotify": "0DtarPcErIh4skfFtxzomo",
+      "stored": 0.488,
+      "identityExact": true
+    },
+    {
+      "id": "S642",
+      "status": "VALENCE_MATCH",
+      "spotify": "3bZGGKrMQLDGg18y2QqKFF",
+      "stored": 0.854,
+      "identityExact": true
+    },
+    {
+      "id": "S643",
+      "status": "VALENCE_MATCH",
+      "spotify": "74dZm72WtQx122nyIFhJAB",
+      "stored": 0.538,
+      "identityExact": true
+    },
+    {
+      "id": "S644",
+      "status": "VALENCE_MATCH",
+      "spotify": "4LDhkOharOhue7nZMFYmCu",
+      "stored": 0.304,
+      "identityExact": true
+    },
+    {
+      "id": "S645",
+      "status": "VALENCE_MATCH",
+      "spotify": "0Rx4GFPy8ISxPhRwkjl64b",
+      "stored": 0.398,
+      "identityExact": true
+    },
+    {
+      "id": "S646",
+      "status": "VALENCE_MATCH",
+      "spotify": "6zrQLaZG0OlT63oUDwFKri",
+      "stored": 0.474,
+      "identityExact": true
+    },
+    {
+      "id": "S647",
+      "status": "VALENCE_MATCH",
+      "spotify": "5uOshbNqgCj1s4srEeQXOe",
+      "stored": 0.351,
+      "identityExact": true
+    },
+    {
+      "id": "S648",
+      "status": "VALENCE_MATCH",
+      "spotify": "1GJ3suxtUVaguVQRemw6Zp",
+      "stored": 0.424,
+      "identityExact": true
+    },
+    {
+      "id": "S649",
+      "status": "VALENCE_MATCH",
+      "spotify": "5B66uVtd4X6Tls9I2VQm4N",
+      "stored": 0.33,
+      "identityExact": true
+    },
+    {
+      "id": "S650",
+      "status": "VALENCE_MATCH",
+      "spotify": "4x8vUZgiQWB25eS2M0we6Q",
+      "stored": 0.529,
+      "identityExact": true
+    },
+    {
+      "id": "S651",
+      "status": "VALENCE_MATCH",
+      "spotify": "6Ov6L8Iy0SMEl9w1TOUvaG",
+      "stored": 0.529,
+      "identityExact": true
+    },
+    {
+      "id": "S652",
+      "status": "VALENCE_MATCH",
+      "spotify": "4RZJObXQzsKQLd25LBjBG8",
+      "stored": 0.776,
+      "identityExact": true
+    },
+    {
+      "id": "S653",
+      "status": "VALENCE_MATCH",
+      "spotify": "1m4BSQjgXAfoR4dBAapAr7",
+      "stored": 0.529,
+      "identityExact": true
+    },
+    {
+      "id": "S654",
+      "status": "VALENCE_MATCH",
+      "spotify": "5gWnqeM0qdEWl2xQXcs1Kb",
+      "stored": 0.191,
+      "identityExact": true
+    },
+    {
+      "id": "S655",
+      "status": "VALENCE_MATCH",
+      "spotify": "3y6kYOBeVg8jtUiBdTR0pD",
+      "stored": 0.375,
+      "identityExact": true
+    },
+    {
+      "id": "S656",
+      "status": "MATCH_AFTER_3_DECIMAL_ROUNDING",
+      "spotify": "07b849p3xuq03EdlAo4CKX",
+      "stored": 0.071,
+      "identityExact": true,
+      "note": "Source precision rounds to stored three-decimal value; not a substantive conflict."
+    },
+    {
+      "id": "S657",
+      "status": "VALENCE_MATCH",
+      "spotify": "51bYFYWODfYOZU0rwvjiCc",
+      "stored": 0.371,
+      "identityExact": true
+    },
+    {
+      "id": "S658",
+      "status": "VALENCE_MATCH",
+      "spotify": "4M3s2pObhdGGipU9akgGNa",
+      "stored": 0.403,
+      "identityExact": true
+    },
+    {
+      "id": "S659",
+      "status": "VALENCE_MATCH",
+      "spotify": "194xS2oTIYL5u1IK0Q0oj0",
+      "stored": 0.131,
+      "identityExact": true
+    },
+    {
+      "id": "S660",
+      "status": "VALENCE_MATCH",
+      "spotify": "3Sx63dtDf3m5barUfoPjRJ",
+      "stored": 0.161,
+      "identityExact": true
+    }
+  ],
+  "remaining": [
+    {
+      "mood": "neutral",
+      "goal": "energize",
+      "genre": "ballad",
+      "available": 176,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "neutral",
+      "goal": "uplift",
+      "genre": "ballad",
+      "available": 214,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "neutral",
+      "goal": "release",
+      "genre": "instrumental",
+      "available": 132,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "neutral",
+      "goal": "release",
+      "genre": "jazz",
+      "available": 132,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "low",
+      "goal": "energize",
+      "genre": "ballad",
+      "available": 176,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "low",
+      "goal": "uplift",
+      "genre": "ballad",
+      "available": 214,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "low",
+      "goal": "release",
+      "genre": "instrumental",
+      "available": 132,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "low",
+      "goal": "release",
+      "genre": "jazz",
+      "available": 132,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "tense",
+      "goal": "energize",
+      "genre": "ballad",
+      "available": 176,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "tense",
+      "goal": "uplift",
+      "genre": "ballad",
+      "available": 214,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "tense",
+      "goal": "release",
+      "genre": "instrumental",
+      "available": 132,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "tense",
+      "goal": "release",
+      "genre": "jazz",
+      "available": 132,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "positive",
+      "goal": "energize",
+      "genre": "ballad",
+      "available": 176,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "positive",
+      "goal": "uplift",
+      "genre": "ballad",
+      "available": 214,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "positive",
+      "goal": "release",
+      "genre": "instrumental",
+      "available": 132,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "positive",
+      "goal": "release",
+      "genre": "jazz",
+      "available": 132,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "restless",
+      "goal": "energize",
+      "genre": "ballad",
+      "available": 176,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "restless",
+      "goal": "uplift",
+      "genre": "ballad",
+      "available": 214,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "restless",
+      "goal": "release",
+      "genre": "instrumental",
+      "available": 132,
+      "n": 5,
+      "allOffGenre": true
+    },
+    {
+      "mood": "restless",
+      "goal": "release",
+      "genre": "jazz",
+      "available": 132,
+      "n": 5,
+      "allOffGenre": true
+    }
+  ],
+  "explicitGenreRecovery": 20,
+  "limitations": "Source is historical Spotify metadata, not independent emotion labels or verified audio. No confidence promotion. Off-genre option needs explicit choice and label.",
+  "precisionNote": "S366 .0857 → .086 and S656 .0705 → .071, consistent with three-decimal rounding. No material Valence conflict among 152 checked. The 23 matching mapped IDs are candidate evidence, not independently verified emotion or licensed for import."
+}

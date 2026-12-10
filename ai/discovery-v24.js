@@ -184,5 +184,25 @@
     if(!args.allowRelated&&!s.exactCandidates)return 'genre_gap';
     return 'confidence_gap';
   }
-  global.HSDiscovery=Object.freeze({version:VERSION,weights:W,catalogRank,select,planBatch,identity,exactGenre,affinity,feedbackFit,tasteExclusions,undoRejection,rejectionVote,referenceEvidence,rankForDiscovery,diagnoseEmpty});
+
+  // Offer an explicit change of genre only when a same-genre batch is empty.
+  // This never changes the user's goal, existing confidence consent, or exclusions.
+  function genreRecovery(args, batchOptions={}){
+    if(args.allowRelated||key(args.user)==='any')return {available:false,count:0,requiresReference:false};
+    const same=rankForDiscovery({...args,allowRelated:false});
+    if(planBatch(same.items,batchOptions).items.length)return {available:false,count:0,requiresReference:false};
+    const countFor=allowReference=>{
+      const expanded=rankForDiscovery({...args,allowRelated:true,allowReference});
+      const off=expanded.items.filter(r=>!r.discovery.exact);
+      return planBatch(off,{...batchOptions,current:[],trigger:'initial'}).items.length;
+    };
+    const count=countFor(Boolean(args.allowReference));
+    if(count)return {available:true,count,requiresReference:false};
+    if(!args.allowReference){
+      const provisional=countFor(true);
+      if(provisional)return {available:true,count:provisional,requiresReference:true};
+    }
+    return {available:false,count:0,requiresReference:false};
+  }
+  global.HSDiscovery=Object.freeze({version:VERSION,weights:W,catalogRank,select,planBatch,identity,exactGenre,affinity,feedbackFit,tasteExclusions,undoRejection,rejectionVote,referenceEvidence,rankForDiscovery,diagnoseEmpty,genreRecovery});
 })(typeof window!=='undefined'?window:globalThis);

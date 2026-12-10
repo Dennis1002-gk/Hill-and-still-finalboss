@@ -34,7 +34,8 @@
     discoveryFeedback: new Map(),
     discoveryUndo: null,
     discoveryContext: '',
-    allowReference: false
+    allowReference: false,
+    allowRelated: false
   };
 
   const genreLabels = {
@@ -468,6 +469,7 @@
       hasSource: id => { const p = window.HSPlayback?.sourcesFor(id) || {}; return !!(p.youtube || p.spotify); },
       user: state.user,
       allowReference: state.allowReference,
+      allowRelated: state.allowRelated,
       sourcesFor: id => window.HSPlayback?.sourcesFor(id),
       excludedIds: [...state.discoveryExcluded], excludedKeys: [...state.discoveryExcludedKeys], feedback: [...state.discoveryFeedback.values()], likedIds: readFavorites().map(x => x.id)
     };
@@ -482,7 +484,7 @@
     const s = result.stats;
     const view = window.HSDiscoveryUI.describe(s, items, {
       genre: textOf('genre'), goal: textOf('goal').toLowerCase(), anyGenre: state.user.genre === 'any',
-      exhausted, hasFresh, allowLow: state.allowReference
+      exhausted, hasFresh, allowLow: state.allowReference, allowRelated: state.allowRelated
     });
     $('discoveryTitle').textContent = view.title;
     $('discoveryStatus').textContent = view.body;
@@ -493,10 +495,29 @@
     (state.discoveryUndo&&!state.restCompleted?show:hide)($('undoDiscovery'));
     (view.showRefresh ? show : hide)($('refreshPlaylist'));
   }
+  function nextGenreOffer(args, plan, batchOptions) {
+    const button = $('showOtherGenres');
+    const offer = plan.items.length ? null : window.HSDiscovery.genreRecovery(args, batchOptions);
+    if (!offer?.available) {
+      hide(button);
+      hide($('otherGenreNote'));
+      return false;
+    }
+    button.dataset.requiresReference = String(offer.requiresReference);
+    button.textContent = offer.requiresReference
+      ? 'Xem bài tham khảo ở thể loại khác'
+      : 'Xem thể loại khác';
+    (offer.requiresReference ? show : hide)($('otherGenreNote'));
+    show(button);
+    return true;
+  }
+
   function discoveryNext(trigger, retained = state.top) {
     const args = discoveryArgs();
     const result = discoveryRank(args);
-    const plan = window.HSDiscovery.planBatch(state.ranked,{current:retained,seenIds:[...state.discoverySeen],seenKeys:[...state.discoveryKeys],trigger});
+    const batchOptions = { current: retained, seenIds: [...state.discoverySeen], seenKeys: [...state.discoveryKeys], trigger };
+    const plan = window.HSDiscovery.planBatch(state.ranked, batchOptions);
+    const genreOffer = nextGenreOffer(args, plan, batchOptions);
     const next=plan.items;
     const same=next.length===state.top.length&&next.every((r,i)=>r.sound.id===state.top[i].sound.id);
     state.top=next;discoveryRemember(next);
@@ -513,7 +534,7 @@
     const showOffer = !state.allowReference && next.length < 5 && result.stats.referenceExact > 0;
     (canUndo ? show : hide)($('undoEmptyDiscovery'));
     (canReplay ? show : hide)($('replayEmptyDiscovery'));
-    (canUndo || canReplay || (!next.length && showOffer) ? show : hide)(recovery);
+    (canUndo || canReplay || genreOffer || (!next.length && showOffer) ? show : hide)(recovery);
     const offerParent = next.length ? $('d-top5') : recovery;
     if (offer.parentNode !== offerParent) {
       if (next.length) $('discoveryPlayer').before(offer);
@@ -569,19 +590,27 @@
     if (!discoveryNext('feedback_skip', restored.current)) return;
     toast(restored.target?'Đã hoàn tác bỏ bài.':'Đã hoàn tác. Bài sẽ xuất hiện lại nếu phù hợp bộ lọc.');
   });
-  $('showReferences').addEventListener('click', () => {
-    if (!discoveryActive() || state.restCompleted || state.allowReference) return;
-    state.allowReference = true;
+  function applyDiscoveryExpansion({ related = false, reference = false }) {
+    if (!discoveryActive() || state.restCompleted) return;
+    const previous = { related: state.allowRelated, reference: state.allowReference };
+    state.allowRelated ||= related;
+    state.allowReference ||= reference;
     try {
       if (!discoveryNext('filter_change')) return;
       const results = $('d-top5');
       results.focus({ preventScroll: true });
       results.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     } catch (error) {
-      state.allowReference = false;
-      console.warn('[HILL AND STILL] Không thể mở bài tham khảo:', error);
-      toast('Không thể mở bài tham khảo. Vui lòng thử lại.');
+      state.allowRelated = previous.related;
+      state.allowReference = previous.reference;
+      console.warn('[HILL AND STILL] Không thể mở thêm gợi ý:', error);
+      toast('Không thể mở thêm gợi ý. Vui lòng thử lại.');
     }
+  }
+  $('showReferences').addEventListener('click', () => applyDiscoveryExpansion({ reference: true }));
+  $('showOtherGenres').addEventListener('click', (event) => {
+    if (event.currentTarget.classList.contains('hidden')) return;
+    applyDiscoveryExpansion({ related: true, reference: event.currentTarget.dataset.requiresReference === 'true' });
   });
   $('undoEmptyDiscovery').addEventListener('click', () => $('undoDiscovery').click());
   $('replayEmptyDiscovery').addEventListener('click', () => $('restartDiscovery').click());
@@ -691,6 +720,7 @@
     const context = JSON.stringify(state.user);
     if (context !== state.discoveryContext) {
       state.allowReference = false;
+      state.allowRelated = false;
       state.discoverySeen.clear();state.discoveryKeys.clear();state.discoveryUndo=null;
       if(discoveryActive()){
         const blocked=window.HSDiscovery.tasteExclusions([...state.discoveryFeedback.values()],window.HSRecommender.normalizeLibrary(window.SOUNDS));
@@ -807,6 +837,7 @@
     catch(_){toast('Không thể xóa toàn bộ dữ liệu đã lưu trên trình duyệt này.');return;}
     state.discoverySeen.clear(); state.discoveryKeys.clear(); state.discoveryExcluded.clear(); state.discoveryExcludedKeys.clear(); state.discoveryFeedback.clear(); state.discoveryUndo=null;
     state.allowReference = false;
+    state.allowRelated = false;
     syncFavoriteButtons();renderLibrary();
     if(discoveryActive()&&!state.restCompleted){state.top=[];discoveryNext('restart',[]);}
     toast('Đã đặt lại hồ sơ trên thiết bị này.');
