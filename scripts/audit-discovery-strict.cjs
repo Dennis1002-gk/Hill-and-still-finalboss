@@ -16,6 +16,6 @@ for(const mood of moods)for(const goal of goals)for(const genre of genres){
  }catch(error){totals.errors++;emptyCases.push({user,error:String(error)});}
 }
 const counts={};for(const t of engine.normalizeLibrary(sounds)){const k=t.confidence+'|'+(t.valence===null?'missing':t.valence>=.5?'positive':'negative');counts[k]=(counts[k]||0)+1;}
-const result={engine:engine.version,discovery:e.version,catalog:sounds.length,listening:HS_LISTENING_CATALOG.length,sourceMapped:sounds.filter(t=>args.hasSource(t.id)).length,totals,byGoal,byGenre,counts,emptyCases};
+const result={engine:engine.version,discovery:e.version,catalog:sounds.length,listening:HS_LISTENING_CATALOG.length,sourceMapped:engine.normalizeLibrary(sounds).filter(t=>args.hasSource(t.id)).length,totals,byGoal,byGenre,counts,emptyCases};
 console.log(JSON.stringify(result,null,2));
 if(totals.errors)process.exitCode=1;
