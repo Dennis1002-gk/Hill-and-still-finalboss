@@ -14,11 +14,11 @@ Ba bài ưu tiên có CC BY hoặc BY-SA ghi giống nhau giữa header và FMA,
 | 10_130 | Many Happy Returns | Guillaume Tucker |
 | 10_942 | Birthday blues | Backyard Music |
 
-Nguồn PMEmo chính thức dẫn đến ZIP. Lượt yêu cầu byte range nhận trang HTML của Google Drive và chưa thu được bảng metadata riêng. Ba bài mới ở mức ứng viên chạy thử, chưa đủ để báo cáo kiểm định HS-MER V7 hoặc V8.1. Cần metadata PMEmo từ nguồn chính thức, kiểm tra bản thu tương đương và xác định cách căn chỉnh thời gian nhãn trước khi đánh giá. [PMEmo](https://github.com/HuiZhangDB/PMEmo)
+Đã trích `PMEmo/metadata.csv` từ ZIP PMEmo 2018 chính thức bằng byte range và kiểm CRC khi đọc thành phần ZIP. Có 798 mã duy nhất và không thiếu tên hoặc nghệ sĩ. So khớp chính xác sau khi chuẩn hóa tên, nghệ sĩ và một số dấu phân cách cộng tác cho 50 bài MERP cho thấy 0 trùng tên bài kèm nghệ sĩ và 0 trùng nghệ sĩ. Con số 798 là số dòng bảng metadata, không phải số bài có nhãn mà tài liệu PMEmo công bố. Kiểm tra này chưa loại trừ bí danh, khác credit, bản cover hoặc bản thu tương đồng. Ba bài ưu tiên vẫn ở mức ứng viên chạy thử HS-MER V7 và V8.1, cần đối chiếu bản thu và căn chỉnh nhãn trước khi báo cáo kiểm định. [PMEmo](https://github.com/HuiZhangDB/PMEmo) · [ZIP chính thức](https://drive.google.com/file/d/1Q7nusAOdAuWkFiowBa1q5EseAUfOXqeP/view)
 
 Tái hiện bằng Python, DuckDB và FFmpeg. Lấy `raw_tracks.csv` từ `fma_metadata.zip` chính thức, `metadata.zip` từ DEAM và `annotations_filtered.parquet` từ MERP. Bỏ tham số `--audio-dir` để chỉ đối chiếu metadata. Kho GitHub chỉ chứa báo cáo và mã kiểm tra.
 
 ```bash
 python3 scripts/audit_merp_rights.py annotations_filtered.parquet raw_tracks.csv metadata.zip \
-  --audio-dir /path/to/licensed-priority-wavs
+  --audio-dir /path/to/licensed-priority-wavs --pmemo-metadata /path/to/PMEmo/metadata.csv
 ```

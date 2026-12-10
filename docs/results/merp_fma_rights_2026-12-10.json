@@ -1403,5 +1403,16 @@
         "duration": "32.783673"
       }
     }
-  ]
+  ],
+  "pmemo_metadata_overlap": {
+    "metadata_sha256": "d823e4221d9b11c9c493a6825e5b44c389165e876eaf2c365161e9cadbf7b3b7",
+    "rows": 798,
+    "distinct_song_ids": 798,
+    "rows_without_title_or_artist": 0,
+    "title_artist_matches": [],
+    "artist_matches": [],
+    "limitation": "Exact normalized credit comparison with common collaborator separators only.",
+    "source_archive": "https://drive.google.com/file/d/1Q7nusAOdAuWkFiowBa1q5EseAUfOXqeP/view",
+    "archive_member": "PMEmo/metadata.csv"
+  }
 }

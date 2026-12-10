@@ -229,6 +229,36 @@ def audit(annotations, fma_metadata, deam_path):
     }
 
 
+def annotate_pmemo(results, path):
+    """Compare public track credits; a match does not establish identical audio."""
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.DictReader(source, strict=True)
+        if not {"song_id", "artist", "song_title"}.issubset(reader.fieldnames or ()):
+            raise ValueError("Unexpected PMEmo metadata schema")
+        rows = list(reader)
+    ids = {row["song_id"] for row in rows}
+    if "" in ids or len(ids) != len(rows):
+        raise ValueError("PMEmo contains empty or duplicate song IDs")
+
+    def artist_keys(artist):
+        return {key for part in re.split(r"\+|;|\s+(?:featuring|feat\.?|ft\.?)\s+", artist, flags=re.I)
+                if (key := normalize(part))}
+
+    entries = [(normalize(row["song_title"]), artist_keys(row["artist"])) for row in rows]
+    named_artists = set().union(*(artists for _, artists in entries))
+    title_artist = [row["song_id"] for row in results
+                    if any(normalize(row.get("title") or "") == title
+                           and artist_keys(row.get("artist") or "") & artists for title, artists in entries)]
+    artist = [row["song_id"] for row in results if artist_keys(row.get("artist") or "") & named_artists]
+    return {
+        "metadata_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "rows": len(rows), "distinct_song_ids": len(ids),
+        "rows_without_title_or_artist": sum(not title or not artists for title, artists in entries),
+        "title_artist_matches": title_artist, "artist_matches": artist,
+        "limitation": "Exact normalized credit comparison with common collaborator separators only.",
+    }
+
+
 def verify_wavs(report, directory):
     priority = set(report["deam_metadata_overlap"]["priority_by_or_by_sa_without_exact_deam_artist_match"])
     results = []
@@ -261,8 +291,11 @@ if __name__ == "__main__":
     parser.add_argument('fma_raw_tracks', type=Path)
     parser.add_argument('deam_metadata_zip', type=Path)
     parser.add_argument("--audio-dir", type=Path, help="Optional directory with the three already acquired priority WAVs")
+    parser.add_argument("--pmemo-metadata", type=Path, help="Optional PMEmo 2018 metadata.csv")
     args = parser.parse_args()
     report = audit(args.annotations, args.fma_raw_tracks, args.deam_metadata_zip)
+    if args.pmemo_metadata:
+        report["pmemo_metadata_overlap"] = annotate_pmemo(report["tracks"], args.pmemo_metadata)
     if args.audio_dir:
         report["priority_wav_integrity"] = verify_wavs(report, args.audio_dir)
     print(json.dumps(report, indent=2, ensure_ascii=False))
