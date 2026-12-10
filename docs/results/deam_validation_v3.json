@@ -1,0 +1,82 @@
+{
+  "sha256": "f09044497e415fe22b999051cdee59d479db2486f73f896603ae4f7fe73c0ff6",
+  "rows": 1802,
+  "features": 520,
+  "fit_rows": 1152,
+  "calibration_rows": 288,
+  "calibration_groups": 288,
+  "test_rows": 362,
+  "test_groups": 360,
+  "v1": {
+    "mae": [
+      0.6561712851881084,
+      0.661954062088924
+    ],
+    "rmse": [
+      0.8367637218108276,
+      0.8337146422763649
+    ],
+    "r2": [
+      0.48771032624853783,
+      0.5878470881435687
+    ],
+    "mean_mae": 0.6590626736385161
+  },
+  "v2": {
+    "mae": [
+      0.6401202297646866,
+      0.6212006258444192
+    ],
+    "rmse": [
+      0.8151817823222778,
+      0.7920657400091853
+    ],
+    "r2": [
+      0.5137956422886009,
+      0.6279974027491718
+    ],
+    "mean_mae": 0.6306604278045526
+  },
+  "calibrated_candidate": {
+    "mae": [
+      0.6413915658576425,
+      0.6261833875242546
+    ],
+    "rmse": [
+      0.829940047112154,
+      0.7998515650026278
+    ],
+    "r2": [
+      0.496031539427933,
+      0.6206480573930524
+    ],
+    "mean_mae": 0.6337874766909484
+  },
+  "joint_90_nominal_radius": 1.6648127913707516,
+  "observed_test_joint_group_coverage": 0.9083333333333333,
+  "observed_test_marginal_coverage": [
+    0.9392265193370166,
+    0.9585635359116023
+  ],
+  "mean_interval_width": [
+    3.3296255827415036,
+    3.328515294303167
+  ],
+  "direction_abstention": {
+    "valence": {
+      "definite_direction": 10,
+      "withheld": 352,
+      "direction_correct": 10,
+      "coverage": 0.027624309392265192,
+      "direction_accuracy": 1
+    },
+    "arousal": {
+      "definite_direction": 28,
+      "withheld": 334,
+      "direction_correct": 27,
+      "coverage": 0.07734806629834254,
+      "direction_accuracy": 0.9642857142857143
+    }
+  },
+  "limitations": "Reused DEAM heldout previously examined for V1, not independent external test. Exact-vector grouping only; artist/recording overlap unresolved. Split calibration assumes exchangeable groups; no coverage guarantee on new corpus or Hill and Still. Direction is perceived music annotation relative to neutral 5, not listener response. No catalog data predicted or deployed."
+}

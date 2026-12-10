@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-09",
+  "model_sha256": "1924025d74a82364f2846d842ed1cda8182662f4b8c6dcbabe57ee71318afad2",
+  "recovered_exact_sha_recordings": 38,
+  "without_eligible_45s_window": 7,
+  "withheld": [],
+  "max_difference_from_prior_predictions": 2.220446049250313e-16,
+  "ood_flag_mismatches": 0,
+  "all": {
+    "clips": 104,
+    "songs": 31,
+    "joint_clip_coverage": 0.9038461538461539,
+    "joint_song_coverage": 0.8064516129032258,
+    "valence": {
+      "mae": {
+        "v7": 0.11747040699574017,
+        "ridge": 0.11227939726999295,
+        "baseline": 0.0983150648411892
+      },
+      "v7_minus_baseline_ci95": [
+        -0.015514166369313773,
+        0.053243525893275176
+      ],
+      "ridge_minus_baseline_ci95": [
+        -0.01566410120226232,
+        0.04321985245174133
+      ],
+      "directional_clips": 1,
+      "marginal_clip_coverage": 0.9134615384615384
+    },
+    "arousal": {
+      "mae": {
+        "v7": 0.08932839884906285,
+        "ridge": 0.08395069136570718,
+        "baseline": 0.10333118772061368
+      },
+      "v7_minus_baseline_ci95": [
+        -0.05281104933022958,
+        0.02549450104586381
+      ],
+      "ridge_minus_baseline_ci95": [
+        -0.05522169898995867,
+        0.01717131925813401
+      ],
+      "directional_clips": 7,
+      "marginal_clip_coverage": 0.9903846153846154
+    }
+  },
+  "non_ood": {
+    "clips": 98,
+    "songs": 31,
+    "joint_clip_coverage": 0.9285714285714286,
+    "joint_song_coverage": 0.8064516129032258,
+    "valence": {
+      "mae": {
+        "v7": 0.11729579344591662,
+        "ridge": 0.11175536919356835,
+        "baseline": 0.09816588697646138
+      },
+      "v7_minus_baseline_ci95": [
+        -0.015608993927845205,
+        0.05317057366308708
+      ],
+      "ridge_minus_baseline_ci95": [
+        -0.015942819253153568,
+        0.04264987156372218
+      ],
+      "directional_clips": 1,
+      "marginal_clip_coverage": 0.9387755102040817
+    },
+    "arousal": {
+      "mae": {
+        "v7": 0.08888707478529616,
+        "ridge": 0.08351108040303032,
+        "baseline": 0.10395464399837302
+      },
+      "v7_minus_baseline_ci95": [
+        -0.05382117692644908,
+        0.02422639543313669
+      ],
+      "ridge_minus_baseline_ci95": [
+        -0.05606933965158193,
+        0.015767441455889764
+      ],
+      "directional_clips": 7,
+      "marginal_clip_coverage": 0.9897959183673469
+    }
+  },
+  "ood_clips": 6,
+  "automatic_ranking_allowed": false,
+  "limitations": "Previously used MERP corpus; recovered suffix only. Fresh waveform inference with frozen V7, archived MERP labels and archived pooled Ridge/mean outputs matched by song and excerpt start (assumed 16s label origin). Not fresh Ridge inference or independent external validation. SHA matches prior audit rather than publisher checksum. Bootstrap by song, not artist. Per-track license/identity and independent calibration still need review before production."
+}
