@@ -390,23 +390,27 @@
   function discoveryRemember(items) {
     for (const r of items) { state.discoverySeen.add(r.sound.id); state.discoveryKeys.add(window.HSDiscovery.identity(r.sound)); }
   }
-  function discoveryRank() {
-    const result = window.HSDiscovery.catalogRank({
+  function discoveryArgs() {
+    return {
       engine: window.HSRecommender, sounds: window.SOUNDS,
       activeIds: (window.HS_LISTENING_CATALOG || []).map(row => row[0]),
       hasSource: id => { const p = window.HSPlayback?.sourcesFor(id) || {}; return !!(p.youtube || p.spotify); },
-      user: state.user, allowRelated: $('expandGenre').checked, allowLow: $('includeProvisional').checked,
+      user: state.user, allowRelated: $('expandGenre').checked, allowReference: $('includeProvisional').checked,
+      sourcesFor: id => window.HSPlayback?.sourcesFor(id),
       excludedIds: [...state.discoveryExcluded], excludedKeys: [...state.discoveryExcludedKeys], feedback: [...state.discoveryFeedback.values()], likedIds: readFavorites().map(x => x.id)
-    });
+    };
+  }
+  function discoveryRank() {
+    const result = window.HSDiscovery.rankForDiscovery(discoveryArgs());
     state.ranked = result.items;
     return result;
   }
-  function updateDiscoveryGuide(result, items, exhausted = false, hasFresh = true) {
+  function updateDiscoveryGuide(result, items, exhausted = false, hasFresh = true, diagnosis = '') {
     const textOf = id => Array.from($(id).options).find(o=>o.value===state.user[id])?.textContent.trim() || '';
     const s = result.stats;
     const view = window.HSDiscoveryUI.describe(s, items, {
       genre: textOf('genre'), goal: textOf('goal').toLowerCase(), anyGenre: state.user.genre === 'any',
-      allowRelated: $('expandGenre').checked, allowLow: $('includeProvisional').checked, exhausted, hasFresh
+      allowRelated: $('expandGenre').checked, allowLow: $('includeProvisional').checked, exhausted, hasFresh, diagnosis
     });
     $('discoveryTitle').textContent = view.title;
     $('discoveryStatus').textContent = view.body;
@@ -431,7 +435,7 @@
     state.recommendationHistory.push(snapshotRecommendations(next,trigger));
     // Avoid stopping active playback when a filter change keeps the entire batch.
     if(!same||trigger==='initial'||trigger==='restart'||trigger==='feedback_skip')renderTop(next);
-    updateDiscoveryGuide(result,next,plan.exhausted,plan.hasFresh);
+    updateDiscoveryGuide(result,next,plan.exhausted,plan.hasFresh,window.HSDiscovery.diagnoseEmpty(discoveryArgs(),result,plan));
   }
   function rejectDiscovery(id, taste = false) {
     if (!discoveryActive() || state.restCompleted) return;
