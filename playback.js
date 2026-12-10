@@ -1,8 +1,47 @@
 (() => {
   'use strict';
   let panel = null;
+  let youtubePlayer = null;
+  let youtubeAPI = null;
+  let generation = 0;
+  function disposePlayer() {
+    generation += 1;
+    const old = youtubePlayer;
+    youtubePlayer = null;
+    if (old) { try { old.destroy(); } catch (_) {} }
+  }
+  // Load the official API only when a YouTube source is selected.
+  function loadYouTubeAPI() {
+    if (window.YT && typeof window.YT.Player === 'function') return Promise.resolve(window.YT);
+    if (youtubeAPI) return youtubeAPI;
+    youtubeAPI = new Promise((resolve, reject) => {
+      const previous = window.onYouTubeIframeAPIReady;
+      const script = document.createElement('script');
+      let settled = false;
+      let timer;
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (window.onYouTubeIframeAPIReady === ready) window.onYouTubeIframeAPIReady = previous;
+        if (ok) resolve(window.YT);
+        else { script.remove(); reject(new Error('YouTube API unavailable')); }
+      }
+      function ready() {
+        try { if (typeof previous === 'function') previous(); }
+        finally { finish(!!(window.YT && typeof window.YT.Player === 'function')); }
+      }
+      window.onYouTubeIframeAPIReady = ready;
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.async = true;
+      script.onerror = () => finish(false);
+      timer = setTimeout(() => finish(false), 12000);
+      document.head.append(script);
+    }).catch(error => { youtubeAPI = null; throw error; });
+    return youtubeAPI;
+  }
   const valid = (v, length) => typeof v === 'string' && (length === 11 ? /^[A-Za-z0-9_-]{11}$/.test(v) : /^[A-Za-z0-9]{22}$/.test(v));
-  function stop() { if (panel) { panel.remove(); panel = null; } }
+  function stop() { disposePlayer(); if (panel) { panel.remove(); panel = null; } }
   function link(label, url) {
     const a = document.createElement('a');
     a.textContent = label; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -36,7 +75,10 @@
     const frameHost = document.createElement('div');
     const controls = document.createElement('div');
     controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:8px 0';
-    function embed(provider) {
+    notice.setAttribute('role', 'status');
+    function embed(provider, reason = '') {
+      disposePlayer();
+      const token = generation;
       frameHost.replaceChildren();
       const iframe = document.createElement('iframe');
       iframe.title = 'Trình phát ' + provider + ': ' + title;
@@ -45,14 +87,37 @@
       iframe.allowFullscreen = true;
       iframe.style.cssText = 'display:block;width:100%;border:0;border-radius:12px;';
       if (provider === 'YouTube' && yt) {
-        iframe.src = 'https://www.youtube-nocookie.com/embed/' + yt;
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?enablejsapi=1&origin=' + encodeURIComponent(window.location.origin);
         iframe.style.aspectRatio = '16/9';
         iframe.style.minHeight = '200px';
+        notice.textContent = 'YouTube có thể phát toàn bài nếu video cho phép nhúng. Có thể có quảng cáo hoặc giới hạn vùng; bản thu chưa được kiểm tra phát trực tiếp.';
       } else if (provider === 'Spotify' && sp) {
         iframe.src = 'https://open.spotify.com/embed/track/' + sp;
         iframe.height = '152';
+        notice.textContent = reason + 'Nếu Spotify chỉ phát Preview, hãy đăng nhập Spotify và kiểm tra trình duyệt cho phép phát nội dung được bảo vệ. ' + (yt ? 'Bạn cũng có thể chọn Nghe bằng YouTube.' : 'Bạn có thể mở đúng bài trên Spotify hoặc tìm trên YouTube.') + ' Thời lượng phát phụ thuộc nền tảng; chưa được kiểm chứng.';
       } else return;
       frameHost.append(iframe);
+      if (provider !== 'YouTube') return;
+      const active = () => generation === token && frameHost.isConnected && frameHost.contains(iframe);
+      function handleError(event) {
+        if (!active()) return;
+        const code = Number(event.data);
+        const prefix = 'YouTube không phát được (mã ' + code + '). ';
+        if (sp) {
+          embed('Spotify', prefix + 'Đã chuyển sang Spotify. ');
+        } else {
+          notice.textContent = prefix + 'Chưa có nguồn Spotify đã đối chiếu. Hãy thử mở video trên YouTube hoặc tìm đúng bài trên nền tảng gốc.';
+        }
+      }
+      loadYouTubeAPI().then(YT => {
+        if (!active()) return;
+        youtubePlayer = new YT.Player(iframe, {
+          events: { onError: handleError }
+        });
+      }).catch(() => {
+        if (!active()) return;
+        notice.textContent = 'Không tải được bộ phát hiện lỗi tự động. Bạn vẫn có thể dùng trình phát hoặc chuyển nguồn bằng các nút bên trên.';
+      });
     }
     for (const provider of [yt && 'YouTube', sp && 'Spotify'].filter(Boolean)) {
       const button = document.createElement('button');
