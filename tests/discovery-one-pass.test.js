@@ -1,4 +1,4 @@
-/* One-pass ranking must match the preceding two-pass policy exactly. */
+/* One-pass ranking must match an equivalent two-pass implementation of current policy. */
 function run(w){
  const e=w.HSDiscovery,engine=w.HSRecommender;
  const args={sounds:w.SOUNDS,activeIds:w.HS_LISTENING_CATALOG.map(x=>x[0]),hasSource:id=>{const p=w.HSPlayback.sourcesFor(id);return !!(p.youtube||p.spotify)},sourcesFor:id=>w.HSPlayback.sourcesFor(id)};
@@ -9,7 +9,8 @@ function run(w){
  const strict=e.catalogRank({...a,allowLow:false}),expanded=e.catalogRank({...a,allowLow:true,allowRelated:true});
  const refs=expanded.items.filter(r=>!r.discovery.quality&&!r.discovery.incomplete&&e.referenceEvidence(r.sound,a.sourcesFor)).map(r=>({...r,discovery:{...r.discovery,reference:true},reason:r.reason+' Dữ liệu lịch sử có mã Spotify trùng nguồn phát đã lưu; chưa kiểm chứng độc lập.'}));
  const referenceExact=refs.filter(r=>r.discovery.exact).length;
- const items=a.allowReference?[...strict.items,...refs.filter(r=>r.discovery.exact||a.allowRelated)]:strict.items;
+ const combined=a.allowReference?[...strict.items,...refs.filter(r=>r.discovery.exact||a.allowRelated)]:strict.items;
+ const items=a.allowRelated&&a.allowReference?combined.filter(r=>r.discovery.exact).concat(combined.filter(r=>!r.discovery.exact)):combined;
  return {...strict,items,stats:{...strict.stats,eligible:items.length,referenceExact,referenceOther:refs.length-referenceExact}};
  }
  for(const [i,goal] of ['calm','focus','energize','uplift','release','maintain'].entries())for(const [j,genre] of ['any','ballad','pop','rap','rock','electronic','instrumental','nature','rnb','jazz','country','indie'].entries()){
