@@ -1,7 +1,7 @@
 /* Plain-language presentation for the free Discover UI; no ranking changes. */
 (function(global){
   'use strict';
-  function describe(stats,items,{genre='thể loại đã chọn',goal='mục tiêu của bạn',anyGenre=false,allowRelated=false,allowLow=false,exhausted=false,hasFresh=true}={}){
+  function describe(stats,items,{genre='thể loại đã chọn',goal='mục tiêu của bạn',anyGenre=false,allowRelated=false,allowLow=false,exhausted=false,hasFresh=true,diagnosis=''}={}){
     const n=items.length,other=items.filter(x=>!x.discovery.exact).length,low=items.filter(x=>!x.discovery.quality).length;
     const strict=stats.exactHigherConfidence,exact=stats.exactCandidates;
     const otherCount=stats.goalCandidates-exact;
@@ -10,7 +10,8 @@
     const otherHigh=otherCount-otherLow;
     const remaining=n<5||exhausted;
     const showRelated=!anyGenre&&(allowRelated||(remaining&&otherCount>0));
-    const showLow=allowLow||(remaining&&stats.lowerConfidence>0&&(anyGenre||exactLow>0||otherLow>0&&otherCount>0));
+    const referenceAware=Number.isInteger(stats.referenceExact);
+    const showLow=allowLow||(remaining&&(referenceAware?(stats.referenceExact>0||(!anyGenre&&stats.referenceOther>0)):stats.lowerConfidence>0&&(anyGenre||exactLow>0||otherLow>0&&otherCount>0)));
     let title,body;
     if(exhausted&&!n){
       title='Bạn đã xem hết gợi ý theo lựa chọn này';
@@ -27,6 +28,8 @@
       if(n<5)body+=' Hiện có '+n+' bài trong lượt này; hệ thống không tự thêm bài cho đủ 5.';
       if(exhausted)body+=' Bạn đã xem hết bài mới theo bộ lọc hiện tại.';
     }
+    if(!n&&diagnosis==='feedback_exhausted'){title='Đã hết bài sau các phản hồi';body='Các bài đủ điều kiện đã bị bỏ qua. Bạn có thể hoàn tác phản hồi hoặc thay đổi lựa chọn.';}
+    if(!n&&diagnosis==='history_exhausted'){title='Bạn đã xem hết bài mới';body='Có thể xem lại các bài đã xuất hiện bằng nút bắt đầu lại.';}
     let guidance='';
     if(remaining){
       if(!allowRelated&&!allowLow&&showRelated&&showLow&&strict===0&&exactLow===0&&otherHigh===0&&otherLow>0)guidance='Để xem gợi ý thay thế, cần chọn cả hai tùy chọn bên dưới: thể loại khác và bài chưa đủ dữ liệu.';
@@ -35,12 +38,15 @@
       else if(allowRelated&&!allowLow&&showLow&&stats.lowerConfidence>0)guidance='Bạn có thể bật bài tham khảo để xem thêm bài chưa đủ dữ liệu.';
       else if(!allowLow&&showLow&&exactLow>0)guidance='Bật bài tham khảo để xem thêm bài đúng thể loại nhưng còn thiếu dữ liệu.';
     }
-    return {title,body:body.trim(),guidance,showRelated,showLow,showRestart:exhausted||(!n&&stats.eligible>0),showRefresh:!!n&&hasFresh,other,low};
+    if(referenceAware&&showLow&&!allowLow)guidance='Bạn có thể chủ động xem bài tham khảo có Valence và mã nguồn trùng khớp trong dữ liệu lưu; độ tin cậy vẫn thấp.';
+    if(!n&&diagnosis==='feedback_exhausted')guidance='Bắt đầu lại lịch sử không xóa phản hồi không hợp gu.';
+    return {title,body:body.trim(),guidance,showRelated,showLow,showRestart:diagnosis==='history_exhausted'||exhausted||(!n&&stats.eligible>0),showRefresh:!!n&&hasFresh,other,low};
   }
   function trackLabel(item){
     const parts=[];
     if(!item.discovery.exact)parts.push('Ngoài thể loại đã chọn');
-    if(item.discovery.incomplete)parts.push('Thiếu dữ liệu sắc thái cảm xúc');
+    if(item.discovery.reference)parts.push('Tham khảo · dữ liệu lịch sử, độ tin cậy thấp');
+    else if(item.discovery.incomplete)parts.push('Thiếu dữ liệu sắc thái cảm xúc');
     else if(!item.discovery.quality)parts.push('Chưa đủ dữ liệu');
     return parts.length?parts.join(' · '):'Khớp bộ lọc theo dữ liệu hiện có';
   }
