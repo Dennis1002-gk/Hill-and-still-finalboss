@@ -1,0 +1,32 @@
+{
+  "checks": 2328,
+  "strict": {
+    "empty": 160,
+    "short": 65,
+    "full": 135
+  },
+  "reference": {
+    "empty": 20,
+    "short": 37,
+    "full": 303
+  },
+  "positive": {
+    "n": 120,
+    "empty": 10,
+    "full": 85
+  },
+  "diagnosis": {
+    "confidence_gap": 150,
+    "genre_gap": 10
+  },
+  "feedbackExhausted": 200,
+  "historyExhausted": 200,
+  "scope": {
+    "stress": 5,
+    "energy": 3,
+    "syntheticProfiles": 360,
+    "catalogRows": 1040,
+    "internallyLinkedRows": 727
+  },
+  "execution": "JS compatibility harness, actual repository files; native Node wrapper not run; no browser or independent dataset validation"
+}
