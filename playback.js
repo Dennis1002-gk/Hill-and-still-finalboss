@@ -87,7 +87,7 @@
     controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:8px 0';
     notice.setAttribute('role', 'status');
     const sourceButtons = new Map();
-    function embed(provider, reason = '') {
+    function embed(provider, reason = '', automatic = false) {
       if(panel!==owner||!owner.isConnected)return;
       if(provider==='YouTube'&&!yt||provider==='Spotify'&&!sp)return;
       disposePlayer();
@@ -110,7 +110,7 @@
       } else if (provider === 'Spotify' && sp) {
         iframe.src = 'https://open.spotify.com/embed/track/' + sp;
         iframe.height = '152';
-        notice.textContent = reason + 'Spotify · Có thể chỉ phát đoạn nghe thử. Nếu trình phát không tải, hãy dùng liên kết Mở Spotify.';
+        notice.textContent = reason + 'Spotify · Có thể chỉ phát đoạn nghe thử. Nếu trình phát không tải, hãy dùng liên kết Mở trực tiếp trên Spotify.';
       } else return;
       frameHost.append(iframe);
       if (provider !== 'YouTube') return;
@@ -131,9 +131,11 @@
         if(active())youtubePlayer=player;else{try{player.destroy();}catch(_){}}
       }).catch(() => {
         if (!active()) return;
-        notice.textContent = sp
-          ? 'Không kiểm tra được trình phát YouTube. Nếu video không phát, chọn Nghe bằng Spotify hoặc mở video trên YouTube.'
-          : 'Không kiểm tra được trình phát YouTube. Nếu video không phát, hãy mở video trên YouTube.';
+        if (automatic && sp) {
+          embed('Spotify', 'Không kết nối được bộ điều khiển YouTube. Đã mở Spotify cho cùng bài. ');
+          return;
+        }
+        notice.textContent = 'Không kết nối được bộ điều khiển YouTube. Nếu video không phát, hãy mở trực tiếp trên YouTube.';
       });
     }
     for (const provider of [yt && 'YouTube', sp && 'Spotify'].filter(Boolean)) {
@@ -143,14 +145,14 @@
       button.addEventListener('click', () => embed(provider)); controls.append(button);
     }
     const fallback = document.createElement('div');
-    fallback.append(link('Tìm trên YouTube', 'https://www.youtube.com/results?search_query=' + query));
-    if (yt) fallback.append(link('Mở video YouTube', 'https://www.youtube.com/watch?v=' + yt));
-    if (sp) fallback.append(link('Mở Spotify', 'https://open.spotify.com/track/' + sp));
+    if (yt) fallback.append(link('Mở trực tiếp trên YouTube', 'https://www.youtube.com/watch?v=' + yt));
+    else fallback.append(link('Tìm trên YouTube', 'https://www.youtube.com/results?search_query=' + query));
+    if (sp) fallback.append(link('Mở trực tiếp trên Spotify', 'https://open.spotify.com/track/' + sp));
     else fallback.append(link('Tìm trên Spotify', 'https://open.spotify.com/search/' + query));
     if (!yt && !sp) notice.textContent = 'Chưa có mã bản thu đối chiếu. Hãy chọn đúng bài và nghệ sĩ trên nền tảng gốc; không tự phát một kết quả tìm kiếm.';
-    panel.append(header, notice, controls, frameHost, fallback);
+    panel.append(header, notice, controls, fallback, frameHost);
     if(mount)mount.append(panel);else card.after(panel);
-    if (yt) embed('YouTube'); else if (sp) embed('Spotify');
+    if (yt) embed('YouTube', '', true); else if (sp) embed('Spotify');
     if (panel === owner && owner.isConnected) owner.scrollIntoView({block:'nearest',behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }
   function retainFor(mount,ids){

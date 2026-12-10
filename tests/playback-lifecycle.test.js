@@ -45,6 +45,20 @@ async function testPlayback(load){
  ok(!api.retainFor(mount,['A'])&&!iframe(),'removed song stops');
  api.open({id:'A',title:'A',artist:'test'},card,mount);api.stop();await Promise.resolve();await Promise.resolve();ok(!iframe(),'close before API callback');
  api.open({id:'BAD',title:'bad',artist:'test'},card,mount);ok(!iframe(),'invalid source search-only');api.stop();
+ // The first source may fail before YouTube can emit an error event.
+ delete win.YT;
+ api.open({id:'A',title:'A',artist:'test'},card,mount);
+ walk(head,n=>n.tag==='script').onerror();
+ await new Promise(resolve=>setImmediate(resolve));
+ ok(iframe().src.includes('open.spotify.com/embed/track/0123456789012345678901'),'API load failure switches to the same track on Spotify');
+ const fallbackOwner=mount.children[0];
+ ok(walk(fallbackOwner,n=>n.tag==='a'&&n.textContent==='Mở trực tiếp trên Spotify').href.endsWith('/0123456789012345678901'),'direct Spotify link keeps the same track');
+ click(fallbackOwner,'Nghe bằng YouTube');
+ walk(head,n=>n.tag==='script').onerror();
+ await new Promise(resolve=>setImmediate(resolve));
+ ok(iframe().src.includes('youtube-nocookie.com'),'manual YouTube selection remains available if the API fails again');
+ ok(walk(fallbackOwner,n=>n.tag==='a'&&n.textContent==='Mở trực tiếp trên YouTube').href.endsWith('?v=abcdefghijk'),'direct YouTube link keeps the same video');
+ api.stop();
  return checks;
 }
 const fs=require('node:fs');const path=require('node:path');testPlayback((w,d)=>new Function('window','document',fs.readFileSync(path.join(__dirname,'../playback.js'),'utf8'))(w,d)).then(n=>console.log('PASS: '+n+' mock playback checks')).catch(e=>{console.error(e);process.exitCode=1});
