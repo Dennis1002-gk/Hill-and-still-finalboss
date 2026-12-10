@@ -10,11 +10,41 @@
     "uniqueIds": 2055,
     "malformed": 0,
     "linked": 152,
-    "consistentValence": 150,
-    "conflictValence": 2,
+    "consistentValence": 152,
+    "conflictValence": 0,
     "missingId": 0,
     "titleArtistExact": 152,
-    "missingValenceNameCandidates": 53
+    "missingValenceNameCandidates": 53,
+    "consistentValenceExact": 150,
+    "consistentValenceRounded": 2,
+    "missingValenceMappedIdCandidates": 23,
+    "missingValenceUnmappedTitleArtistCandidates": 30,
+    "missingValenceMultipleCandidateIds": 19,
+    "mappedIdCandidateIds": [
+      "S103",
+      "S104",
+      "S108",
+      "S117",
+      "S120",
+      "S139",
+      "S149",
+      "S202",
+      "S204",
+      "S208",
+      "S213",
+      "S214",
+      "S220",
+      "S227",
+      "S231",
+      "S233",
+      "S238",
+      "S241",
+      "S243",
+      "S250",
+      "S251",
+      "S257",
+      "S265"
+    ]
   },
   "rows": [
     {
@@ -810,10 +840,11 @@
     },
     {
       "id": "S366",
-      "status": "VALUE_CONFLICT",
+      "status": "MATCH_AFTER_3_DECIMAL_ROUNDING",
       "spotify": "3wn8HJNjkY4wzTBy35ZvQ6",
       "stored": 0.086,
-      "identityExact": true
+      "identityExact": true,
+      "note": "Source precision rounds to stored three-decimal value; not a substantive conflict."
     },
     {
       "id": "S367",
@@ -1440,10 +1471,11 @@
     },
     {
       "id": "S656",
-      "status": "VALUE_CONFLICT",
+      "status": "MATCH_AFTER_3_DECIMAL_ROUNDING",
       "spotify": "07b849p3xuq03EdlAo4CKX",
       "stored": 0.071,
-      "identityExact": true
+      "identityExact": true,
+      "note": "Source precision rounds to stored three-decimal value; not a substantive conflict."
     },
     {
       "id": "S657",
@@ -1637,5 +1669,6 @@
     }
   ],
   "explicitGenreRecovery": 20,
-  "limitations": "Source is historical Spotify metadata, not independent emotion labels or verified audio. No confidence promotion. Off-genre option needs explicit choice and label."
+  "limitations": "Source is historical Spotify metadata, not independent emotion labels or verified audio. No confidence promotion. Off-genre option needs explicit choice and label.",
+  "precisionNote": "S366 .0857 → .086 and S656 .0705 → .071, consistent with three-decimal rounding. No material Valence conflict among 152 checked. The 23 matching mapped IDs are candidate evidence, not independently verified emotion or licensed for import."
 }
