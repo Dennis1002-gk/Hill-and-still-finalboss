@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   let panel = null;
+  let activeTrack = null;
+  let activeMount = null;
   let youtubePlayer = null;
   let youtubeAPI = null;
   let generation = 0;
@@ -41,7 +43,7 @@
     return youtubeAPI;
   }
   const valid = (v, length) => typeof v === 'string' && (length === 11 ? /^[A-Za-z0-9_-]{11}$/.test(v) : /^[A-Za-z0-9]{22}$/.test(v));
-  function stop() { disposePlayer(); if (panel) { panel.remove(); panel = null; } }
+  function stop() { disposePlayer(); if (panel) { panel.remove(); panel = null; } activeTrack=null;activeMount=null; }
   function link(label, url) {
     const a = document.createElement('a');
     a.textContent = label; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -49,11 +51,15 @@
     return a;
   }
   function sourcesFor(id) {
-    return { ...window.HS_PLAYBACK_LINKS?.[id], ...window.HS_LISTENING_PLAYBACK_LINKS?.[id] };
+    const raw={...window.HS_PLAYBACK_LINKS?.[id],...window.HS_LISTENING_PLAYBACK_LINKS?.[id]};
+    const result={};if(valid(raw.youtube,11))result.youtube=raw.youtube;if(valid(raw.spotify,22))result.spotify=raw.spotify;return result;
   }
-  function open(sound, card) {
+  function open(sound, card, mount = null) {
+    // A delayed click from a removed list item must not stop the current track.
+    if (!card?.isConnected || (mount && !mount.isConnected)) return;
     stop();
     const id = String(sound.id || sound.ID || '');
+    activeTrack=id;activeMount=mount;
     const entry = sourcesFor(id);
     const yt = valid(entry.youtube, 11) ? entry.youtube : null;
     const sp = valid(entry.spotify, 22) ? entry.spotify : null;
@@ -62,6 +68,7 @@
     const query = encodeURIComponent(title + ' ' + artist + ' official');
     panel = document.createElement('section');
     panel.className = 'panel hs-playback';
+    const owner=panel;
     panel.setAttribute('aria-label', 'Trình phát nhạc');
     panel.style.cssText = 'grid-column:1/-1;min-width:0;margin:8px 0;padding:16px';
     const header = document.createElement('div');
@@ -70,16 +77,18 @@
     heading.textContent = title + ' — ' + artist;
     const close = document.createElement('button');
     close.type = 'button'; close.className = 'secondary'; close.textContent = 'Đóng trình phát';
-    close.addEventListener('click', stop);
+    close.addEventListener('click', () => { if (panel === owner && owner.isConnected) stop(); });
     header.append(heading, close);
     const notice = document.createElement('p');
-    notice.textContent = 'Trình phát của bên thứ ba; có thể có quảng cáo, giới hạn vùng hoặc bản nghe thử. Bản thu chưa được kiểm tra phát trực tiếp.';
+    notice.textContent = 'YouTube / Spotify — thời lượng phát tùy nền tảng.';
     notice.style.fontSize = '0.85rem';
     const frameHost = document.createElement('div');
     const controls = document.createElement('div');
     controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:8px 0';
     notice.setAttribute('role', 'status');
     function embed(provider, reason = '') {
+      if(panel!==owner||!owner.isConnected)return;
+      if(provider==='YouTube'&&!yt||provider==='Spotify'&&!sp)return;
       disposePlayer();
       const token = generation;
       frameHost.replaceChildren();
@@ -93,15 +102,15 @@
         iframe.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?enablejsapi=1&origin=' + encodeURIComponent(window.location.origin);
         iframe.style.aspectRatio = '16/9';
         iframe.style.minHeight = '200px';
-        notice.textContent = 'YouTube có thể phát toàn bài nếu video cho phép nhúng. Có thể có quảng cáo hoặc giới hạn vùng; bản thu chưa được kiểm tra phát trực tiếp.';
+        notice.textContent = 'YouTube · Thời lượng tùy video.';
       } else if (provider === 'Spotify' && sp) {
         iframe.src = 'https://open.spotify.com/embed/track/' + sp;
         iframe.height = '152';
-        notice.textContent = reason + 'Nếu Spotify chỉ phát Preview, hãy đăng nhập Spotify và kiểm tra trình duyệt cho phép phát nội dung được bảo vệ. ' + (yt ? 'Bạn cũng có thể chọn Nghe bằng YouTube.' : 'Bạn có thể mở đúng bài trên Spotify hoặc tìm trên YouTube.') + ' Thời lượng phát phụ thuộc nền tảng; chưa được kiểm chứng.';
+        notice.textContent = reason + 'Spotify · Có thể chỉ phát đoạn nghe thử.';
       } else return;
       frameHost.append(iframe);
       if (provider !== 'YouTube') return;
-      const active = () => generation === token && frameHost.isConnected && frameHost.contains(iframe);
+      const active = () => generation === token && panel===owner && frameHost.isConnected;
       function handleError(event) {
         if (!active()) return;
         const code = Number(event.data);
@@ -114,9 +123,8 @@
       }
       loadYouTubeAPI().then(YT => {
         if (!active()) return;
-        youtubePlayer = new YT.Player(iframe, {
-          events: { onError: handleError }
-        });
+        const player = new YT.Player(iframe, {events:{onError:handleError}});
+        if(active())youtubePlayer=player;else{try{player.destroy();}catch(_){}}
       }).catch(() => {
         if (!active()) return;
         notice.textContent = 'Không tải được bộ phát hiện lỗi tự động. Bạn vẫn có thể dùng trình phát hoặc chuyển nguồn bằng các nút bên trên.';
@@ -134,9 +142,14 @@
     else fallback.append(link('Tìm trên Spotify', 'https://open.spotify.com/search/' + query));
     if (!yt && !sp) notice.textContent = 'Chưa có mã bản thu đối chiếu. Hãy chọn đúng bài và nghệ sĩ trên nền tảng gốc; không tự phát một kết quả tìm kiếm.';
     panel.append(header, notice, controls, frameHost, fallback);
-    card.after(panel);
+    if(mount)mount.append(panel);else card.after(panel);
     if (yt) embed('YouTube'); else if (sp) embed('Spotify');
-    panel.scrollIntoView({block:'nearest',behavior:'smooth'});
+    if (panel === owner && owner.isConnected) owner.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
-  window.HSPlayback = { open, stop, sourcesFor };
+  function retainFor(mount,ids){
+    if(!panel)return false;
+    if(panel.isConnected&&activeMount===mount&&ids.includes(activeTrack))return true;
+    stop();return false;
+  }
+  window.HSPlayback = { open, stop, sourcesFor, retainFor };
 })();

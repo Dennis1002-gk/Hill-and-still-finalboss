@@ -1,0 +1,10 @@
+{
+  "version": "2.6.0-preview",
+  "checks": 653,
+  "profiles": 72,
+  "retainedTotal": 159,
+  "emptyAfterExpand": 0,
+  "oldEmptyAfterExpand": 0,
+  "initialStrictIdentical": 72,
+  "limitations": "Direct JS runtime with real catalog and synthetic user inputs; no browser or listening verification; not emotional accuracy evaluation."
+}

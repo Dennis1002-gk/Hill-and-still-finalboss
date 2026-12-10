@@ -492,3 +492,22 @@ p {
   gap: 8px;
   margin-top: 16px;
 }
+
+/* Discover: readable, progressively disclosed recommendations. */
+.discovery-guide{padding:18px 20px;margin:18px 0;line-height:1.55}
+.discovery-guide>div[role="status"]>strong{display:block;color:var(--ink);font-size:17px;margin-bottom:5px}
+.discovery-guide p{margin:5px 0;color:var(--muted)}
+.discovery-guide #discoveryGuidance{color:var(--warn);font-weight:600}
+.discovery-choices{display:grid;gap:10px;margin-top:14px}
+.discovery-choices label{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.discovery-choices input{margin:4px 0 0;accent-color:var(--lav);flex:none}
+.discovery-choices strong{display:block;color:var(--ink);font-size:13px}
+.discovery-choices small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+.discovery-details{margin-top:9px;font-size:12px;color:var(--muted)}
+.discovery-details summary{cursor:pointer;color:var(--lav);font-weight:600}
+.discovery-details[open] summary{margin-bottom:8px}
+.discovery-track-label{margin:6px 0;color:var(--mint);font-size:12px;font-weight:650}
+.discovery-track-label.is-reference{color:var(--warn)}
+.discovery-guide #restartDiscovery{margin-top:12px}
+.discovery-guide .hidden{display:none!important}
+@media(max-width:600px){.discovery-guide{padding:14px}.discovery-choices label{padding:9px}}

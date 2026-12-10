@@ -68,7 +68,7 @@
           <h1>Every feeling<br>has its <em>own rhythm.</em></h1>
           <p class="hero-lead">Có những lúc ta khó gọi tên cảm xúc của mình. HILL AND STILL giúp bạn khám phá những gợi ý âm nhạc dựa trên trạng thái hiện tại, mục tiêu cảm xúc và sở thích cá nhân.</p>
           <button class="primary" data-go="discover" type="button">Bắt đầu khám phá <span aria-hidden="true">↗</span></button>
-          <p class="micro-note">Không chẩn đoán · Không điều trị</p>
+          
         </div>
         <div class="hero-visual">
           <div class="hero-art" aria-label="Phong cảnh theo cảm xúc">
@@ -85,7 +85,7 @@
               <button type="button" class="mood-choice" data-hero-mood="tense" aria-pressed="false"><span class="mood-dot" style="--mood-swatch:#d9a9b7" aria-hidden="true"></span><span>Căng thẳng</span></button>
               <button type="button" class="mood-choice" data-hero-mood="restless" aria-pressed="false"><span class="mood-dot" style="--mood-swatch:#a6c6a0" aria-hidden="true"></span><span>Bồn chồn</span></button>
             </div>
-            <p class="mood-note">Tùy chỉnh không gian của bạn. Lựa chọn này chỉ thay đổi hình nền Main, không ảnh hưởng đến kết quả nghiên cứu.</p>
+            
           </section>
         </div>
       </section>
@@ -96,9 +96,9 @@
           <h2>Một hành trình khám phá, <span class="keep-together">bắt&nbsp;đầu</span> từ chính bạn.</h2>
         </div>
         <div class="how-steps">
-          <div class="how-step"><b>01</b><span><strong>Check in</strong><small>Stress · Energy · Mood</small></span></div>
-          <div class="how-step"><b>02</b><span><strong>Set your direction</strong><small>Goal · Genre preference</small></span></div>
-          <div class="how-step"><b>03</b><span><strong>Explore recommendations</strong><small>Top 5 · Explanation · Fit score</small></span></div>
+          <div class="how-step"><b>01</b><span><strong>Check in</strong></span></div>
+          <div class="how-step"><b>02</b><span><strong>Set your direction</strong></span></div>
+          <div class="how-step"><b>03</b><span><strong>Explore recommendations</strong></span></div>
         </div>
       </section>
     </section>
@@ -119,7 +119,7 @@
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="studyEntryTitle" style="margin-bottom:18px"><h2 id="studyEntryTitle">Tham gia nghiên cứu (tùy chọn)</h2><p>Chỉ tham gia nếu bạn tự nguyện và đã được giáo viên giải thích. Kết quả trước và sau trải nghiệm sẽ được gửi khi hoàn tất phiên nghiên cứu. Bạn có thể bỏ qua và khám phá nhạc ngay bên dưới.</p><p class="micro-note">Phiên nghiên cứu hiện đang xem trước, chưa mở thu thập dữ liệu thật.</p><a class="secondary" href="research-study.html">Xem quy trình nghiên cứu</a></section>
+      <section class="panel" aria-labelledby="studyEntryTitle" style="margin-bottom:18px"><h2 id="studyEntryTitle">Tham gia nghiên cứu (tùy chọn)</h2><p>Chỉ tham gia nếu bạn tự nguyện và đã được giáo viên giải thích. Kết quả trước và sau trải nghiệm sẽ được gửi khi hoàn tất phiên nghiên cứu. Bạn có thể bỏ qua và khám phá nhạc ngay bên dưới.</p><p>Hiện chưa mở thu thập dữ liệu thật.</p><a class="secondary" href="research-study.html">Xem quy trình nghiên cứu</a></section>
       <section class="panel checkin-panel discover-checkin" id="d-checkin">
         <div class="discover-panel-intro">
           <div>
@@ -161,23 +161,38 @@
               </label>
               <input id="researchCondition" type="hidden" value="C">
             </div>
-            <div class="condition-explainer"><strong>Khám phá tự do:</strong> Gợi ý dựa trên trạng thái, mục tiêu và sở thích. Không gửi dữ liệu nghiên cứu. Trình phát kết nối bên thứ ba khi bạn nhấn nghe.</div>
+            <div class="condition-explainer"><a class="text-button" href="#hsUsage" data-go="settings">Thông tin sử dụng và quyền riêng tư</a></div>
           </section>
         </div>
 
-        <div class="discover-submit-row">
-          <div class="submit-copy"><span>READY WHEN YOU ARE</span><p>Thông tin tự đánh giá được dùng tại thiết bị để tạo gợi ý; không gửi nghiên cứu.</p></div>
+        <div class="discover-submit-row" style="justify-content:flex-end">
+          
           <button id="makePlaylist" class="primary" type="button">Bắt đầu khám phá <span aria-hidden="true">↗</span></button>
         </div>
         <p id="researchStatus" class="status-line" role="status" aria-live="polite"></p>
       </section>
 
       <section class="panel results-panel hidden" id="d-top5">
-        <div class="panel-heading"><div><span class="step-number">02</span><div><p class="section-kicker">MATCHED TO YOUR INPUT</p><h2>Top 5 recommendations</h2></div></div><span class="pill" id="resultHint">Chưa tạo gợi ý</span></div>
-        <p class="section-copy">Danh sách được sàng lọc theo mục tiêu trước khi xếp hạng. Nhãn âm nhạc còn cần xác minh. Điểm tương thích không phải xác suất hay cam kết về thay đổi cảm xúc.</p>
-        <p class="section-copy">Bạn có thể tìm và nghe bài hát trên nền tảng nhạc quen thuộc, sau đó quay lại đánh giá. Không giới hạn thời gian.</p>
+        <div class="panel-heading"><div><span class="step-number">02</span><div><p class="section-kicker">MATCHED TO YOUR INPUT</p><h2 id="recommendationsHeading">Gợi ý âm nhạc cho bạn</h2></div></div><span class="pill" id="resultHint">Chưa tạo gợi ý</span></div>
+        
+        
+        <div id="discoveryOptions" class="condition-explainer discovery-guide hidden">
+          <div role="status" aria-live="polite">
+            <strong id="discoveryTitle"></strong>
+            <p id="discoveryStatus"></p>
+            <p id="discoveryGuidance" class="hidden"></p>
+          </div>
+          <div id="discoveryChoices" class="discovery-choices">
+            <label id="expandGenreChoice"><input type="checkbox" id="expandGenre"><span><strong>Xem thêm thể loại khác</strong></span></label>
+            <label id="includeProvisionalChoice"><input type="checkbox" id="includeProvisional"><span><strong>Xem bài tham khảo (dữ liệu lịch sử, độ tin cậy thấp)</strong></span></label>
+          </div>
+          <button id="undoDiscovery" class="secondary hidden" type="button">Hoàn tác bỏ bài gần nhất</button>
+          <button id="restartDiscovery" class="secondary hidden" type="button">Xem lại các bài đã gợi ý</button>
+          <details class="discovery-details"><summary>Vì sao hệ thống chọn những bài này?</summary><p id="discoveryTechnical"></p></details>
+        </div>
+        <div id="discoveryPlayer" aria-label="Trình phát bài hát đang nghe"></div>
         <div id="playlist" class="playlist"></div>
-        <div class="result-actions"><button id="refreshPlaylist" class="secondary hidden" type="button">↻ Tạo lại gợi ý</button><button class="text-button" id="finishExplore" data-show-research type="button">Chuyển đến đánh giá sau trải nghiệm ↓</button></div>
+        <div class="result-actions"><button id="refreshPlaylist" class="secondary hidden" type="button">↻ Xem bài khác</button><button class="text-button" id="finishExplore" data-show-research type="button">Đánh giá sau khi nghe ↓</button></div>
       </section>
 
       <section class="panel rest-panel hidden" id="d-rest">
@@ -213,14 +228,14 @@
     </section>
 
     <section class="main-view" id="view-mymusic" data-view="mymusic">
-      <section class="page-heading"><p class="section-kicker">MY MUSIC / YOUR COLLECTION</p><h1>Keep your <em>favourites.</em></h1><p>Những bài hát bạn lưu trong quá trình khám phá được giữ trên trình duyệt của thiết bị này.</p></section>
+      <section class="page-heading"><p class="section-kicker">MY MUSIC / YOUR COLLECTION</p><h1>Keep your <em>favourites.</em></h1></section>
       <section class="panel settings-panel">
         <div class="panel-heading"><div><span class="step-number">♪</span><div><p class="section-kicker">PERSONAL COLLECTION</p><h2>Bộ sưu tập của bạn</h2></div></div><span class="pill" id="myMusicCount">0 bài đã lưu</span></div>
         <label class="search-label" for="myLibrarySearch">Tìm bài hát hoặc nghệ sĩ
           <input id="myLibrarySearch" type="search" placeholder="Nhập tên bài hát hoặc nghệ sĩ...">
         </label>
         <div id="myLibrary" class="playlist library-list"><p class="empty-library">Bạn chưa lưu bài hát nào. Hãy khám phá Top 5 và lưu bài hát bạn muốn giữ lại.</p></div>
-        <p class="disclaimer">Bộ sưu tập chỉ lưu trên trình duyệt hiện tại; không đồng bộ lên Supabase.</p>
+        
       </section>
       <section class="panel settings-panel">
         <div class="panel-heading"><div><h2>Thư viện nghe nhạc V3</h2></div></div>
@@ -240,14 +255,14 @@
       <section class="page-heading"><p class="section-kicker">SETTINGS / PRIVACY</p><h1>Your space, <em>your rules.</em></h1><p>Quản lý dữ liệu lưu trên trình duyệt và xem thông tin kỹ thuật của phiên bản nghiên cứu.</p></section>
       <section class="panel settings-panel">
         <div class="setting-row"><div><strong>Recommendation profile</strong><p>Xóa các tín hiệu yêu thích và phản hồi được lưu trên thiết bị này.</p></div><button id="resetProfile" class="secondary" type="button">Đặt lại hồ sơ</button></div>
-        <div class="setting-row"><div><strong>Bộ bài gợi ý</strong><p>Danh mục dùng cho trải nghiệm A/B/C/D.</p></div><span class="setting-value" id="libraryCount">1040 tracks · V2.3 preview</span></div>
+        <div class="setting-row"><div><strong>Bộ bài gợi ý</strong><p>Danh mục dùng cho trải nghiệm A/B/C/D.</p></div><span class="setting-value" id="libraryCount">1040 tracks · Discover V2.8 preview</span></div>
         <div class="setting-row"><div><strong>Research privacy</strong><p>Bản xem trước không gửi dữ liệu nghiên cứu lên Supabase.</p></div><span class="setting-value">ANONYMOUS CODE</span></div>
-        <p class="disclaimer">HILL AND STILL là công cụ khám phá âm nhạc dựa trên tự đánh giá và metadata. Hệ thống không phải công cụ chẩn đoán, tư vấn hoặc điều trị sức khỏe.</p>
+        <section id="hsUsage" aria-labelledby="hsUsageTitle"><h3 id="hsUsageTitle">Thông tin sử dụng và quyền riêng tư</h3><p>HILL AND STILL gợi ý âm nhạc theo tự đánh giá, mục tiêu và sở thích. Gợi ý không bảo đảm cải thiện cảm xúc và không thay thế chẩn đoán, tư vấn hay điều trị sức khỏe. Thông tin cảm xúc và phản hồi khám phá chỉ dùng trong trang đang mở; bài yêu thích lưu trên trình duyệt này. Bản xem trước không gửi dữ liệu nghiên cứu. Khi chọn nghe, trình phát kết nối YouTube hoặc Spotify; khả năng phát và thời lượng phụ thuộc nền tảng. Nhãn bài tham khảo có thể thiếu dữ liệu hoặc chưa được xác minh. Bạn có thể bỏ qua bất kỳ bài nào.</p></section>
       </section>
     </section>
   </main>
 
-  <footer class="footer"><span class="footer-mark">H</span><strong>HILL AND STILL</strong><small>FIND YOUR OWN RHYTHM</small><p>Music discovery, not diagnosis or treatment.</p></footer>
+  <footer class="footer"><span class="footer-mark">H</span><strong>HILL AND STILL</strong><small>FIND YOUR OWN RHYTHM</small></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data/sounds.js"></script>
@@ -256,6 +271,8 @@
   <script src="data/playback-links.js"></script>
   <script src="data/listening-catalog.js"></script>
   <script src="playback.js"></script>
+  <script src="ai/discovery-v24.js"></script>
+  <script src="ai/discovery-ui.js"></script>
   <script src="app.js"></script>
 
   <script>

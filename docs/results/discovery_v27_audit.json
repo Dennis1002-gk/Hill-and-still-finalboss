@@ -1,0 +1,9 @@
+{
+  "version": "2.7.0-preview",
+  "checks": 657,
+  "profiles": 72,
+  "undoRestored": 72,
+  "persistentDislikes": 72,
+  "initialStrictIdentical": 72,
+  "limitations": "Direct JS runtime real catalog synthetic profiles; no actual browser interaction, storage quota or playback test; no new emotional accuracy evidence."
+}
