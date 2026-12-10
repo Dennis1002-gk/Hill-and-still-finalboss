@@ -1,0 +1,109 @@
+"""Run Playwright smoke checks against the private Work preview."""
+import argparse
+import json
+import re
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+
+MOCK_PLAYER = (
+    "window.YT={Player:function(el,cfg){"
+    "window.failYouTube=()=>cfg.events.onError({data:150});this.destroy=()=>{};"
+    "}};window.onYouTubeIframeAPIReady();"
+)
+
+
+def verify(browser, url, width):
+    page = browser.new_page(
+        viewport={"width": width, "height": 900},
+        reduced_motion="reduce" if width < 400 else "no-preference",
+    )
+    page.set_default_timeout(12000)
+    errors, requests = [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("request", lambda request: requests.append((request.method, urlsplit(request.url).hostname or "")))
+    page.route("https://www.youtube.com/iframe_api",
+               lambda route: route.fulfill(content_type="application/javascript", body=MOCK_PLAYER))
+    page.route(re.compile(r"https://(?:www\.youtube-nocookie\.com|open\.spotify\.com)/"),
+               lambda route: route.fulfill(content_type="text/html", body="Mock provider"))
+    cdp = page.context.new_cdp_session(page)
+    cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
+    cdp.send("Network.enable")
+    cdp.send("Network.emulateNetworkConditions",
+             {"offline": False, "latency": 100, "downloadThroughput": 200000, "uploadThroughput": 90000})
+    page.goto(url, wait_until="load")
+    page.get_by_role("button", name="Bình yên", exact=True).click()
+    page.wait_for_function("document.querySelector('#heroSceneName').textContent === 'Suối giữa rừng'")
+    page.locator('[data-go="discover"]').click()
+    make = page.locator("#makePlaylist")
+    tracks = page.locator("#playlist article")
+
+    page.locator("#goal").select_option("energize")
+    page.locator("#genre").select_option("ballad")
+    make.click()
+    assert page.locator("#d-top5").is_hidden()
+    offer = page.locator("#showOtherGenres")
+    assert offer.is_visible()
+    assert "tham khảo" in offer.inner_text() and page.locator("#otherGenreNote").is_visible()
+    offer.click()
+    assert tracks.count() == 5
+    assert all("Ngoài thể loại" in label for label in page.locator("#playlist .discovery-track-label").all_text_contents())
+
+    page.locator("#goal").select_option("calm")
+    page.locator("#genre").select_option("any")
+    make.click()
+    assert tracks.count() == 5
+    assert page.locator("#playlist .is-reference").count() == 0
+    actions = tracks.first.locator(".track-actions button")
+    assert actions.count() == 5
+    ys = actions.evaluate_all("(buttons)=>buttons.map(button=>button.getBoundingClientRect().top)")
+    assert all(y1 < y2 for y1, y2 in zip(ys, ys[1:]))
+    tracks.first.get_by_role("button", name="♡ Yêu thích").click()
+    tracks.nth(1).get_by_role("button", name="Không hợp mục tiêu").click()
+    page.locator("#undoDiscovery").click()
+    assessment = page.locator("#finishExplore")
+    assert abs(assessment.bounding_box()["x"] + assessment.bounding_box()["width"] / 2 - width / 2) < 2
+    assessment.click()
+    assert page.locator("#d-research").is_visible()
+    assert page.locator("#submitResearch").is_disabled()
+    assert not any(any(provider in host for provider in ("spotify", "youtube", "supabase")) for _, host in requests)
+
+    page.get_by_role("button", name="Thư viện", exact=True).click()
+    assert page.locator("#myLibrary article").count() == 1
+    page.locator("#listeningNext").click()
+    assert page.locator("#listeningPrev").is_enabled()
+    page.locator("#listeningSearch").fill("In the End")
+    track = page.locator("#listeningTracks article").filter(has_text="Linkin Park").first
+    track.get_by_role("button", name="Nghe nhạc").click()
+    page.wait_for_function("typeof window.failYouTube === 'function'")
+    page.evaluate("window.failYouTube()")
+    frame = page.locator(".hs-playback iframe")
+    assert frame.count() == 1
+    assert frame.get_attribute("src") == "https://open.spotify.com/embed/track/60a0Rd6pjrkxjPbaKzXjfq"
+    page.get_by_role("button", name="Đóng trình phát").click()
+    assert frame.count() == 0
+    page.get_by_role("button", name="Cài đặt", exact=True).click()
+    assert page.locator("#hsUsage").is_visible()
+    assert not errors, errors
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert not any(method != "GET" for method, _ in requests)
+    timing = page.evaluate("""() => ({
+        contentful_paint_ms: Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0),
+        dom_content_loaded_ms: Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)
+    })""")
+    page.close()
+    return {"viewport": width, "status": "passed", **timing}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("url")
+    parser.add_argument("--chromium")
+    args = parser.parse_args()
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=args.chromium)
+        try:
+            print(json.dumps([verify(browser, args.url, width) for width in (320, 390, 1440)], indent=2))
+        finally:
+            browser.close()

@@ -154,9 +154,12 @@
     return taste?{id,vote:'dislike'}:previous||null;
   }
 
+  // Pinned audit: data/v3/feature_completion_1516.csv blob a4910ce5f240b40417c273b0786e97076e8b7085
+  // Hold contradictory identity or Valence/energy/tempo observations from free reference only.
+  const REFERENCE_REVIEW_HOLD=new Set(["S358","S372","S384","S442","S449","S452","S454","S458","S465","S474","S476","S478","S489","S491","S494","S500","S502","S504","S509","S511","S514","S517","S518","S521","S523","S527","S528","S529","S531","S534","S535","S541","S542","S553","S570","S574","S581","S582","S583","S597","S598","S599","S600","S662","S666","S667","S671","S673","S675","S676","S681","S682","S683","S688","S693","S696","S701","S702","S706","S712","S721","S722","S723","S724","S727","S734","S737","S739","S743","S748","S749","S750","S751","S758","S767","S770","S773","S774","S775","S777","S792","S793","S796","S805","S806","S808","S809","S813","S818","S821","S823","S833","S840","S845","S847","S855","S856","S860","S863","S865","S871","S873","S874","S875","S876","S877","S878","S891","S894","S896","S902","S903","S909","S910","S911","S916","S924","S933","S935","S942","S952","S956","S958","S959","S962","S969","S971","S974","S976","S977","S978","S991","S994","S998","S1002","S1003","S1005","S1007","S1010","S1012","S1018","S1019","S1020","S1026","S1027","S1029","S1040"]);
   // Source ID agreement is internal provenance, NOT verified accuracy or full playback.
   function referenceEvidence(track,sourcesFor){
-    if(typeof sourcesFor!=='function'||!Number.isFinite(track.valence)||track.valence<0||track.valence>1)return false;
+    if(REFERENCE_REVIEW_HOLD.has(track.id)||typeof sourcesFor!=='function'||!Number.isFinite(track.valence)||track.valence<0||track.valence>1)return false;
     const parts=String(track.source||'').split(';');
     if(!['VietnamMusicData','SpotifyMusicCSV','SpotifyTracks2022'].includes(parts[0]))return false;
     const ids=parts.filter(p=>/^[A-Za-z0-9]{22}$/.test(p));
@@ -165,13 +168,18 @@
   // Keep the strict pool intact. Only an explicit reference choice admits
   // low-confidence, internally linked dataset rows with a nonmissing valence.
   function rankForDiscovery(args){
-    const strict=catalogRank({...args,allowLow:false});
+    // catalogRank computes the same scores and pre-filter statistics for all
+    // consent flags. Derive strict and reference tiers from one scored pass.
     const expanded=catalogRank({...args,allowLow:true,allowRelated:true});
+    const strict={...expanded,items:expanded.items.filter(r=>r.discovery.quality>0&&(r.discovery.exact||args.allowRelated))};
     const references=expanded.items.filter(r=>!r.discovery.quality&&!r.discovery.incomplete&&referenceEvidence(r.sound,args.sourcesFor))
       .map(r=>({...r,discovery:{...r.discovery,reference:true},reason:r.reason+' Dữ liệu lịch sử có mã Spotify trùng nguồn phát đã lưu; chưa kiểm chứng độc lập.'}));
     const referenceExact=references.filter(r=>r.discovery.exact).length;
     const permitted=references.filter(r=>r.discovery.exact||args.allowRelated);
-    const items=args.allowReference?[...strict.items,...permitted]:strict.items;
+    // Exact genre stays ahead of out-of-genre tracks even after both opt-ins.
+    // Within each genre tier, preserve strict-before-reference and score order.
+    const combined=args.allowReference?[...strict.items,...permitted]:strict.items;
+    const items=args.allowRelated&&args.allowReference?combined.filter(r=>r.discovery.exact).concat(combined.filter(r=>!r.discovery.exact)):combined;
     return {...strict,items,stats:{...strict.stats,eligible:items.length,referenceExact,referenceOther:references.length-referenceExact}};
   }
   // Distinguish absence in the original pool from rejection/history exhaustion.

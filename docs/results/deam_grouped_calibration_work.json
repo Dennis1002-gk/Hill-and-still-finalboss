@@ -1,0 +1,103 @@
+{
+  "feature_sha256": "f09044497e415fe22b999051cdee59d479db2486f73f896603ae4f7fe73c0ff6",
+  "metadata_sha256": "3d1d5ab42e852803a770f2cfbd685c6b464e1ebe76f26b0e10954597902b90f8",
+  "sklearn": "1.8.0",
+  "seed": 42,
+  "rows_excluded_without_artist": 0,
+  "splits": {
+    "train": {
+      "rows": 939,
+      "groups": 453
+    },
+    "validation": {
+      "rows": 268,
+      "groups": 151
+    },
+    "calibration": {
+      "rows": 220,
+      "groups": 151
+    },
+    "test": {
+      "rows": 375,
+      "groups": 189
+    }
+  },
+  "validation_mae": {
+    "mean": 1.091081632571964,
+    "ridge": 0.7375715395150974,
+    "extra_trees": 0.7362104450959484
+  },
+  "selected": "extra_trees",
+  "holdout_baseline": {
+    "valence": {
+      "mae": 1.0190541839270921,
+      "rmse": 1.2214538213340793,
+      "r2": -0.0036708613884812724,
+      "ccc": 0.0
+    },
+    "arousal": {
+      "mae": 1.1020400773267054,
+      "rmse": 1.3086010200013827,
+      "r2": -0.008746275000706794,
+      "ccc": 1.2874072175381545e-30
+    }
+  },
+  "selected_minus_baseline_mae_group_bootstrap_ci95": {
+    "valence": [
+      -0.39155552578129105,
+      -0.23880328928116062
+    ],
+    "arousal": [
+      -0.49887806640582516,
+      -0.3408686561576035
+    ]
+  },
+  "holdout_selected": {
+    "valence": {
+      "mae": 0.6997936304761904,
+      "rmse": 0.8881363159576735,
+      "r2": 0.469364295974415,
+      "ccc": 0.5960601704362747
+    },
+    "arousal": {
+      "mae": 0.6836275980952381,
+      "rmse": 0.847786627434196,
+      "r2": 0.576610036376777,
+      "ccc": 0.7012774163353699
+    }
+  },
+  "calibration": {
+    "nominal": 0.9,
+    "radius_1_to_9_scale": 1.9730547619047591,
+    "row_coverage": 0.9493333333333334,
+    "group_joint_coverage": 0.91005291005291
+  },
+  "feature_distance": {
+    "calibration_percentile": 0.95,
+    "threshold": 14.68108535943786,
+    "holdout_withheld": 24,
+    "accepted_metrics": {
+      "valence": {
+        "mae": 0.7058704585537917,
+        "rmse": 0.8954361937892457,
+        "r2": 0.4586517679181894,
+        "ccc": 0.5861548966801412
+      },
+      "arousal": {
+        "mae": 0.6840448656898656,
+        "rmse": 0.8528389116296463,
+        "r2": 0.5739980830436007,
+        "ccc": 0.6989731438338417
+      }
+    }
+  },
+  "direction_withheld_due_to_uncertainty_or_distance": {
+    "valence": 375,
+    "arousal": 366
+  },
+  "limitations": [
+    "Reused DEAM corpus with a deterministic internal split. No independent artist-alias, audio-fingerprint or external validation.",
+    "Distance percentile is an abstention proxy. Out-of-distribution detection is unvalidated.",
+    "No waveform extraction, model export, catalog inference or evidence of listener benefit."
+  ]
+}

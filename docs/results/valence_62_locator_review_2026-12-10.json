@@ -1,0 +1,2052 @@
+{
+  "scope": "62 previously mapped missing-Valence candidates, prior evidence rows, not new source value verification",
+  "evidenceBlob": "edc45ae2f64967cd04b3780b9bbb752e42d7d668",
+  "scannedLines": [
+    1,
+    2200
+  ],
+  "stagingBlob": "306ab46c09edd787f9e41b4483c56b68d5c0a6df",
+  "counts": {
+    "matchedValenceLocator": 62,
+    "noLocator": 0,
+    "singleSource": 39,
+    "multiSource": 23,
+    "priorSameIdConflict": 1,
+    "otherUnconfirmed": 0
+  },
+  "rows": [
+    {
+      "id": "S032",
+      "spotify": "2xLMifQCjDGFmkHkpNLD9h",
+      "title": "Sicko Mode",
+      "artist": "Travis Scott",
+      "candidateCount": 2,
+      "sourceCount": 4,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "51753",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "53051",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "1871",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "6221",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "11227",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "18348",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "19758",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "23040",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "music",
+          "revision": "1e1b9c1f45ec827f2f5d2b13266ef2a62af95f3a",
+          "blob": "20af34a9382b4206874151a8390c1b3956d0b869",
+          "logical_record": "254",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "music",
+          "revision": "1e1b9c1f45ec827f2f5d2b13266ef2a62af95f3a",
+          "blob": "20af34a9382b4206874151a8390c1b3956d0b869",
+          "logical_record": "754",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "15963",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S045",
+      "spotify": "1mea3bSkSGXuIRvnydlB5b",
+      "title": "Viva La Vida",
+      "artist": "Coldplay",
+      "candidateCount": 1,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "1880",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "3026",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "13857",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "42",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S060",
+      "spotify": "4kJWtxDDNb9oAk3h7sX3N4",
+      "title": "Strobe",
+      "artist": "deadmau5",
+      "candidateCount": 2,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "32860",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "83757",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S061",
+      "spotify": "6dfXwa0dI1sBm4CIePuOYM",
+      "title": "Levels",
+      "artist": "Avicii",
+      "candidateCount": 3,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "31802",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S070",
+      "spotify": "3weNRklVDqb4Rr5MhKBR3D",
+      "title": "Nuvole Bianche",
+      "artist": "Ludovico Einaudi",
+      "candidateCount": 1,
+      "sourceCount": 3,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "4036",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "16313",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "music",
+          "revision": "1e1b9c1f45ec827f2f5d2b13266ef2a62af95f3a",
+          "blob": "20af34a9382b4206874151a8390c1b3956d0b869",
+          "logical_record": "1613",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "531",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S072",
+      "spotify": "0Dkibk70FDp6t7eOZNemNQ",
+      "title": "Una Mattina",
+      "artist": "Ludovico Einaudi",
+      "candidateCount": 1,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "4066",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "16461",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "532",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S073",
+      "spotify": "14rZjW3RioG7WesZhYESso",
+      "title": "Comptine d'un autre été: L'après-midi",
+      "artist": "Yann Tiersen",
+      "candidateCount": 1,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "4076",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "36079",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "9247",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S086",
+      "spotify": "6kkwzB6hXLIONkEk9JciA6",
+      "title": "Weightless",
+      "artist": "Marconi Union",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "4032",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S090",
+      "spotify": "5626KdflSKfeDK7RJQfSrE",
+      "title": "Says",
+      "artist": "Nils Frahm",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "4553",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S092",
+      "spotify": "6Xajr512QEGAZ20bqAWkyT",
+      "title": "Near Light",
+      "artist": "Ólafur Arnalds",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "4381",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S093",
+      "spotify": "5RqKo9P4DLA0bVyY70cWkr",
+      "title": "Saman",
+      "artist": "Ólafur Arnalds",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "4245",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S094",
+      "spotify": "25zykbJGBYXYjnq5VyhO3N",
+      "title": "Ambre",
+      "artist": "Nils Frahm",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "4478",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S095",
+      "spotify": "6wMTeVootJ8RdCLNOZy5Km",
+      "title": "Open Eye Signal",
+      "artist": "Jon Hopkins",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "1130",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "22892",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S096",
+      "spotify": "2MZSXhq4XDJWu6coGoXX1V",
+      "title": "Avril 14th",
+      "artist": "Aphex Twin",
+      "candidateCount": 1,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "4241",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "32636",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "9028",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S097",
+      "spotify": "4wajJ1o7jWIg62YqpkHC7S",
+      "title": "Weird Fishes/Arpeggi",
+      "artist": "Radiohead",
+      "candidateCount": 1,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "2613",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "76",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S099",
+      "spotify": "4Y2W4zKa3q72ztbkA0r8Va",
+      "title": "Dayvan Cowboy",
+      "artist": "Boards of Canada",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "4541",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "111147",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S103",
+      "spotify": "7oX6qKTnKeVG6iT0qG1i29",
+      "title": "Bông Hoa Đẹp Nhất",
+      "artist": "Quân A.P",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "194",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "792",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "1983",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S104",
+      "spotify": "2IRMoSVwaDxBw0huQabuKY",
+      "title": "Đừng Hỏi Em",
+      "artist": "Mỹ Tâm",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "2125",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S108",
+      "spotify": "2bxZcLEdwoyzrlm39Uqtmd",
+      "title": "Nắm Lấy Tay Anh",
+      "artist": "Tuấn Hưng",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "1446",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S117",
+      "spotify": "5wOpabdhyumRX782o8J4rS",
+      "title": "Mặt Trời Của Em",
+      "artist": "Phương Ly",
+      "candidateCount": 3,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "331",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S120",
+      "spotify": "6qtrL9Np30qyQpy1Od4AmG",
+      "title": "Anh Nhà Ở Đâu Thế",
+      "artist": "Amee",
+      "candidateCount": 2,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "216",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S139",
+      "spotify": "5vODf231esazyTFBRN6Tdc",
+      "title": "Cause I Love You",
+      "artist": "Noo Phước Thịnh",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "218",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "1413",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S149",
+      "spotify": "1ZrADntHAYV84R2y1Op3Eg",
+      "title": "Bùa Yêu",
+      "artist": "Bích Phương",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "1160",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S156",
+      "spotify": "6F5c58TMEs1byxUstkzVeM",
+      "title": "Roar",
+      "artist": "Katy Perry",
+      "candidateCount": 2,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "2383",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "2510",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "30449",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S171",
+      "spotify": "50kpGaPAhYJ3sGmk6vplg0",
+      "title": "Love Yourself",
+      "artist": "Justin Bieber",
+      "candidateCount": 1,
+      "sourceCount": 3,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "81401",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "23902",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "30447",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "14073",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S172",
+      "spotify": "273dCMFseLcVsoSWx59IoE",
+      "title": "Bad Blood",
+      "artist": "Taylor Swift",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "30622",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S173",
+      "spotify": "1u8c2t2Cy7UBoG4ArRcF5g",
+      "title": "Blank Space",
+      "artist": "Taylor Swift",
+      "candidateCount": 2,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "81138",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "1721",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "30461",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S174",
+      "spotify": "2dLLR6qlu5UJ5gk0dKz0h3",
+      "title": "Royals",
+      "artist": "Lorde",
+      "candidateCount": 1,
+      "sourceCount": 3,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "1081",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "2071",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "22843",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "music",
+          "revision": "1e1b9c1f45ec827f2f5d2b13266ef2a62af95f3a",
+          "blob": "20af34a9382b4206874151a8390c1b3956d0b869",
+          "logical_record": "868",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "16189",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S178",
+      "spotify": "3U4isOIWM3VvDubwSI3y7a",
+      "title": "All of Me",
+      "artist": "John Legend",
+      "candidateCount": 3,
+      "sourceCount": 4,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "103008",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "1230",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "1749",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "20680",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "26602",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "30451",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "music",
+          "revision": "1e1b9c1f45ec827f2f5d2b13266ef2a62af95f3a",
+          "blob": "20af34a9382b4206874151a8390c1b3956d0b869",
+          "logical_record": "805",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "10617",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S182",
+      "spotify": "7Ie9W94M7OjPoZVV216Xus",
+      "title": "Not Afraid",
+      "artist": "Eminem",
+      "candidateCount": 1,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "51370",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "130",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S184",
+      "spotify": "6HZILIRieu8S0iqY8kIKhj",
+      "title": "DNA.",
+      "artist": "Kendrick Lamar",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "7695",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "23317",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S191",
+      "spotify": "0nbXyq5TXYPCO7pr3N8S4I",
+      "title": "The Box",
+      "artist": "Roddy Ricch",
+      "candidateCount": 1,
+      "sourceCount": 3,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "5509",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "9019",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "11185",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "18300",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "19708",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "21385",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "23101",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "30198",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "music",
+          "revision": "1e1b9c1f45ec827f2f5d2b13266ef2a62af95f3a",
+          "blob": "20af34a9382b4206874151a8390c1b3956d0b869",
+          "logical_record": "502",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "19237",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S196",
+      "spotify": "1k1Bqnv2R0uJXQN4u6LKYt",
+      "title": "Ain't No Sunshine",
+      "artist": "Bill Withers",
+      "candidateCount": 1,
+      "sourceCount": 3,
+      "priorConsistency": "CONFLICT_REVIEW",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "37254",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "103420",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "22096",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "26772",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "2058",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S200",
+      "spotify": "3z8h0TU7ReDPLIbEnYhWZb",
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "candidateCount": 5,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "91654",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S202",
+      "spotify": "3b34161QoxLwsqhWSPy9i5",
+      "title": "Thanh Xuân",
+      "artist": "Da LAB",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "182",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "946",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "1950",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S204",
+      "spotify": "1MiJk3dXC5jzhvLFP0dUM7",
+      "title": "Thức Giấc",
+      "artist": "Da LAB",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "12",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "2313",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S208",
+      "spotify": "1503Da6qbgNifRnRwIjtZe",
+      "title": "Vùng Ký Ức",
+      "artist": "Chillies",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "1235",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "2027",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S213",
+      "spotify": "7oBUoEbCDF748UkHnLusUB",
+      "title": "Chuyện Rằng",
+      "artist": "Thịnh Suy",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "47",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "1049",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "1947",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S214",
+      "spotify": "16YX7SfThwFHdSYYWO6VaL",
+      "title": "Một Cú Lừa",
+      "artist": "Bích Phương",
+      "candidateCount": 2,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "2004",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S220",
+      "spotify": "2vi7mKwVAYDM4OkiTOn8Ng",
+      "title": "Ai Là Người Thương Em",
+      "artist": "Quân A.P",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "597",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S227",
+      "spotify": "6HGOxrNik4iPurqStawTFQ",
+      "title": "Making My Way",
+      "artist": "Sơn Tùng M-TP",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "66",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S231",
+      "spotify": "0Cy7uOfTjJrmHkNEPBBZxf",
+      "title": "Bên Trên Tầng Lầu",
+      "artist": "Tăng Duy Tân",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "255",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "837",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "1933",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S233",
+      "spotify": "1jtrGtWxnZUeKtSN4Xxh1e",
+      "title": "Dạ Vũ",
+      "artist": "Tăng Duy Tân",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "649",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "1362",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S238",
+      "spotify": "45Mswno1F7FoZkcmQkp7fi",
+      "title": "Thích Em Hơi Nhiều",
+      "artist": "Wren Evans",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "26",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S241",
+      "spotify": "7bFFUPBiF15n8m8RziqS4o",
+      "title": "dự báo thời tiết hôm nay mưa",
+      "artist": "GREY D",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "25",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S243",
+      "spotify": "5U30iZBlmxkpHqzb1OSnBS",
+      "title": "Yêu 5",
+      "artist": "Rhymastic",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "196",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "1380",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "2329",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S250",
+      "spotify": "3um9XWTQKYoNUgwkywCRJ8",
+      "title": "Sáng Mắt Chưa",
+      "artist": "Trúc Nhân",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "463",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S251",
+      "spotify": "04bm7NsIhRfTlLGDoKMEw8",
+      "title": "Có Không Giữ Mất Đừng Tìm",
+      "artist": "Trúc Nhân",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "232",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S257",
+      "spotify": "4tjWbnuqRtd1VIdPqiSSkn",
+      "title": "Đừng Yêu Nữa, Em Mệt Rồi",
+      "artist": "MIN",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "847",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S265",
+      "spotify": "2PspjfdPnw78FIkUypoluk",
+      "title": "Trái Tim Em Cũng Biết Đau",
+      "artist": "Bảo Anh",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "vn",
+          "revision": "afb089ff3d71ffa23d62b5c92000268747afe513",
+          "blob": "d21b83930ed82d768dc83be69a42e47f44dece2d",
+          "logical_record": "1411",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S271",
+      "spotify": "0V3wPSX9ygBnCm8psDIegu",
+      "title": "Anti-Hero",
+      "artist": "Taylor Swift",
+      "candidateCount": 1,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "music",
+          "revision": "1e1b9c1f45ec827f2f5d2b13266ef2a62af95f3a",
+          "blob": "20af34a9382b4206874151a8390c1b3956d0b869",
+          "logical_record": "838",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "12490",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S273",
+      "spotify": "1D4PL9B8gOg78jiHg3FvBb",
+      "title": "Love Story",
+      "artist": "Taylor Swift",
+      "candidateCount": 2,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "81912",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S275",
+      "spotify": "7qEHsqek33rTcFNT9PFqLf",
+      "title": "Someone You Loved",
+      "artist": "Lewis Capaldi",
+      "candidateCount": 3,
+      "sourceCount": 3,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "81423",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "719",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "1305",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "18335",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "19745",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "23117",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "30219",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "19187",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S278",
+      "spotify": "3ZCTVFBt2Brf31RLEnCkWJ",
+      "title": "everything i wanted",
+      "artist": "Billie Eilish",
+      "candidateCount": 1,
+      "sourceCount": 3,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "31051",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "690",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "1549",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "5262",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "18320",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "19730",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "21565",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "22941",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "30211",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "18572",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S280",
+      "spotify": "7hDVYcQq6MxkdJGweuCtl9",
+      "title": "Ocean Eyes",
+      "artist": "Billie Eilish",
+      "candidateCount": 2,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "31157",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "22105",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S281",
+      "spotify": "5wANPM4fQCJwkGd4rN57mH",
+      "title": "drivers license",
+      "artist": "Olivia Rodrigo",
+      "candidateCount": 1,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "81406",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "18621",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S282",
+      "spotify": "4ZtFanR9U6ndgddUvNcjcG",
+      "title": "good 4 u",
+      "artist": "Olivia Rodrigo",
+      "candidateCount": 1,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "81703",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "18619",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S283",
+      "spotify": "5CZ40GBx1sQ9agT82CLQCT",
+      "title": "traitor",
+      "artist": "Olivia Rodrigo",
+      "candidateCount": 1,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "81658",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "18620",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S296",
+      "spotify": "1euRAecw6xEwkt6lPXMbFP",
+      "title": "Shivers",
+      "artist": "Ed Sheeran",
+      "candidateCount": 2,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "sp",
+          "revision": "7f30456404a1a8e9f5f5319874f5fe30f00417f4",
+          "blob": "623114a306a820ed68a77be900643aa1f10764f8",
+          "logical_record": "81237",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S297",
+      "spotify": "7LVHVU3tWfcxj5aiPFEW4Q",
+      "title": "Fix You",
+      "artist": "Coldplay",
+      "candidateCount": 1,
+      "sourceCount": 3,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "3025",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "music",
+          "revision": "1e1b9c1f45ec827f2f5d2b13266ef2a62af95f3a",
+          "blob": "20af34a9382b4206874151a8390c1b3956d0b869",
+          "logical_record": "835",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "50",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S299",
+      "spotify": "0BCPKOYdS2jbQ8iyB56Zns",
+      "title": "Clocks",
+      "artist": "Coldplay",
+      "candidateCount": 1,
+      "sourceCount": 1,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "3268",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    },
+    {
+      "id": "S300",
+      "spotify": "0FDzzruyVECATHXKHFs9eJ",
+      "title": "A Sky Full of Stars",
+      "artist": "Coldplay",
+      "candidateCount": 5,
+      "sourceCount": 2,
+      "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+      "locators": [
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "518",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "2972",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "tidy",
+          "revision": "0880eb1f0ce5cbf229bead72c4e17dd19cfd1eb3",
+          "blob": "ee61502c75c7e9a3c68ecf689a9604c834d02139",
+          "logical_record": "11846",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        },
+        {
+          "source": "sy",
+          "revision": "a8657f74d5189955cff3ef662cd3231e26ee58b1",
+          "blob": "f24bb98a5d194dee3e3830bf4284f97c35046ab3",
+          "logical_record": "46",
+          "match_basis": "TITLE_ARTIST_CANDIDATE",
+          "rights": "SPOTIFY_DERIVED_REUSE_UNCONFIRMED"
+        }
+      ],
+      "decision": "REVIEW_EXACT_SOURCE_VALUE_AND_RIGHTS"
+    }
+  ],
+  "limitations": "All candidate source values and rights remain unconfirmed. Multiple Spotify-derived sources may share upstream data and are not independent affect measurements."
+}

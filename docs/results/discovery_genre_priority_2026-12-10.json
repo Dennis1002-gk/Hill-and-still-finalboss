@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "profiles": 72,
+    "withSpecificGenre": 66,
+    "displacedBefore": 18,
+    "displacedAfter": 0,
+    "strictUnchanged": 72,
+    "sameGenreUnchanged": 72,
+    "expandedFull": 72,
+    "checks": 360
+  },
+  "regression": {
+    "checks": 720,
+    "profiles": 144,
+    "full": 144,
+    "wrongGenre": 0
+  },
+  "execution": "Actual repository JS in compatibility harness. Native Node and browser not run.",
+  "policy": "Exact genre first after explicit reference and related-genre opt-ins; within genre preserve strict-before-reference and score order. Existing retained results and exclusions still respected."
+}

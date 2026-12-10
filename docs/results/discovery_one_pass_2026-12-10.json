@@ -1,0 +1,21 @@
+{
+  "firstComparison": {
+    "profiles": 72,
+    "flagCombinations": 288,
+    "wholeResultMatches": 288,
+    "beforeCalls": 576,
+    "afterCalls": 288,
+    "stress": 5,
+    "energy": 3,
+    "mood": "neutral"
+  },
+  "boundaryComparison": {
+    "checks": 577,
+    "profiles": 72,
+    "flagCombinations": 288,
+    "beforeCalls": 576,
+    "afterCalls": 288
+  },
+  "execution": "Actual repository JS executed in compatibility harness; native wrapper and browser not run.",
+  "interpretation": "Scoring invocations reduced by 50%; no measured wall-clock or user efficacy claim."
+}

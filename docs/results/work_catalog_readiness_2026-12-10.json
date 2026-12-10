@@ -1,0 +1,277 @@
+{
+  "recommendation_rows": 1040,
+  "listening_rows": 1524,
+  "recommendation_with_source": 1008,
+  "listening_with_source": 1524,
+  "recommendation_missing_valence": 300,
+  "reference_eligible": 580,
+  "conflict_hold": 147,
+  "other_rows_with_valence_outside_reference_and_hold": 13,
+  "listening_ids_without_staging_evidence": [
+    "S1517",
+    "S1518",
+    "S1519",
+    "S1520",
+    "S1521",
+    "S1522",
+    "S1523",
+    "S1524",
+    "S1525",
+    "S1526",
+    "S1527",
+    "S1528",
+    "S1529",
+    "S1530",
+    "S1531",
+    "S1532",
+    "S1533",
+    "S1534",
+    "S1535",
+    "S1536",
+    "S1537",
+    "S1538",
+    "S1539",
+    "S1540",
+    "S1541",
+    "S1542",
+    "S1543",
+    "S1544",
+    "S1545",
+    "S1546",
+    "S1547",
+    "S1548",
+    "S1549",
+    "S1550",
+    "S1551",
+    "S1552",
+    "S1553",
+    "S1554",
+    "S1555",
+    "S1556"
+  ],
+  "staging_ids_without_listening_entry": [
+    "S026",
+    "S037",
+    "S039",
+    "S052",
+    "S074",
+    "S075",
+    "S076",
+    "S077",
+    "S078",
+    "S079",
+    "S080",
+    "S100",
+    "S109",
+    "S110",
+    "S111",
+    "S112",
+    "S113",
+    "S114",
+    "S115",
+    "S122",
+    "S123",
+    "S124",
+    "S125",
+    "S126",
+    "S127",
+    "S129",
+    "S130",
+    "S132",
+    "S133",
+    "S136",
+    "S142",
+    "S247"
+  ],
+  "evidence_tracks": 1516,
+  "evidence_status_by_field": {
+    "tempo_bpm": {
+      "CANDIDATE_VALUE_HELD": 212,
+      "MISSING_OR_INVALID": 101,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "energy_raw": {
+      "CANDIDATE_VALUE_HELD": 212,
+      "MISSING_OR_INVALID": 101,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "audio_valence_proxy": {
+      "CANDIDATE_VALUE_HELD": 212,
+      "MISSING_OR_INVALID": 101,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "loudness_db": {
+      "CANDIDATE_VALUE_HELD": 212,
+      "MISSING_OR_INVALID": 101,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "danceability": {
+      "CANDIDATE_VALUE_HELD": 212,
+      "MISSING_OR_INVALID": 101,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "acousticness": {
+      "CANDIDATE_VALUE_HELD": 212,
+      "MISSING_OR_INVALID": 101,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "instrumentalness": {
+      "CANDIDATE_VALUE_HELD": 212,
+      "MISSING_OR_INVALID": 101,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "speechiness": {
+      "CANDIDATE_VALUE_HELD": 212,
+      "MISSING_OR_INVALID": 101,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "liveness": {
+      "CANDIDATE_VALUE_HELD": 212,
+      "MISSING_OR_INVALID": 101,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "duration_ms": {
+      "CANDIDATE_VALUE_HELD": 212,
+      "MISSING_OR_INVALID": 101,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "key_pitch_class": {
+      "CANDIDATE_VALUE_HELD": 212,
+      "MISSING_OR_INVALID": 101,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "mode": {
+      "CANDIDATE_VALUE_HELD": 207,
+      "MISSING_OR_INVALID": 106,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "time_signature": {
+      "CANDIDATE_VALUE_HELD": 193,
+      "MISSING_OR_INVALID": 124,
+      "EXACT_VALUE_HELD": 1199
+    },
+    "popularity_historical": {
+      "CANDIDATE_VALUE_HELD": 207,
+      "MISSING_OR_INVALID": 106,
+      "EXACT_VALUE_HELD": 1203
+    },
+    "explicit_flag": {
+      "CANDIDATE_VALUE_HELD": 114,
+      "MISSING_OR_INVALID": 479,
+      "EXACT_VALUE_HELD": 923
+    },
+    "legacy_energy_bin": {
+      "INHERITED_STAGING_ONLY": 1516
+    },
+    "catalog_country": {
+      "INHERITED_STAGING_ONLY": 1040,
+      "NOT_ESTABLISHED": 476
+    },
+    "catalog_genre": {
+      "INHERITED_STAGING_ONLY": 1516
+    },
+    "catalog_subgenre": {
+      "INHERITED_STAGING_ONLY": 1516
+    },
+    "perceived_arousal": {
+      "NOT_ESTABLISHED": 1516
+    },
+    "perceived_valence": {
+      "NOT_ESTABLISHED": 1516
+    },
+    "felt_arousal": {
+      "NOT_ESTABLISHED": 1516
+    },
+    "felt_valence": {
+      "NOT_ESTABLISHED": 1516
+    },
+    "vocal_presence": {
+      "NOT_ESTABLISHED": 1516
+    },
+    "lyrical_content": {
+      "NOT_ESTABLISHED": 1516
+    },
+    "content_suitability": {
+      "NOT_ESTABLISHED": 1516
+    },
+    "popularity_current": {
+      "NOT_ESTABLISHED": 1516
+    },
+    "mood_heuristic": {
+      "INHERITED_STAGING_ONLY": 1516
+    },
+    "goal_hypothesis": {
+      "INHERITED_STAGING_ONLY": 1516
+    },
+    "familiarity": {
+      "NOT_ESTABLISHED": 1516
+    },
+    "personal_response": {
+      "NOT_ESTABLISHED": 1516
+    },
+    "ab_tempo_bpm": {
+      "NOT_ESTABLISHED": 1514,
+      "OPEN_CONFLICT_REVIEW": 2
+    },
+    "ab_danceability_dfa": {
+      "NOT_ESTABLISHED": 1514,
+      "OPEN_CONFLICT_REVIEW": 2
+    },
+    "ab_duration_ms": {
+      "NOT_ESTABLISHED": 1514,
+      "OPEN_CONFLICT_REVIEW": 2
+    },
+    "ab_key_pitch_class": {
+      "NOT_ESTABLISHED": 1514,
+      "OPEN_CONFLICT_REVIEW": 1,
+      "OPEN_VALUE": 1
+    },
+    "ab_mode": {
+      "NOT_ESTABLISHED": 1514,
+      "OPEN_VALUE": 1,
+      "OPEN_CONFLICT_REVIEW": 1
+    },
+    "ab_replay_gain_db": {
+      "NOT_ESTABLISHED": 1514,
+      "OPEN_CONFLICT_REVIEW": 2
+    },
+    "wikidata_recording_duration_ms": {
+      "NOT_ESTABLISHED": 1514,
+      "OPEN_VALUE": 2
+    },
+    "musicbrainz_recording_duration_ms": {
+      "NOT_ESTABLISHED": 1516
+    },
+    "wikidata_vocal_track_claim": {
+      "NOT_ESTABLISHED": 1514,
+      "OPEN_VALUE": 2
+    }
+  },
+  "evidence_rights_counts": {
+    "SPOTIFY_DERIVED_REUSE_UNCONFIRMED": 22740,
+    "SEPARATE_REVIEW": 21224,
+    "CC_BY_NC_DATASET_HOLD_NO_RECORDING_LINK": 3032,
+    "CC0_TECHNICAL_DATA_ONLY": 13644
+  },
+  "valence_locator_check": {
+    "locators_reopened": 161,
+    "tracks_reopened": 62,
+    "within_id_valence_difference_gt_0_0005": [
+      "S045",
+      "S196",
+      "S271",
+      "S297",
+      "S300"
+    ],
+    "no_exact_normalized_title_artist_match": [],
+    "source_snapshot_sha256": {
+      "sp": "b202fa49909b2d5cef71a04b1d21243cfeb36414535f2ca9272aa646721177bd",
+      "tidy": "9902920cfe4940f0914ebb6716801a42f7f19ac88fbd6693eaae7e2822b16845",
+      "vn": "ab360c00f64de2304cc2361a2522606ff40ee7bdee1aca3042d746dcda430aeb",
+      "music": "f9135ea1ed2e6afce3d506662ea457864341f38a20065354d9455c014953fa24",
+      "sy": "a08bda951ec1c62a2fbaeb5547141ba23dd7b16347f0e83bd043b1ba9cf168cd"
+    },
+    "rights_held_tracks": 62,
+    "interpretation": "Hash and stored recording IDs verified from the original snapshots. Edition, reuse rights and independent affect remain unconfirmed. No values exported or imported."
+  }
+}
