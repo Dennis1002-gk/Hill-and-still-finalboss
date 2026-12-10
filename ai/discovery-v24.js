@@ -176,7 +176,10 @@
       .map(r=>({...r,discovery:{...r.discovery,reference:true},reason:r.reason+' Dữ liệu lịch sử có mã Spotify trùng nguồn phát đã lưu; chưa kiểm chứng độc lập.'}));
     const referenceExact=references.filter(r=>r.discovery.exact).length;
     const permitted=references.filter(r=>r.discovery.exact||args.allowRelated);
-    const items=args.allowReference?[...strict.items,...permitted]:strict.items;
+    // Exact genre stays ahead of out-of-genre tracks even after both opt-ins.
+    // Within each genre tier, preserve strict-before-reference and score order.
+    const combined=args.allowReference?[...strict.items,...permitted]:strict.items;
+    const items=args.allowRelated&&args.allowReference?combined.filter(r=>r.discovery.exact).concat(combined.filter(r=>!r.discovery.exact)):combined;
     return {...strict,items,stats:{...strict.stats,eligible:items.length,referenceExact,referenceOther:references.length-referenceExact}};
   }
   // Distinguish absence in the original pool from rejection/history exhaustion.
