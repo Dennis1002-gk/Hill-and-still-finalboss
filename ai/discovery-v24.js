@@ -153,5 +153,36 @@
   function rejectionVote(previous,id,taste){
     return taste?{id,vote:'dislike'}:previous||null;
   }
-  global.HSDiscovery=Object.freeze({version:VERSION,weights:W,catalogRank,select,planBatch,identity,exactGenre,affinity,feedbackFit,tasteExclusions,undoRejection,rejectionVote});
+
+  // Source ID agreement is internal provenance, NOT verified accuracy or full playback.
+  function referenceEvidence(track,sourcesFor){
+    if(typeof sourcesFor!=='function'||!Number.isFinite(track.valence)||track.valence<0||track.valence>1)return false;
+    const parts=String(track.source||'').split(';');
+    if(!['VietnamMusicData','SpotifyMusicCSV','SpotifyTracks2022'].includes(parts[0]))return false;
+    const ids=parts.filter(p=>/^[A-Za-z0-9]{22}$/.test(p));
+    return ids.length===1&&ids[0]===sourcesFor(track.id)?.spotify;
+  }
+  // Keep the strict pool intact. Only an explicit reference choice admits
+  // low-confidence, internally linked dataset rows with a nonmissing valence.
+  function rankForDiscovery(args){
+    const strict=catalogRank({...args,allowLow:false});
+    const expanded=catalogRank({...args,allowLow:true,allowRelated:true});
+    const references=expanded.items.filter(r=>!r.discovery.quality&&!r.discovery.incomplete&&referenceEvidence(r.sound,args.sourcesFor))
+      .map(r=>({...r,discovery:{...r.discovery,reference:true},reason:r.reason+' Dữ liệu lịch sử có mã Spotify trùng nguồn phát đã lưu; chưa kiểm chứng độc lập.'}));
+    const referenceExact=references.filter(r=>r.discovery.exact).length;
+    const permitted=references.filter(r=>r.discovery.exact||args.allowRelated);
+    const items=args.allowReference?[...strict.items,...permitted]:strict.items;
+    return {...strict,items,stats:{...strict.stats,eligible:items.length,referenceExact,referenceOther:references.length-referenceExact}};
+  }
+  // Distinguish absence in the original pool from rejection/history exhaustion.
+  function diagnoseEmpty(args,result,plan){
+    if(plan.items.length)return plan.hasFresh?'results':'no_fresh';
+    if(result.items.length)return 'history_exhausted';
+    if((args.excludedIds?.length||args.excludedKeys?.length)&&rankForDiscovery({...args,excludedIds:[],excludedKeys:[]}).items.length)return 'feedback_exhausted';
+    const s=result.stats;
+    if(!s.goalCandidates)return 'goal_or_source_gap';
+    if(!args.allowRelated&&!s.exactCandidates)return 'genre_gap';
+    return 'confidence_gap';
+  }
+  global.HSDiscovery=Object.freeze({version:VERSION,weights:W,catalogRank,select,planBatch,identity,exactGenre,affinity,feedbackFit,tasteExclusions,undoRejection,rejectionVote,referenceEvidence,rankForDiscovery,diagnoseEmpty});
 })(typeof window!=='undefined'?window:globalThis);

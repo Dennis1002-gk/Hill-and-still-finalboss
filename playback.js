@@ -86,10 +86,14 @@
     const controls = document.createElement('div');
     controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:8px 0';
     notice.setAttribute('role', 'status');
+    const sourceButtons = new Map();
     function embed(provider, reason = '') {
       if(panel!==owner||!owner.isConnected)return;
       if(provider==='YouTube'&&!yt||provider==='Spotify'&&!sp)return;
       disposePlayer();
+      for (const [source, button] of sourceButtons) {
+        button.setAttribute('aria-pressed', String(source === provider));
+      }
       const token = generation;
       frameHost.replaceChildren();
       const iframe = document.createElement('iframe');
@@ -99,14 +103,14 @@
       iframe.allowFullscreen = true;
       iframe.style.cssText = 'display:block;width:100%;border:0;border-radius:12px;';
       if (provider === 'YouTube' && yt) {
-        iframe.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?enablejsapi=1&origin=' + encodeURIComponent(window.location.origin);
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?enablejsapi=1&playsinline=1&origin=' + encodeURIComponent(window.location.origin);
         iframe.style.aspectRatio = '16/9';
         iframe.style.minHeight = '200px';
         notice.textContent = 'YouTube · Thời lượng tùy video.';
       } else if (provider === 'Spotify' && sp) {
         iframe.src = 'https://open.spotify.com/embed/track/' + sp;
         iframe.height = '152';
-        notice.textContent = reason + 'Spotify · Có thể chỉ phát đoạn nghe thử.';
+        notice.textContent = reason + 'Spotify · Có thể chỉ phát đoạn nghe thử. Nếu trình phát không tải, hãy dùng liên kết Mở Spotify.';
       } else return;
       frameHost.append(iframe);
       if (provider !== 'YouTube') return;
@@ -127,12 +131,15 @@
         if(active())youtubePlayer=player;else{try{player.destroy();}catch(_){}}
       }).catch(() => {
         if (!active()) return;
-        notice.textContent = 'Không tải được bộ phát hiện lỗi tự động. Bạn vẫn có thể dùng trình phát hoặc chuyển nguồn bằng các nút bên trên.';
+        notice.textContent = sp
+          ? 'Không kiểm tra được trình phát YouTube. Nếu video không phát, chọn Nghe bằng Spotify hoặc mở video trên YouTube.'
+          : 'Không kiểm tra được trình phát YouTube. Nếu video không phát, hãy mở video trên YouTube.';
       });
     }
     for (const provider of [yt && 'YouTube', sp && 'Spotify'].filter(Boolean)) {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'secondary'; button.textContent = 'Nghe bằng ' + provider;
+      sourceButtons.set(provider, button);
       button.addEventListener('click', () => embed(provider)); controls.append(button);
     }
     const fallback = document.createElement('div');
@@ -144,7 +151,7 @@
     panel.append(header, notice, controls, frameHost, fallback);
     if(mount)mount.append(panel);else card.after(panel);
     if (yt) embed('YouTube'); else if (sp) embed('Spotify');
-    if (panel === owner && owner.isConnected) owner.scrollIntoView({block:'nearest',behavior:'smooth'});
+    if (panel === owner && owner.isConnected) owner.scrollIntoView({block:'nearest',behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }
   function retainFor(mount,ids){
     if(!panel)return false;

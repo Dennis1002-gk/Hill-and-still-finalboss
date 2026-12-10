@@ -519,3 +519,6 @@ button:disabled { opacity: .54; cursor: not-allowed; }
   #playlist .track-actions { grid-column: 2; padding-left: 8px; }
   #playlist .track-actions button { padding-inline: 8px; font-size: .875rem; }
 }
+
+.discovery-recovery { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 12px; }
+.discovery-recovery p { font-size: .9rem; }

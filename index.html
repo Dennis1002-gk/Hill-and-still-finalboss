@@ -99,6 +99,10 @@
         </div>
 
         <p id="discoveryError" role="alert"></p>
+        <div class="discovery-recovery hidden" id="emptyDiscoveryActions">
+          <button class="secondary hidden" id="undoEmptyDiscovery" type="button">Hoàn tác bỏ bài gần nhất</button>
+          <button class="secondary hidden" id="replayEmptyDiscovery" type="button">Xem lại các bài đã gợi ý</button>
+        </div>
 
         <div class="discover-input-grid">
           <section class="input-card state-card" aria-labelledby="stateCardTitle">
@@ -139,7 +143,7 @@
         <p id="researchStatus" class="status-line" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="panel results-panel hidden" id="d-top5">
+      <section class="panel results-panel hidden" id="d-top5" tabindex="-1" aria-labelledby="recommendationsHeading">
         <div class="panel-heading"><div><div><h2 id="recommendationsHeading">Gợi ý âm nhạc cho bạn</h2></div></div><span class="pill" id="resultHint">Chưa tạo gợi ý</span></div>
 
 
@@ -151,6 +155,10 @@
           <button id="undoDiscovery" class="secondary hidden" type="button">Hoàn tác bỏ bài gần nhất</button>
           <button id="restartDiscovery" class="secondary hidden" type="button">Xem lại các bài đã gợi ý</button>
           <details class="discovery-details"><summary>Vì sao hệ thống chọn những bài này?</summary><p id="discoveryTechnical"></p></details>
+        </div>
+        <div class="discovery-recovery hidden" id="referenceOffer">
+          <button class="secondary" id="showReferences" aria-describedby="referenceNote" type="button">Xem bài tham khảo</button>
+          <p id="referenceNote">Các bài cùng thể loại có dữ liệu cảm xúc độ tin cậy thấp.</p>
         </div>
         <div id="discoveryPlayer" aria-label="Trình phát bài hát đang nghe"></div>
         <div id="playlist" class="playlist"></div>
@@ -228,15 +236,15 @@
   <footer class="footer"><span class="footer-mark">H</span><strong>HILL AND STILL</strong></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/sounds.js"></script>
-  <script src="ai/recommender.js"></script>
+  <script defer src="data/sounds.js"></script>
+  <script defer src="ai/recommender.js"></script>
   <!-- Isolated preview: no Supabase configuration loaded. -->
-  <script src="data/playback-links.js"></script>
-  <script src="data/listening-catalog.js"></script>
-  <script src="playback.js"></script>
-  <script src="ai/discovery-v24.js"></script>
-  <script src="ai/discovery-ui.js"></script>
-  <script src="app.js"></script>
+  <script defer src="data/playback-links.js"></script>
+  <script defer src="data/listening-catalog.js"></script>
+  <script defer src="playback.js"></script>
+  <script defer src="ai/discovery-v24.js"></script>
+  <script defer src="ai/discovery-ui.js"></script>
+  <script defer src="app.js"></script>
 
   <script>
   (() => {
