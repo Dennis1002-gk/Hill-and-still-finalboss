@@ -168,8 +168,10 @@
   // Keep the strict pool intact. Only an explicit reference choice admits
   // low-confidence, internally linked dataset rows with a nonmissing valence.
   function rankForDiscovery(args){
-    const strict=catalogRank({...args,allowLow:false});
+    // catalogRank computes the same scores and pre-filter statistics for all
+    // consent flags. Derive strict and reference tiers from one scored pass.
     const expanded=catalogRank({...args,allowLow:true,allowRelated:true});
+    const strict={...expanded,items:expanded.items.filter(r=>r.discovery.quality>0&&(r.discovery.exact||args.allowRelated))};
     const references=expanded.items.filter(r=>!r.discovery.quality&&!r.discovery.incomplete&&referenceEvidence(r.sound,args.sourcesFor))
       .map(r=>({...r,discovery:{...r.discovery,reference:true},reason:r.reason+' Dữ liệu lịch sử có mã Spotify trùng nguồn phát đã lưu; chưa kiểm chứng độc lập.'}));
     const referenceExact=references.filter(r=>r.discovery.exact).length;
