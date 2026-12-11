@@ -265,3 +265,9 @@ Applies to BOTH Chat and Work/Codex on every resumed task:
 - Tìm lại thư mục PMEmo trong Google Drive. Trích riêng thành phần `PMEmo/metadata.csv` (35.695 byte, SHA-256 `d823e4221d9b11c9c493a6825e5b44c389165e876eaf2c365161e9cadbf7b3b7`) từ ZIP PMEmo 2018 chính thức bằng byte range. ZIP reader kiểm CRC của thành phần. Đọc được 798 mã duy nhất, không thiếu tên hoặc nghệ sĩ. Đây là số dòng metadata.
 - Đối chiếu 50 bài MERP và 798 dòng PMEmo bằng tên/nghệ sĩ đã chuẩn hóa, có xử lý dấu phân cách cộng tác phổ biến. 0 trùng tên kèm nghệ sĩ và 0 trùng nghệ sĩ. Kiểm thử tái hiện kết quả và bắt đúng một trường hợp cộng tác chủ động. Kiểm tra này dựa trên metadata, chưa xác thực bằng fingerprint hay đánh giá mô hình.
 - `codex/vietnamese-interface` từ `42cef31b5b1fd7641351a6a54f88c5cc6c839b44` lên `dec3bf5caf38a0959d08acc9762c4f961e847a9c`. Thêm tùy chọn `--pmemo-metadata` vào `scripts/audit_merp_rights.py`, cập nhật báo cáo Markdown và JSON. CSV gốc chỉ được lưu tạm để đối chiếu. Không đổi runtime.
+
+### 2026-12-11 — Work: sàng lọc dấu vân tay MERP
+
+- Nhánh Work lên `9cf2120c92840ecc9142cb2492fc3811acc87ef6`. Thêm script Chromaprint, JSON kết quả và [báo cáo có lệnh tái hiện](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/9cf2120c92840ecc9142cb2492fc3811acc87ef6/docs/MERP_FINGERPRINT_SCREEN_2026-12-11.md). Tải lại bộ tham chiếu chính thức sau khi Cloud khởi động lại và xác minh SHA-256. Tệp âm thanh lưu cục bộ.
+- Với 00_883, 10_130 và 10_942, đối chiếu được 1.802/1.802 đoạn DEAM và 751/794 đoạn PMEmo. 43 đoạn PMEmo chưa đủ 120 khung. 0 cặp vượt mốc rà soát 0,78, không có lỗi giải mã. Điểm cao nhất DEAM 0,6424, PMEmo 0,6119. Đối chứng thật MERP 0505_58 / DEAM 266 đạt 0,9828. Ba đối chứng cắt và nén lại đạt 0,9664–0,9725. Kiểm tra offset, độ dài tối thiểu và FFT so trực tiếp đạt.
+- Đây là kết quả trên các đoạn phát hành có thể so sánh. Ba WAV sẵn sàng cho lần chạy thử quy trình, chưa có suy luận hoặc đánh giá HS-MER.
