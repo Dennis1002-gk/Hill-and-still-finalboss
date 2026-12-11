@@ -1,0 +1,131 @@
+{
+  "deam": {
+    "minimum_overlap_frames": 120,
+    "review_threshold": 0.78,
+    "controls": {
+      "00_883": 0.972531847133758,
+      "10_130": 0.971337628212704,
+      "10_942": 0.9663614649681529,
+      "merp_0505_58_vs_deam_266": 0.9828216374269005
+    },
+    "corpus": {
+      "entries": 1802,
+      "compared": 1802,
+      "errors": [],
+      "short": 0,
+      "top_matches": {
+        "00_883": [
+          {
+            "entry": "MEMD_audio/540.mp3",
+            "score": 0.6291058394160584
+          },
+          {
+            "entry": "MEMD_audio/833.mp3",
+            "score": 0.6167996453900709
+          },
+          {
+            "entry": "MEMD_audio/107.mp3",
+            "score": 0.6167355450716886
+          }
+        ],
+        "10_130": [
+          {
+            "entry": "MEMD_audio/488.mp3",
+            "score": 0.6424005790190264
+          },
+          {
+            "entry": "MEMD_audio/799.mp3",
+            "score": 0.6271015858789634
+          },
+          {
+            "entry": "MEMD_audio/461.mp3",
+            "score": 0.6268991607328804
+          }
+        ],
+        "10_942": [
+          {
+            "entry": "MEMD_audio/176.mp3",
+            "score": 0.599609375
+          },
+          {
+            "entry": "MEMD_audio/584.mp3",
+            "score": 0.5955615872922151
+          },
+          {
+            "entry": "MEMD_audio/667.mp3",
+            "score": 0.5897817536005898
+          }
+        ]
+      },
+      "flagged": {
+        "00_883": [],
+        "10_130": [],
+        "10_942": []
+      }
+    }
+  },
+  "pmemo": {
+    "minimum_overlap_frames": 120,
+    "review_threshold": 0.78,
+    "controls": {
+      "00_883": 0.972531847133758,
+      "10_130": 0.971337628212704,
+      "10_942": 0.9663614649681529
+    },
+    "corpus": {
+      "entries": 794,
+      "compared": 751,
+      "errors": [],
+      "short": 43,
+      "top_matches": {
+        "00_883": [
+          {
+            "entry": "PMEmo/Chorus/672.mp3",
+            "score": 0.6117424126827355
+          },
+          {
+            "entry": "PMEmo/Chorus/465.mp3",
+            "score": 0.6002956081081081
+          },
+          {
+            "entry": "PMEmo/Chorus/370.mp3",
+            "score": 0.5971590909090909
+          }
+        ],
+        "10_130": [
+          {
+            "entry": "PMEmo/Chorus/258.mp3",
+            "score": 0.6118951689812445
+          },
+          {
+            "entry": "PMEmo/Chorus/412.mp3",
+            "score": 0.6111992579426258
+          },
+          {
+            "entry": "PMEmo/Chorus/506.mp3",
+            "score": 0.5978260869565217
+          }
+        ],
+        "10_942": [
+          {
+            "entry": "PMEmo/Chorus/30.mp3",
+            "score": 0.5891768292682926
+          },
+          {
+            "entry": "PMEmo/Chorus/432.mp3",
+            "score": 0.5791495901639344
+          },
+          {
+            "entry": "PMEmo/Chorus/148.mp3",
+            "score": 0.5785308441558441
+          }
+        ]
+      },
+      "flagged": {
+        "00_883": [],
+        "10_130": [],
+        "10_942": []
+      }
+    }
+  }
+}
