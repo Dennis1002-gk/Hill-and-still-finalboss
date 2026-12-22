@@ -1,0 +1,94 @@
+{
+  "train": 1509,
+  "calibration": 489,
+  "test_rows": 512,
+  "source_counts": {
+    "DEAM": 1743,
+    "PMEmo": 767
+  },
+  "raw_features": 139,
+  "derived_features": 98,
+  "rotation_test": true,
+  "cv": {
+    "V7_ET": {
+      "by_source": {
+        "PMEmo": 0.09851357010343578,
+        "DEAM": 0.08779200616667211
+      },
+      "macro": 0.09315278813505395
+    },
+    "ET_aug": {
+      "by_source": {
+        "PMEmo": 0.0991603685383397,
+        "DEAM": 0.08726967950246783
+      },
+      "macro": 0.09321502402040377
+    },
+    "ET_invariant": {
+      "by_source": {
+        "PMEmo": 0.0974859667591118,
+        "DEAM": 0.08738289599532777
+      },
+      "macro": 0.09243443137721978
+    },
+    "Ridge_invariant": {
+      "by_source": {
+        "PMEmo": 0.09615087432403781,
+        "DEAM": 0.0902492891500655
+      },
+      "macro": 0.09320008173705166
+    },
+    "LGBM_raw": {
+      "by_source": {
+        "PMEmo": 0.09743677965623491,
+        "DEAM": 0.08771705857893186
+      },
+      "macro": 0.0925769191175834
+    },
+    "LGBM_invariant": {
+      "by_source": {
+        "PMEmo": 0.09815361537554523,
+        "DEAM": 0.08732581787843759
+      },
+      "macro": 0.0927397166269914
+    }
+  },
+  "selected": "ET_invariant",
+  "test": {
+    "PMEmo": {
+      "n": 144,
+      "groups": 79,
+      "V7_valence_mae": 0.09284118570721593,
+      "candidate_valence_mae": 0.09443868916157773,
+      "artist_macro_mae_delta_ci95": [
+        -0.0014538545163428269,
+        0.007286095946519876
+      ],
+      "joint_radius": 0.257070339080973,
+      "old_joint_radius": 0.2580393016816742,
+      "joint_artist_coverage": 0.9493670886075949
+    },
+    "DEAM": {
+      "n": 368,
+      "groups": 179,
+      "V7_valence_mae": 0.08276761996114299,
+      "candidate_valence_mae": 0.08361944605406507,
+      "artist_macro_mae_delta_ci95": [
+        -0.0014062075435026294,
+        0.0035664511254597025
+      ],
+      "joint_radius": 0.23807022342069417,
+      "old_joint_radius": 0.23807022342069417,
+      "joint_artist_coverage": 0.888268156424581
+    }
+  },
+  "test_macro_V7": 0.08780440283417945,
+  "test_macro_candidate": 0.0890290676078214,
+  "input_sha256": {
+    "v6/multisource_features.csv.gz": "798b3ac5b82551d18da302426120fd0ef33535b26548706e1e1321c1382a4d75",
+    "v7/split_v7.csv": "363de0e0d902960d88487723a53e31edfbe6783ffa2a021a28866ff0ca6a41c2",
+    "v7/model_v7.joblib": "1924025d74a82364f2846d842ed1cda8182662f4b8c6dcbabe57ee71318afad2"
+  },
+  "decision": "retain V7 for research; reject promotion",
+  "limitations": "Retrospective V7 splits; not independent. Existing feature provenance and artist aliases not reverified. Derived pitch summaries are not melody sequences or chord labels. No MERP model selection, external predictions or production ranking."
+}

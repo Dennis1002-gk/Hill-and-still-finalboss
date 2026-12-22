@@ -51,8 +51,14 @@
     return a;
   }
   function sourcesFor(id) {
-    const raw={...window.HS_PLAYBACK_LINKS?.[id],...window.HS_LISTENING_PLAYBACK_LINKS?.[id]};
-    const result={};if(valid(raw.youtube,11))result.youtube=raw.youtube;if(valid(raw.spotify,22))result.spotify=raw.spotify;return result;
+    const base = window.HS_PLAYBACK_LINKS?.[id];
+    const listening = window.HS_LISTENING_PLAYBACK_LINKS?.[id];
+    const result = {};
+    for (const [provider, length] of [['youtube', 11], ['spotify', 22]]) {
+      if (valid(listening?.[provider], length)) result[provider] = listening[provider];
+      else if (valid(base?.[provider], length)) result[provider] = base[provider];
+    }
+    return result;
   }
   function open(sound, card, mount = null) {
     // A delayed click from a removed list item must not stop the current track.

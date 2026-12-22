@@ -1,0 +1,96 @@
+{
+  "baseline": "77e3cdb",
+  "runs_per_revision": 7,
+  "cpu_slowdown": 4,
+  "viewport": 390,
+  "startup_scope": "synchronous app.js execution only with Google Fonts mocked",
+  "displayed_results_equal": true,
+  "before": {
+    "startup": {
+      "median_ms": 139.6,
+      "normalization_calls": [
+        8804
+      ]
+    },
+    "library": {
+      "median_ms": 71,
+      "normalization_calls": [
+        2
+      ]
+    },
+    "first_search": {
+      "median_ms": 4.9,
+      "normalization_calls": [
+        1
+      ]
+    },
+    "equivalent_search": {
+      "median_ms": 1.8,
+      "normalization_calls": [
+        1
+      ]
+    },
+    "clear": {
+      "median_ms": 1.7,
+      "normalization_calls": [
+        1
+      ]
+    },
+    "next_page": {
+      "median_ms": 26.1,
+      "normalization_calls": [
+        1
+      ]
+    },
+    "settings": {
+      "median_ms": 17.9,
+      "normalization_calls": [
+        0
+      ]
+    }
+  },
+  "after": {
+    "startup": {
+      "median_ms": 5.4,
+      "normalization_calls": [
+        0
+      ]
+    },
+    "library": {
+      "median_ms": 70.5,
+      "normalization_calls": [
+        2
+      ]
+    },
+    "first_search": {
+      "median_ms": 38.3,
+      "normalization_calls": [
+        1525
+      ]
+    },
+    "equivalent_search": {
+      "median_ms": 1,
+      "normalization_calls": [
+        1
+      ]
+    },
+    "clear": {
+      "median_ms": 1.4,
+      "normalization_calls": [
+        1
+      ]
+    },
+    "next_page": {
+      "median_ms": 23.9,
+      "normalization_calls": [
+        1
+      ]
+    },
+    "settings": {
+      "median_ms": 15.2,
+      "normalization_calls": [
+        0
+      ]
+    }
+  }
+}

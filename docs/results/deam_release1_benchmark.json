@@ -1,0 +1,46 @@
+{
+  "input_sha256": "f09044497e415fe22b999051cdee59d479db2486f73f896603ae4f7fe73c0ff6",
+  "rows": 1802,
+  "features": 520,
+  "exact_feature_groups": 1798,
+  "train_rows": 1440,
+  "test_rows": 362,
+  "seed": 42,
+  "sklearn": "1.8.0",
+  "pandas": "2.2.3",
+  "cv_mae": {
+    "mean": 1.0223906507201646,
+    "ridge": 0.7661161645539706,
+    "ridge100": 0.7148124515329697,
+    "forest": 0.6925363303369473,
+    "extra_trees": 0.6914920386904762
+  },
+  "winner": "extra_trees",
+  "holdout": {
+    "mean": {
+      "valence": {
+        "mae": 0.9613403928790669,
+        "rmse": 1.1692367406039732,
+        "r2": -0.00026442519234559647
+      },
+      "arousal": {
+        "mae": 1.0748994782074892,
+        "rmse": 1.2987013392316733,
+        "r2": -0.00009692360675761513
+      }
+    },
+    "extra_trees": {
+      "valence": {
+        "mae": 0.6561712851881084,
+        "rmse": 0.8367637218108275,
+        "r2": 0.48771032624853805
+      },
+      "arousal": {
+        "mae": 0.6619540620889239,
+        "rmse": 0.8337146422763648,
+        "r2": 0.5878470881435691
+      }
+    }
+  },
+  "limitation": "Exact duplicate vectors grouped; artist and near-duplicate separation unverified. No evidence of listener benefit or transfer to HS catalog."
+}

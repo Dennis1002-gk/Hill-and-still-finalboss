@@ -1,0 +1,26 @@
+{
+  "work_commit": "9cf2120c92840ecc9142cb2492fc3811acc87ef6",
+  "git_blobs": {
+    "data/sounds.js": "e4fdd3001f05f7849f91645464b8fac31286a8de",
+    "data/listening-catalog.js": "196629fde03de61f6507495bef400a24b3f65f90",
+    "data/playback-links.js": "7d59ec2a9c1fd50f6863a01b713f4ad8c5d25339",
+    "data/v3/feature_field_evidence.csv": "c55bb54cdc7318a080c7832d7bf9cdd1dbce3301",
+    "docs/results/valence_62_locator_review_2026-12-10.json": "d4e8eaed9c079c501f92e0fd739adda2dc102643",
+    "docs/results/discovery_conflict_gate_2026-12-10.json": "f07fc86eb631da6e4e5f2d691efa26cdd32c6b3c"
+  },
+  "scope": "Runtime counts and published locator links. Original provider CSV contents and media playback were outside these checks.",
+  "recommendation": 1040,
+  "listening": 1524,
+  "missing_valence": 300,
+  "reference_holds": 147,
+  "valence_source_locators": 62,
+  "locator_records": 161,
+  "reference_eligible": 580,
+  "evidence_tracks": 1516,
+  "evidence_fields": 40,
+  "listening_without_evidence": 40,
+  "evidence_without_listening": 32,
+  "recommendation_linked": 1008,
+  "listening_linked": 1524,
+  "remaining_valence_outside_hold_reference": 13
+}
