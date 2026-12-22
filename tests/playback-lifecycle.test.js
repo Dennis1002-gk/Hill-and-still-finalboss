@@ -23,6 +23,12 @@ async function testPlayback(load){
  const click=(n,label)=>walk(n,x=>x.tag==='button'&&x.textContent===label).events.click();
  ok(Object.keys(api.sourcesFor('BAD')).length===0,'malformed mapping rejected');
  ok(api.sourcesFor('A').youtube==='abcdefghijk','valid mapping');
+ win.HS_LISTENING_PLAYBACK_LINKS={A:{youtube:null,spotify:'bad'}};
+ ok(api.sourcesFor('A').youtube==='abcdefghijk','invalid listening YouTube ID must preserve valid fallback');
+ ok(api.sourcesFor('A').spotify==='0123456789012345678901','invalid listening Spotify ID must preserve valid fallback');
+ win.HS_LISTENING_PLAYBACK_LINKS.A.youtube='zyxwvutsrqp';
+ ok(api.sourcesFor('A').youtube==='zyxwvutsrqp','valid listening ID keeps priority');
+ delete win.HS_LISTENING_PLAYBACK_LINKS;
  api.open({id:'A',title:'A',artist:'test'},card,mount);await Promise.resolve();await Promise.resolve();
  ok(iframe().src.includes('youtube-nocookie.com'),'YT first');
  const first=iframe(),owner=mount.children[0];ok(api.retainFor(mount,['A','B'])&&iframe()===first,'retained mount and iframe');

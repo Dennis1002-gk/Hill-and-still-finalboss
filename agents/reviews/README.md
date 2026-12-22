@@ -1,0 +1,35 @@
+# Biên bản kiểm định ngày 22/12/2026
+
+Đã chạy ba subagent thực tế. data đảm nhận vai trò 01 và 02, rights đảm nhận vai trò 10, review đảm nhận vai trò 11, 12 và 13. Master xử lý tích hợp và các bản vá, rồi giao lại cho reviewer kiểm lại. Vai trò chưa được gán người chạy được giữ trong hồ sơ điều phối.
+
+| Thay đổi | Maker | Checker | Bằng chứng |
+| --- | --- | --- | --- |
+| Bộ máy phát giữ phiên khi danh sách thay đổi | Master | review | Chrome 320/390/1440 giữ đúng iframe khi thu hẹp tìm kiếm hoặc xóa bài yêu thích khác. Bài đang phát bị lọc khỏi danh sách thì iframe đóng. |
+| Mã nhà cung cấp | Master | review | Test thất bại trước bản vá khi ID null hoặc sai che ID hợp lệ. Sau bản vá giữ fallback hợp lệ và ưu tiên nguồn catalog hợp lệ. Lifecycle đạt 25 kiểm tra. |
+| Tối thiểu hóa dữ liệu pilot | Master | rights và review | Tái hiện chuyển trường dư trước bản vá. Sau bản vá chỉ chuyển 15 trường và mã mời băm. Rights chạy 8 trường hợp độc lập bằng fetch giả lập, gồm gate đóng, lỗi dữ liệu, start/finish, lỗi upstream và timeout. |
+| Bảng dữ liệu và MERP | data | review | Tính lại 1.040/1.524, 300 Valence thiếu, 147 giữ và 62 ứng viên ở 161 vị trí nguồn. Reviewer chạy lại với WAV và Parquet đã ghim. JSON trùng SHA-256 4bcac9b588a334bbdf9111f6c26a38923535baea3a201dd03b449087d51b125e. |
+| Phạm vi bảo toàn nghiên cứu | Master | review | Hai đầu PR #16 và #19 nằm trong ancestry. Tệp recommender, catalog, bộ Khám phá và SQL giao thức trùng Work 9cf2120. Trọng số đọc từ runtime là 0,2111 / 0,4350 / 0,3539. |
+
+## Quyền và dữ liệu
+
+Rights kiểm thư phản hồi Music4All và thỏa thuận. Phía cung cấp yêu cầu hoàn tất, ký và gửi lại biểu mẫu trước khi cấp quyền tải. Không có bằng chứng gửi lại bản đã ký hoặc quyền tải đã cấp trong thư đã kiểm. Chủ dự án cần phối hợp với giáo viên hoặc nhà trường để xác định người ký có thẩm quyền. Phạm vi nghiên cứu và nghĩa vụ trích dẫn được ghi trong biểu mẫu. Việc công bố sản phẩm dẫn xuất hoặc chia sẻ ra ngoài cần xác nhận riêng.
+
+API pilot đóng mặc định, dùng mã mời băm và giới hạn các trường upstream. Kiểm tra tĩnh xác nhận bản nháp SQL bật RLS và thu hồi các vai trò công khai. Phép kiểm API dùng dữ liệu tổng hợp và không gọi cơ sở dữ liệu thật. Trước khi mở intake cần xác minh chính sách đã triển khai, quy trình đồng thuận, quyền truy cập và lưu/xóa dữ liệu. Mốc 120 giây ở máy chủ là thời gian phiên, chưa chứng minh đã nghe nhạc.
+
+## Kiểm thử và hiệu năng
+
+Baseline Work đạt 15/15 tệp Node, 9/9 Python và ba kích thước Chromium. PR #16 riêng đạt 14 kiểm tra Python và kiểm tra Node. Bản tích hợp đạt 17/17 tệp Node, 14/14 Python và qua 320/390/1440 px với provider giả lập. Source review chạy thêm trên tình huống độc lập.
+
+| Chiều rộng | Nội dung đầu tiên, ms trước → sau | DOM sẵn sàng, ms trước → sau |
+| --- | ---: | ---: |
+| 320 | 1.104 → 1.300 | 4.903 → 5.016 |
+| 390 | 1.316 → 1.388 | 4.944 → 5.031 |
+| 1440 | 1.272 → 908 | 4.964 → 4.898 |
+
+Số đo đơn lẻ trên Cloud, CPU chậm 4 lần, thông lượng 200 kB/s và trễ 100 ms. Có tác vụ song song, số đo chưa đủ để kết luận tốc độ tăng hay giảm trên thiết bị thật. Lỗi dừng nhạc được xử lý bằng cách giữ cùng iframe, không dựa vào số đo tốc độ.
+
+## Quyết định phát hành
+
+Preview phục vụ tệp tĩnh và chặn đường dẫn intake, cấu hình Supabase và dữ liệu nghiên cứu. Đã kiểm các tệp runtime phục vụ trùng nội dung bản làm việc. YouTube API báo lỗi đường hầm và cả hai iframe đều hết thời gian chờ trong lần kiểm tra provider thật. Âm thanh thật chưa xác nhận. Chỉ đưa bản tích hợp vào PR nháp. Rollback preview bằng bản Work 9cf2120 đã đối chiếu nếu bản thử có hồi quy.
+
+MERP cần mốc thời gian nhãn đã đối chiếu và trọng số HS-MER tin cậy trước khi suy luận. Bản 10_942 dài 32,784 giây, thấp hơn đầu vào 45 giây của chương trình V7 hiện có. [Kiểm tra tín hiệu](../../docs/MERP_SIGNAL_PREFLIGHT.md)

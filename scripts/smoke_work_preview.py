@@ -81,7 +81,12 @@ def verify(browser, url, width):
     frame = page.locator(".hs-playback iframe")
     assert frame.count() == 1
     assert frame.get_attribute("src") == "https://open.spotify.com/embed/track/60a0Rd6pjrkxjPbaKzXjfq"
-    page.get_by_role("button", name="Đóng trình phát").click()
+    original_frame = frame.element_handle()
+    page.locator("#listeningSearch").fill("In the End Linkin")
+    assert track.is_visible()
+    assert original_frame.evaluate("frame => frame.isConnected")
+    assert frame.count() == 1
+    page.locator("#listeningSearch").fill("Chopin")
     assert frame.count() == 0
     page.get_by_role("button", name="Cài đặt", exact=True).click()
     assert page.locator("#hsUsage").is_visible()

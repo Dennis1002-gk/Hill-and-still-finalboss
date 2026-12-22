@@ -1,6 +1,11 @@
 /* Server-only service credential. Closed by default. No body or token logging. */
 const crypto=require("node:crypto");
 const intake=require("../research/pilot-intake-core.js");
+const resultFields = [
+ "protocol", "notice", "consent", "arm", "preStress", "postStress",
+ "preEnergy", "postEnergy", "goalAchievement", "satisfaction",
+ "elapsedSeconds", "exposure", "interruptions", "algorithm", "catalog"
+];
 module.exports=async(req,res)=>{
  res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
  if(req.method!=="POST")return res.status(405).json({error:"Method not allowed"});
@@ -13,7 +18,11 @@ module.exports=async(req,res)=>{
   const hash=crypto.createHash("sha256").update(b.token).digest("hex");
   let name,args;
   if(b.action==="start"&&b.consent===true&&b.notice===intake.notice){name="hs_pilot23_start";args={p_hash:hash,p_consent:true,p_notice:b.notice};}
-  else if(b.action==="finish"&&intake.validate(b)){name="hs_pilot23_finish";const {token,action,...p}=b;args={p_hash:hash,p};}
+  else if (b.action === "finish" && intake.validate(b)) {
+   name = "hs_pilot23_finish";
+   const p = Object.fromEntries(resultFields.map(field => [field, b[field]]));
+   args = {p_hash:hash, p};
+  }
   else return res.status(400).json({error:"Phiên hoặc dữ liệu không hợp lệ."});
   const r=await fetch(url+"/rest/v1/rpc/"+name,{method:"POST",headers:{"Content-Type":"application/json",apikey:key,Authorization:"Bearer "+key},body:JSON.stringify(args),signal:AbortSignal.timeout(12000)});
   if(!r.ok)return res.status(409).json({error:"Không thể xác nhận phiên. Kiểm tra mã mời hoặc liên hệ giáo viên."});

@@ -1,0 +1,79 @@
+{
+  "merp_revision": "04d90b60d92f079f2e25759e48f233094f7af84a",
+  "annotation_sha256": "0469927620c4d9fb8a20cdcef7badd1eff15860f5af563d5c2101d654f73a13f",
+  "upstream_method_revision": "58bd553938f76a1e9e94a1514152eebc6f26892c",
+  "cadence_assessment": "The card states 10 Hz. The processed lengths and upstream group averaging by five support 0.5-second steps for these rows.",
+  "alignment_status": "Timing preflight only. Upstream features trim 15 seconds, and labels keep a suffix of the feature length. A sample-level origin is unverified.",
+  "extractor": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "duckdb": "1.4.4",
+    "input": "Pinned native-rate PCM WAV with arithmetic channel averaging",
+    "frame_sec": 0.025,
+    "hop_sec": 0.01,
+    "rms_floor": 1e-06,
+    "centroid": "Hann-windowed RFFT magnitude, mean over nonzero frames"
+  },
+  "tracks": [
+    {
+      "id": "00_883",
+      "wav_sha256": "5b7d4239c8d25e43e37d2c4f5baed849f52aa9eae2816b2966cdb9aebaa33600",
+      "native_sample_rate_hz": 44100,
+      "channels": 2,
+      "duration_sec": 204.69551,
+      "acoustic": {
+        "complete_frames": 20468,
+        "rms_dbfs": -18.72611427307129,
+        "frame_rms_db_p90_minus_p10": 7.725947093963622,
+        "mean_magnitude_spectral_centroid_hz": 1364.8680312619435
+      },
+      "annotations": {
+        "annotators": 51,
+        "steps_per_annotator": 378,
+        "duration_if_10_hz_sec": 37.8,
+        "duration_if_2_hz_sec": 189.0,
+        "end_residual_if_2_hz_and_15_sec_prefix": 0.69551
+      }
+    },
+    {
+      "id": "10_130",
+      "wav_sha256": "0a9463c21edd89c374eda4b2e81fd428904610eccaafc681ce89fd0c270c826d",
+      "native_sample_rate_hz": 48000,
+      "channels": 2,
+      "duration_sec": 102.169521,
+      "acoustic": {
+        "complete_frames": 10215,
+        "rms_dbfs": -17.127914428710938,
+        "frame_rms_db_p90_minus_p10": 11.522124481201173,
+        "mean_magnitude_spectral_centroid_hz": 1064.7944611786982
+      },
+      "annotations": {
+        "annotators": 52,
+        "steps_per_annotator": 173,
+        "duration_if_10_hz_sec": 17.3,
+        "duration_if_2_hz_sec": 86.5,
+        "end_residual_if_2_hz_and_15_sec_prefix": 0.669521
+      }
+    },
+    {
+      "id": "10_942",
+      "wav_sha256": "547b5c927c653ff3fcad310a95a6ccf35bf943cef842db2e94967573ee085291",
+      "native_sample_rate_hz": 44100,
+      "channels": 2,
+      "duration_sec": 32.783673,
+      "acoustic": {
+        "complete_frames": 3276,
+        "rms_dbfs": -16.571027755737305,
+        "frame_rms_db_p90_minus_p10": 24.19481086730957,
+        "mean_magnitude_spectral_centroid_hz": 2282.153845598962
+      },
+      "annotations": {
+        "annotators": 42,
+        "steps_per_annotator": 34,
+        "duration_if_10_hz_sec": 3.4,
+        "duration_if_2_hz_sec": 17.0,
+        "end_residual_if_2_hz_and_15_sec_prefix": 0.783673
+      }
+    }
+  ]
+}

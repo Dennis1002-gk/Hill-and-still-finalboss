@@ -298,13 +298,13 @@
     toast(remove?'Đã bỏ bài khỏi bộ sưu tập.':'Đã lưu bài hát vào bộ sưu tập trên thiết bị này.');
   }
 
-  function makeListenButton(sound, card) {
+  function makeListenButton(sound, card, playerMount = null) {
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'listen-button'; button.textContent = 'Nghe nhạc';
     button.addEventListener('click', () => {
       if (state.condition === 'D' && !state.restCompleted) { toast('Điều kiện D yêu cầu nghỉ yên tĩnh.'); return; }
       if (!window.HSPlayback) { toast('Chưa tải được trình phát.'); return; }
-      const mount=discoveryActive()&&$('playlist').contains(card)?$('discoveryPlayer'):null;
+      const mount = playerMount ?? (discoveryActive() && $('playlist').contains(card) ? $('discoveryPlayer') : null);
       window.HSPlayback.open(sound, card, mount);
     });
     return button;
@@ -328,8 +328,10 @@
     $('listeningPrev').disabled = listeningPage === 0;
     $('listeningNext').disabled = listeningPage + 1 >= pageCount;
 
-    if (host.querySelector('.hs-playback')) window.HSPlayback?.stop();
-    const cards = matches.slice(offset, offset + listeningPageSize).map(track => {
+    const mount = $('listeningPlayer');
+    const visible = matches.slice(offset, offset + listeningPageSize);
+    if (mount.querySelector('.hs-playback')) window.HSPlayback?.retainFor(mount, visible.map(track => track.id));
+    const cards = visible.map(track => {
       const card = document.createElement('article');
       card.className = 'catalog-track listening-track';
       const details = document.createElement('div');
@@ -348,7 +350,7 @@
       }
       const actions = document.createElement('div');
       actions.className = 'track-actions';
-      const button = makeListenButton(track, card);
+      const button = makeListenButton(track, card, mount);
       const sources = window.HSPlayback?.sourcesFor(track.id);
       if (!sources?.youtube && !sources?.spotify) {
         button.classList.remove('listen-button');
@@ -384,7 +386,8 @@
     const all = readFavorites();
     const items = all.filter((song) => !query || normalize(`${song.title} ${song.artist}`).includes(query));
     $('myMusicCount').textContent = `${all.length} bài đã lưu`;
-    if(host.querySelector('.hs-playback'))window.HSPlayback?.stop();
+    const mount = $('libraryPlayer');
+    if (mount.querySelector('.hs-playback')) window.HSPlayback?.retainFor(mount, items.map(song => song.id));
     host.replaceChildren();
     if (!items.length) {
       const empty = document.createElement('p');
@@ -421,7 +424,7 @@
         if(!safeWrite(LIBRARY_KEY,next))return;
         syncFavoriteButtons();renderLibrary();toast('Đã bỏ bài hát khỏi bộ sưu tập.');
       });
-      actions.append(makeListenButton(song, card), remove); card.append(rank, info, actions); host.append(card);
+      actions.append(makeListenButton(song, card, mount), remove); card.append(rank, info, actions); host.append(card);
     });
   }
   $('myLibrarySearch').addEventListener('input', renderLibrary);
