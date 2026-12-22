@@ -1,0 +1,59 @@
+{
+  "archive_sha256": "441d860f95f108f4609fffe3275cff562b53cac0419873d7a124fc7e4b45fdb1",
+  "reference_sha256": "f09044497e415fe22b999051cdee59d479db2486f73f896603ae4f7fe73c0ff6",
+  "metadata_sha256": "032206b0ae31a9b6b345cf390eb3d1c375c6ee5166b627e84b61ee73fa85073d",
+  "archive_entries": 1803,
+  "accessible_feature_csvs": 135,
+  "all_520_match": 135,
+  "matching_values": 70200,
+  "expected_values": 70200,
+  "max_abs_error": 1.6298145055770874e-9,
+  "total_windows": 26100,
+  "ddof": 1,
+  "cut": 0,
+  "irregular_timestamps": 1,
+  "original_split": {
+    "train": 1440,
+    "test": 362,
+    "shared_named_artists": 151,
+    "test_rows_with_train_artist": 207
+  },
+  "metadata": {
+    "named_artist_rows": 1802,
+    "distinct_named_artists": 948,
+    "missing": 0,
+    "components": 945
+  },
+  "new_split": {
+    "train": 1451,
+    "test": 351,
+    "train_groups": 756,
+    "test_groups": 189,
+    "shared_normalized_artists": 0,
+    "shared_exact_vectors": 0
+  },
+  "baseline": {
+    "mae": [
+      1.0491970563576354,
+      1.1148629592323605
+    ],
+    "mean_mae": 1.0820300077949974,
+    "r2": [
+      -0.014843023007620193,
+      -0.000012782221354257217
+    ]
+  },
+  "model": {
+    "mae": [
+      0.6727130062840473,
+      0.666357642932755
+    ],
+    "mean_mae": 0.6695353246084019,
+    "r2": [
+      0.5020648747173486,
+      0.606386550834507
+    ]
+  },
+  "relative_baseline_mae_reduction": 0.38122296074504725,
+  "limitations": "Partial archive only. All 135 source CSVs aggregated with all rows and sample std matched derived table within rtol 1e-5, atol 1e-7. One timestamp series differs from regular zero-based half-second grid (1952). No new WAV extraction. Artist metadata from recovered ID-joined project CSV; exact names only, aliases and collaboration overlap unresolved. New split on reused DEAM and architecture selected earlier, not independent final test. No website integration."
+}

@@ -1,0 +1,31 @@
+{
+  "input_sha256": "f09044497e415fe22b999051cdee59d479db2486f73f896603ae4f7fe73c0ff6",
+  "queries": 1440,
+  "neighbors_per_query": 5,
+  "pairs_per_method": 7200,
+  "cv_folds": 4,
+  "evaluation": "mean absolute difference in human-rated perceived emotion between query and five neighbors; lower is closer; not melody ground truth",
+  "scores": {
+    "random": {
+      "valence_gap": 1.3304958333333308,
+      "arousal_gap": 1.489924999999999,
+      "mean_gap": 1.4102104166666651
+    },
+    "scaled_520": {
+      "valence_gap": 1.054984722222222,
+      "arousal_gap": 1.0808916666666648,
+      "mean_gap": 1.0679381944444435
+    },
+    "pca32": {
+      "valence_gap": 1.0296194444444422,
+      "arousal_gap": 1.0508749999999978,
+      "mean_gap": 1.04024722222222
+    },
+    "pca64": {
+      "valence_gap": 1.04267361111111,
+      "arousal_gap": 1.069062499999998,
+      "mean_gap": 1.055868055555554
+    }
+  },
+  "limitations": "Development-fold experiment; random comparison is not a relevance baseline from actual user likes. Exact duplicate feature vectors grouped; artist/near duplicates unverified. No actual HS track audio vectors."
+}

@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-09",
+  "model": "hs_mer_v7_groupcal_139_v1",
+  "model_sha256": "1924025d74a82364f2846d842ed1cda8182662f4b8c6dcbabe57ee71318afad2",
+  "tracks": 3,
+  "clips": 9,
+  "non_ood": 9,
+  "automatic_ranking_allowed": false,
+  "intervals_crossing_neutral": {
+    "valence": 9,
+    "arousal": 9
+  },
+  "identity": "candidate, not exact source-byte verification",
+  "source_terms": "https://pixabay.com/service/terms/",
+  "results": [
+    {
+      "source_id": "15045",
+      "title": "Electronic Stylish Rock",
+      "artist": "AlexGrohl",
+      "source_url": "https://pixabay.com/music/beats-electronic-stylish-rock-15045/",
+      "local_sha256": "b5962205e594d5c65e41a8a66d1c74794b76dac1c9b606ee2ec5ca61d8202d79",
+      "duration_s": 110.72408163265307,
+      "clips": [
+        {
+          "start_s": 0,
+          "duration_s": 45,
+          "valence": 0.655814255940754,
+          "arousal": 0.6700741565219426,
+          "valence_interval": [
+            0.3977749542590798,
+            0.9138535576224283
+          ],
+          "arousal_interval": [
+            0.41203485484026836,
+            0.9281134582036168
+          ],
+          "ood": false
+        },
+        {
+          "start_s": 32.862040816326534,
+          "duration_s": 45,
+          "valence": 0.6631434163816278,
+          "arousal": 0.6612783389363244,
+          "valence_interval": [
+            0.40510411469995355,
+            0.921182718063302
+          ],
+          "arousal_interval": [
+            0.40323903725465016,
+            0.9193176406179986
+          ],
+          "ood": false
+        },
+        {
+          "start_s": 65.72408163265307,
+          "duration_s": 45,
+          "valence": 0.6906116861234202,
+          "arousal": 0.7096296261543877,
+          "valence_interval": [
+            0.43257238444174595,
+            0.9486509878050944
+          ],
+          "arousal_interval": [
+            0.4515903244727135,
+            0.967668927836062
+          ],
+          "ood": false
+        }
+      ],
+      "valence_mean": 0.6698564528152673,
+      "arousal_mean": 0.6803273738708849,
+      "valence_spread": 0.03479743018266612,
+      "arousal_spread": 0.048351287218063366
+    },
+    {
+      "source_id": "593992",
+      "title": "Rock - Rock Music",
+      "artist": "JonasBlakewood",
+      "source_url": "https://pixabay.com/vi/music/%C4%91%C3%A1-rock-rock-music-593992/",
+      "local_sha256": "0b0cb965b579215afae4b2935575ee331b076fc3dc72fe75eb8136fa88909898",
+      "duration_s": 87.16183673469388,
+      "clips": [
+        {
+          "start_s": 0,
+          "duration_s": 45,
+          "valence": 0.6499766388510768,
+          "arousal": 0.7186789466267676,
+          "valence_interval": [
+            0.3919373371694026,
+            0.908015940532751
+          ],
+          "arousal_interval": [
+            0.46063964494509335,
+            0.9767182483084418
+          ],
+          "ood": false
+        },
+        {
+          "start_s": 21.080907029478457,
+          "duration_s": 45,
+          "valence": 0.6351491525547499,
+          "arousal": 0.6827256992327925,
+          "valence_interval": [
+            0.3771098508730757,
+            0.8931884542364241
+          ],
+          "arousal_interval": [
+            0.42468639755111826,
+            0.9407650009144667
+          ],
+          "ood": false
+        },
+        {
+          "start_s": 42.16183673469388,
+          "duration_s": 45,
+          "valence": 0.6127042296871756,
+          "arousal": 0.6293705148537738,
+          "valence_interval": [
+            0.3546649280055014,
+            0.8707435313688499
+          ],
+          "arousal_interval": [
+            0.3713312131720996,
+            0.887409816535448
+          ],
+          "ood": false
+        }
+      ],
+      "valence_mean": 0.6326100070310008,
+      "arousal_mean": 0.6769250535711112,
+      "valence_spread": 0.03727240916390118,
+      "arousal_spread": 0.08930843177299375
+    },
+    {
+      "source_id": "628034",
+      "title": "Nature Piano",
+      "artist": "leberch",
+      "source_url": "https://pixabay.com/vi/music/c%E1%BB%95-%C4%91i%E1%BB%83n-hi%E1%BB%87n-%C4%91%E1%BA%A1i-nature-piano-628034/",
+      "local_sha256": "ea3044d78192de1f979578058dca47dae57299c856ebed838cf116bc13468267",
+      "duration_s": 124.16578231292517,
+      "clips": [
+        {
+          "start_s": 0,
+          "duration_s": 45,
+          "valence": 0.27892007642367117,
+          "arousal": 0.4370281354394604,
+          "valence_interval": [
+            0.020880774741996955,
+            0.5369593781053454
+          ],
+          "arousal_interval": [
+            0.17898883375778618,
+            0.6950674371211346
+          ],
+          "ood": false
+        },
+        {
+          "start_s": 39.5828798185941,
+          "duration_s": 45,
+          "valence": 0.3808048390935909,
+          "arousal": 0.3731991584700275,
+          "valence_interval": [
+            0.1227655374119167,
+            0.6388441407752652
+          ],
+          "arousal_interval": [
+            0.11515985678835328,
+            0.6312384601517017
+          ],
+          "ood": false
+        },
+        {
+          "start_s": 79.16578231292517,
+          "duration_s": 45,
+          "valence": 0.3346292683393411,
+          "arousal": 0.3745759884605261,
+          "valence_interval": [
+            0.07658996665766687,
+            0.5926685700210153
+          ],
+          "arousal_interval": [
+            0.11653668677885187,
+            0.6326152901422003
+          ],
+          "ood": false
+        }
+      ],
+      "valence_mean": 0.33145139461886775,
+      "arousal_mean": 0.39493442745667134,
+      "valence_spread": 0.10188476266991975,
+      "arousal_spread": 0.0638289769694329
+    }
+  ],
+  "limitations": "User-supplied recordings; source filenames and public listings match provisionally; no source-byte comparison, no annotation ground truth, no training or redistribution, unknown external calibration, overlapping excerpts, no catalog integration. Point estimates are not listener responses."
+}

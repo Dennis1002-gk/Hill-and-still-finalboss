@@ -1,0 +1,52 @@
+{
+  "input_sha256": "f09044497e415fe22b999051cdee59d479db2486f73f896603ae4f7fe73c0ff6",
+  "rows": 1802,
+  "features": 520,
+  "training_rows": 1440,
+  "untouched_this_round_rows": 362,
+  "train_groups": 1438,
+  "cv_folds": 4,
+  "seed": 42,
+  "score_type": "pooled out-of-fold MAE on training partition only",
+  "targets": [
+    "valence_mean",
+    "arousal_mean"
+  ],
+  "scores": {
+    "extra_trees_v1": {
+      "valence_mae": 0.6774928358134916,
+      "arousal_mae": 0.7054912415674599,
+      "mean_mae": 0.6914920386904757
+    },
+    "ridge100": {
+      "valence_mae": 0.6983451148446566,
+      "arousal_mae": 0.7267624991937853,
+      "mean_mae": 0.712553807019221
+    },
+    "lgbm_depth3": {
+      "valence_mae": 0.6675644492013141,
+      "arousal_mae": 0.6860546567426502,
+      "mean_mae": 0.6768095529719822
+    },
+    "lgbm_depth5": {
+      "valence_mae": 0.6602205123265711,
+      "arousal_mae": 0.6671992095204196,
+      "mean_mae": 0.6637098609234953
+    },
+    "blend_fixed": {
+      "valence_mae": 0.6627642214610976,
+      "arousal_mae": 0.6810713135591633,
+      "mean_mae": 0.6719177675101304
+    }
+  },
+  "selected": "lgbm_depth5",
+  "weights": {
+    "lgbm_depth5": 1
+  },
+  "versions": {
+    "sklearn": "1.8.0",
+    "lightgbm": "4.6.0",
+    "pandas": "2.2.3"
+  },
+  "limitations": "Selection uses training CV; no fresh held-out test this round; same dataset and folds used for tuning; artist or near-duplicate isolation not established; does not measure listener benefit, melody or catalog accuracy."
+}
