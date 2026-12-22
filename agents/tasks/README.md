@@ -5,6 +5,8 @@ flowchart LR
   A[SYNC-01 đồng bộ và baseline] --> B[WEB-01 trình phát]
   A --> C[API-01 tối thiểu hóa]
   A --> D[DATA-01 dữ liệu và MERP]
+  A --> F[PERF-01 chi phí khởi động thư viện]
+  F --> R
   L[RIGHTS-01 Music4All] --> M[DATA-02 nguồn mới]
   D --> E[ML-01 suy luận có nhãn]
   B --> R[REL-01 preview]
@@ -23,3 +25,4 @@ Vòng đời TODO → IN_PROGRESS → REVIEW → TEST → FIX khi cần → RETE
 | ML-01 | P1 | 03 → 11, 12 | Công cụ nghiên cứu | Chạy trọng số cố định và kiểm tra độ dài | TODO | Thiếu artifact tin cậy và mốc nhãn, một WAV ngắn hơn hợp đồng 45 giây của V7 |
 | DATA-02 | P2 | 01 → 10, 11 | Nguồn mới và provenance | Bản thu cùng định danh và quyền dùng | TODO | RIGHTS-01 hoặc nguồn khác có giấy phép |
 | REL-01 | P1 | 00 → 13, 14 | Preview tĩnh | Test, quyền riêng tư, hiệu năng và rollback | VERIFIED cho preview tĩnh | DB thật, audio thật và mô hình độc lập còn mở |
+| PERF-01 | P1 | 00 → review | app.js, scripts/benchmark_library_preview.py | So sánh startup và hành vi tìm kiếm giữa hai đầu nhánh | VERIFIED bằng benchmark và Chromium | Tìm lần đầu chịu chi phí lập chỉ mục |

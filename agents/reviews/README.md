@@ -33,3 +33,15 @@ Số đo đơn lẻ trên Cloud, CPU chậm 4 lần, thông lượng 200 kB/s v�
 Preview phục vụ tệp tĩnh và chặn đường dẫn intake, cấu hình Supabase và dữ liệu nghiên cứu. Đã kiểm các tệp runtime phục vụ trùng nội dung bản làm việc. YouTube API báo lỗi đường hầm và cả hai iframe đều hết thời gian chờ trong lần kiểm tra provider thật. Âm thanh thật chưa xác nhận. Chỉ đưa bản tích hợp vào PR nháp. Rollback preview bằng bản Work 9cf2120 đã đối chiếu nếu bản thử có hồi quy.
 
 MERP cần mốc thời gian nhãn đã đối chiếu và trọng số HS-MER tin cậy trước khi suy luận. Bản 10_942 dài 32,784 giây, thấp hơn đầu vào 45 giây của chương trình V7 hiện có. [Kiểm tra tín hiệu](../../docs/MERP_SIGNAL_PREFLIGHT.md)
+
+## PERF-01 — Khởi động và tìm kiếm thư viện
+
+Master hoãn lập chỉ mục 1.524 bản ghi cho đến truy vấn có nội dung đầu tiên, rồi dùng lại chỉ mục và kết quả của truy vấn sau chuẩn hóa. Số lượng trong Cài đặt lấy từ chính catalog. Kiểm tra chất lượng toàn danh mục được thực hiện trong bộ test.
+
+Đo ở 390 px với CPU chậm 4 lần, xen kẽ bảy lượt cho mỗi bản và giả lập Google Fonts. Trung vị thực thi đồng bộ của app.js giảm từ 139,6 ms xuống 5,4 ms. Lần tìm đầu tăng từ 4,9 ms lên 38,3 ms do lập chỉ mục một lần. Truy vấn tương đương về mặt chuẩn hóa mất 1,0 ms trên bản mới. Đây là thời gian khối mã được đo trong Cloud, chưa bao gồm tải trang từ mạng hoặc thiết bị thật. Tên bài, thứ tự và số lượng hiển thị khớp với baseline.
+
+Reviewer độc lập xác minh chỉ lập chỉ mục một lần, sáu tình huống tìm kiếm, phân trang và số lượng 1.040 bài trong Cài đặt. Node 17/17 và Chromium 320/390/1440 qua kiểm thử, gồm giữ nguyên iframe khi bài đang phát còn trong kết quả. [Số đo](../../docs/results/library_performance.json)
+
+```bash
+python3 scripts/benchmark_library_preview.py http://127.0.0.1:3000/ --baseline 77e3cdb
+```

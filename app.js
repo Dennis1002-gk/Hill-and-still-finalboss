@@ -312,14 +312,26 @@
 
   const listeningPageSize = 24;
   let listeningPage = 0;
-  const listeningCatalog = (window.HS_LISTENING_CATALOG || []).map(([id, title, artist, edition]) => ({
-    id, title, artist, edition, search: normalize([title, artist, edition].filter(Boolean).join(' '))
-  }));
+  const listeningCatalog = window.HS_LISTENING_CATALOG || [];
+  let listeningSearchIndex;
+  let listeningQuery = '';
+  let listeningMatches = listeningCatalog;
 
   function renderListeningCatalog() {
     const host = $('listeningTracks');
-    const terms = normalize($('listeningSearch').value).split(' ').filter(Boolean);
-    const matches = listeningCatalog.filter(track => terms.every(term => track.search.includes(term)));
+    const query = normalize($('listeningSearch').value);
+    if (query !== listeningQuery) {
+      listeningQuery = query;
+      listeningMatches = listeningCatalog;
+      if (query) {
+        listeningSearchIndex ??= listeningCatalog.map(([, title, artist, edition]) =>
+          normalize([title, artist, edition].filter(Boolean).join(' ')));
+        const terms = query.split(' ');
+        listeningMatches = listeningCatalog.filter((_, index) =>
+          terms.every(term => listeningSearchIndex[index].includes(term)));
+      }
+    }
+    const matches = listeningMatches;
     const offset = listeningPage * listeningPageSize;
     const pageCount = Math.ceil(matches.length / listeningPageSize);
     $('listeningCount').textContent = pageCount
@@ -330,8 +342,9 @@
 
     const mount = $('listeningPlayer');
     const visible = matches.slice(offset, offset + listeningPageSize);
-    if (mount.querySelector('.hs-playback')) window.HSPlayback?.retainFor(mount, visible.map(track => track.id));
-    const cards = visible.map(track => {
+    if (mount.querySelector('.hs-playback')) window.HSPlayback?.retainFor(mount, visible.map(([id]) => id));
+    const cards = visible.map(([id, trackTitle, trackArtist, trackEdition]) => {
+      const track = { id, title: trackTitle, artist: trackArtist, edition: trackEdition };
       const card = document.createElement('article');
       card.className = 'catalog-track listening-track';
       const details = document.createElement('div');
@@ -846,9 +859,9 @@
     toast('Đã đặt lại hồ sơ trên thiết bị này.');
   });
 
-  const audit = window.HSRecommender && window.HSRecommender.auditData(window.SOUNDS || []);
-  $('libraryCount').textContent = audit ? `${audit.total} bài hát · Bản thử nghiệm V2.8` : 'Không tải được thư viện';
-  if (audit && audit.warnings.length) console.warn('[HILL AND STILL] Library audit warnings:', audit.warnings);
+  $('libraryCount').textContent = window.HSRecommender && Array.isArray(window.SOUNDS)
+    ? `${window.SOUNDS.length} bài hát · Bản thử nghiệm V2.8`
+    : 'Không tải được thư viện';
   const progress = $('scrollProgress');
   function updateScrollProgress() {
     const max = document.documentElement.scrollHeight - window.innerHeight;

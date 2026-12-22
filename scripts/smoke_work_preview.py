@@ -71,6 +71,7 @@ def verify(browser, url, width):
 
     page.get_by_role("button", name="Thư viện", exact=True).click()
     assert page.locator("#myLibrary article").count() == 1
+    assert page.locator("#listeningCount").inner_text() == "1524 bài · Trang 1/64"
     page.locator("#listeningNext").click()
     assert page.locator("#listeningPrev").is_enabled()
     page.locator("#listeningSearch").fill("In the End")
@@ -88,8 +89,11 @@ def verify(browser, url, width):
     assert frame.count() == 1
     page.locator("#listeningSearch").fill("Chopin")
     assert frame.count() == 0
+    page.locator("#listeningSearch").fill("")
+    assert page.locator("#listeningCount").inner_text() == "1524 bài · Trang 1/64"
     page.get_by_role("button", name="Cài đặt", exact=True).click()
     assert page.locator("#hsUsage").is_visible()
+    assert "1040 bài hát" in page.locator("#libraryCount").inner_text()
     assert not errors, errors
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not any(method != "GET" for method, _ in requests)
