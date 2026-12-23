@@ -1,0 +1,238 @@
+{
+  "form": {
+    "moods": [
+      "neutral",
+      "low",
+      "tense",
+      "positive",
+      "restless"
+    ],
+    "goals": [
+      "calm",
+      "focus",
+      "energize",
+      "uplift",
+      "release",
+      "maintain"
+    ],
+    "genres": [
+      "any",
+      "ballad",
+      "pop",
+      "rap",
+      "rock",
+      "electronic",
+      "instrumental",
+      "nature",
+      "rnb",
+      "jazz",
+      "country",
+      "indie"
+    ],
+    "stresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "energies": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "totals": {
+    "profiles": 19800,
+    "nextAvailable": 12831,
+    "nextUnavailable": 6969,
+    "duplicateTracks": 0,
+    "directChecks": 360
+  },
+  "firstSizes": [
+    0,
+    1953,
+    1676,
+    1368,
+    735,
+    14068
+  ],
+  "nextSizes": [
+    6969,
+    220,
+    690,
+    1796,
+    754,
+    9371
+  ],
+  "byGoal": {
+    "calm": {
+      "profiles": 3300,
+      "fullFirst": 2475,
+      "anyNext": 2200,
+      "fullNext": 1100
+    },
+    "focus": {
+      "profiles": 3300,
+      "fullFirst": 2475,
+      "anyNext": 2200,
+      "fullNext": 1100
+    },
+    "energize": {
+      "profiles": 3300,
+      "fullFirst": 2200,
+      "anyNext": 2200,
+      "fullNext": 1925
+    },
+    "uplift": {
+      "profiles": 3300,
+      "fullFirst": 2750,
+      "anyNext": 2200,
+      "fullNext": 2200
+    },
+    "release": {
+      "profiles": 3300,
+      "fullFirst": 2225,
+      "anyNext": 2225,
+      "fullNext": 1950
+    },
+    "maintain": {
+      "profiles": 3300,
+      "fullFirst": 1943,
+      "anyNext": 1806,
+      "fullNext": 1096
+    }
+  },
+  "shortExamples": [
+    {
+      "user": {
+        "mood": "neutral",
+        "goal": "calm",
+        "genre": "electronic",
+        "energy": 1,
+        "stress": 0
+      },
+      "count": 3
+    },
+    {
+      "user": {
+        "mood": "neutral",
+        "goal": "calm",
+        "genre": "electronic",
+        "energy": 1,
+        "stress": 7
+      },
+      "count": 3
+    },
+    {
+      "user": {
+        "mood": "neutral",
+        "goal": "calm",
+        "genre": "electronic",
+        "energy": 1,
+        "stress": 8
+      },
+      "count": 3
+    },
+    {
+      "user": {
+        "mood": "neutral",
+        "goal": "calm",
+        "genre": "electronic",
+        "energy": 2,
+        "stress": 0
+      },
+      "count": 3
+    },
+    {
+      "user": {
+        "mood": "neutral",
+        "goal": "calm",
+        "genre": "electronic",
+        "energy": 2,
+        "stress": 7
+      },
+      "count": 3
+    },
+    {
+      "user": {
+        "mood": "neutral",
+        "goal": "calm",
+        "genre": "electronic",
+        "energy": 2,
+        "stress": 8
+      },
+      "count": 3
+    }
+  ],
+  "exhaustedExamples": [
+    {
+      "user": {
+        "mood": "neutral",
+        "goal": "calm",
+        "genre": "electronic",
+        "energy": 1,
+        "stress": 0
+      },
+      "count": 3
+    },
+    {
+      "user": {
+        "mood": "neutral",
+        "goal": "calm",
+        "genre": "electronic",
+        "energy": 1,
+        "stress": 7
+      },
+      "count": 3
+    },
+    {
+      "user": {
+        "mood": "neutral",
+        "goal": "calm",
+        "genre": "electronic",
+        "energy": 1,
+        "stress": 8
+      },
+      "count": 3
+    },
+    {
+      "user": {
+        "mood": "neutral",
+        "goal": "calm",
+        "genre": "electronic",
+        "energy": 2,
+        "stress": 0
+      },
+      "count": 3
+    },
+    {
+      "user": {
+        "mood": "neutral",
+        "goal": "calm",
+        "genre": "electronic",
+        "energy": 2,
+        "stress": 7
+      },
+      "count": 3
+    },
+    {
+      "user": {
+        "mood": "neutral",
+        "goal": "calm",
+        "genre": "electronic",
+        "energy": 2,
+        "stress": 8
+      },
+      "count": 3
+    }
+  ]
+}
