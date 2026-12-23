@@ -43,9 +43,8 @@ def verify(browser, url, width):
     page.locator('[data-go="discover"]').click()
     make = page.locator("#makePlaylist")
     tracks = page.locator("#playlist article")
-    offer = page.locator("#showOtherGenres")
-    references = page.locator("#showReferences")
     assert page.locator("#view-discover").get_by_text("Thông tin sử dụng và quyền riêng tư").count() == 0
+    assert page.get_by_text("Chọn tâm trạng và mục tiêu để tìm bài hát phù hợp.").count() == 0
 
     page.locator("#goal").select_option("release")
     page.locator("#genre").select_option("indie")
@@ -59,17 +58,13 @@ def verify(browser, url, width):
     page.locator("#goal").select_option("calm")
     page.locator("#genre").select_option("country")
     make.click()
-    expect(references).to_be_visible()
-    expect(offer).to_have_accessible_description("")
-    offer.click()
-    assert page.get_by_text("Ngoài thể loại đã chọn", exact=True).count() == 5
-    expect(references).to_be_visible()
-    references.click()
+    expect(tracks).to_have_count(5)
     assert page.get_by_text("Ngoài thể loại đã chọn", exact=True).count() == 0
     assert page.get_by_text("Tham khảo · dữ liệu lịch sử, độ tin cậy thấp", exact=True).count() == 5
     page.locator("#restrictDiscovery").click()
     expect(page.locator("#d-top5")).to_be_hidden()
-    expect(references).to_be_visible()
+    make.click()
+    expect(tracks).to_have_count(5)
 
     page.locator("#genre").select_option("rap")
     make.click()
@@ -84,21 +79,18 @@ def verify(browser, url, width):
     assert tracks.count() == 1
 
     page.locator("#goal").select_option("energize")
-    expect(make).to_have_text("Xem bài tham khảo")
+    expect(make).to_have_text("Xem gợi ý")
     page.locator("#genre").select_option("ballad")
     make.click()
-    assert page.locator("#d-top5").is_hidden()
-    assert offer.is_visible()
-    assert "tham khảo" in offer.inner_text() and page.locator("#otherGenreNote").is_visible()
-    expect(offer).to_have_accessible_description(re.compile("độ tin cậy thấp"))
-    offer.click()
-    assert tracks.count() == 5
+    expect(tracks).to_have_count(5)
+    expect(page.locator("#discoveryError")).to_be_empty()
+    assert page.get_by_role("button", name="Xem bài tham khảo ở thể loại khác").count() == 0
     assert all("Ngoài thể loại" in label for label in page.locator("#playlist .discovery-track-label").all_text_contents())
 
     for goal in ("uplift", "energize"):
         page.locator("#goal").select_option(goal)
         page.locator("#genre").select_option("any")
-        expect(make).to_have_text("Xem bài tham khảo")
+        expect(make).to_have_text("Xem gợi ý")
         make.click()
         expect(tracks.first).to_be_visible()
         labels = page.locator("#playlist .discovery-track-label").all_text_contents()

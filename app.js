@@ -475,9 +475,6 @@
   }
 
   function discoveryActive() { return state.previewOnly && state.condition === 'C'; }
-  function offersReferencesFirst(condition) {
-    return state.previewOnly && condition === 'C' && ['uplift', 'energize'].includes($('goal').value);
-  }
   function discoveryRemember(items) {
     for (const r of items) { state.discoverySeen.add(r.sound.id); state.discoveryKeys.add(window.HSDiscovery.identity(r.sound)); }
   }
@@ -507,31 +504,30 @@
     (plan.hasFresh ? show : hide)($('refreshPlaylist'));
     $('finishExplore').disabled = false;
   }
-  function nextGenreOffer(args, plan, batchOptions) {
-    const button = $('showOtherGenres');
-    button.removeAttribute('aria-describedby');
-    const offer = plan.items.length ? null : window.HSDiscovery.genreRecovery(args, batchOptions);
-    if (!offer?.available) {
-      hide(button);
-      hide($('otherGenreNote'));
-      return false;
-    }
-    button.dataset.requiresReference = String(offer.requiresReference);
-    button.textContent = offer.includesReference
-      ? 'Xem bài tham khảo ở thể loại khác'
-      : 'Xem thể loại khác';
-    if (offer.includesReference) button.setAttribute('aria-describedby', 'otherGenreNote');
-    (offer.includesReference ? show : hide)($('otherGenreNote'));
-    show(button);
-    return true;
-  }
-
   function discoveryNext(trigger, retained = state.top) {
-    const args = discoveryArgs();
-    const result = discoveryRank(args);
+    let args = discoveryArgs();
+    let result = window.HSDiscovery.rankForDiscovery(args);
     const batchOptions = { current: retained, seenIds: [...state.discoverySeen], seenKeys: [...state.discoveryKeys], trigger };
-    const plan = window.HSDiscovery.planBatch(state.ranked, batchOptions);
-    const genreOffer = nextGenreOffer(args, plan, batchOptions);
+    let plan = window.HSDiscovery.planBatch(result.items, batchOptions);
+    if (trigger === 'initial' && !plan.items.length) {
+      // A single request tries same-genre references before allowing other genres.
+      const modes = [];
+      if (!args.allowReference) modes.push({ allowReference: true, allowRelated: args.allowRelated });
+      if (!args.allowRelated && args.user.genre !== 'any') modes.push({ allowReference: true, allowRelated: true });
+      for (const mode of modes) {
+        const candidateArgs = { ...args, ...mode };
+        const ranked = window.HSDiscovery.rankForDiscovery(candidateArgs);
+        const candidatePlan = window.HSDiscovery.planBatch(ranked.items, batchOptions);
+        if (!candidatePlan.items.length) continue;
+        args = candidateArgs;
+        result = ranked;
+        plan = candidatePlan;
+        state.allowReference = args.allowReference;
+        state.allowRelated = args.allowRelated;
+        break;
+      }
+    }
+    state.ranked = result.items;
     const next=plan.items;
     const same=next.length===state.top.length&&next.every((r,i)=>r.sound.id===state.top[i].sound.id);
     state.top=next;discoveryRemember(next);
@@ -545,24 +541,18 @@
     const diagnosis = window.HSDiscovery.diagnoseEmpty(args, result, plan);
     const canUndo = !next.length && !!state.discoveryUndo && !state.restCompleted;
     const canReplay = diagnosis === 'history_exhausted';
-    const showOffer = !state.allowReference && window.HSDiscovery.canOfferReference(result, next, {
+    const showOffer = next.length && !state.allowReference && window.HSDiscovery.canOfferReference(result, next, {
       seenIds: [...state.discoverySeen], seenKeys: [...state.discoveryKeys]
     });
     const restrict = $('restrictDiscovery');
-    const canRestrict = (state.allowRelated || state.allowReference) && !state.restCompleted;
+    const canRestrict = next.length && (state.allowRelated || state.allowReference) && !state.restCompleted;
     (canUndo ? show : hide)($('undoEmptyDiscovery'));
     (canReplay ? show : hide)($('replayEmptyDiscovery'));
-    (canUndo || canReplay || genreOffer || (!next.length && (showOffer || canRestrict)) ? show : hide)(recovery);
-    const offerParent = next.length ? $('d-top5') : recovery;
-    if (offer.parentNode !== offerParent) {
-      if (next.length) $('discoveryPlayer').before(offer);
-      else recovery.append(offer);
-    }
+    (canUndo || canReplay ? show : hide)(recovery);
     $('referenceNote').textContent = state.allowRelated
       ? 'Ưu tiên bài khớp thể loại. Các bài tham khảo có dữ liệu cảm xúc độ tin cậy thấp.'
       : 'Các bài tham khảo khớp bộ lọc thể loại và có dữ liệu cảm xúc độ tin cậy thấp.';
     (showOffer ? show : hide)(offer);
-    if (restrict.parentNode !== offerParent) offer.before(restrict);
     (canRestrict ? show : hide)(restrict);
     if (!next.length) {
       hide($('d-top5'));
@@ -575,10 +565,8 @@
       const messages = {
         feedback_exhausted: 'Không còn bài sau các lượt bỏ qua.',
         history_exhausted: 'Bạn đã xem hết bài theo lựa chọn này.',
-        confidence_gap: state.allowReference
-          ? 'Chưa có bài tham khảo khớp với lựa chọn này.'
-          : 'Chưa đủ dữ liệu tin cậy cho lựa chọn này.',
-        genre_gap: 'Chưa có bài thuộc thể loại đã chọn cho mục tiêu này.',
+        confidence_gap: 'Hãy bấm Xem gợi ý để thử lại hoặc chọn mục tiêu khác.',
+        genre_gap: 'Hãy bấm Xem gợi ý để thử lại hoặc chọn thể loại khác.',
         goal_or_source_gap: 'Chưa có bài có nguồn phát phù hợp với mục tiêu này.'
       };
       error.textContent = messages[diagnosis] || 'Không có bài phù hợp với lựa chọn này.';
@@ -615,29 +603,23 @@
     if (!discoveryNext('feedback_skip', restored.current)) return;
     toast(restored.target?'Đã hoàn tác bỏ bài.':'Đã hoàn tác. Bài sẽ xuất hiện lại nếu phù hợp bộ lọc.');
   });
-  function applyDiscoveryExpansion({ related = false, reference = false }) {
+  function applyDiscoveryExpansion() {
     if (!discoveryActive() || state.restCompleted) return;
-    const previous = { related: state.allowRelated, reference: state.allowReference };
-    state.allowRelated ||= related;
-    state.allowReference ||= reference;
+    const previous = state.allowReference;
+    state.allowReference = true;
     try {
-      if (!discoveryNext(reference && !previous.reference ? 'reference_expand' : 'filter_change')) return;
+      if (!discoveryNext('reference_expand')) return;
       const results = $('d-top5');
       results.focus({ preventScroll: true });
       results.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     } catch (error) {
-      state.allowRelated = previous.related;
-      state.allowReference = previous.reference;
+      state.allowReference = previous;
       console.warn('[HILL AND STILL] Không thể mở thêm gợi ý:', error);
       toast('Không thể mở thêm gợi ý. Vui lòng thử lại.');
     }
   }
   $('showReferences').addEventListener('click', () => {
-    if (!$('referenceOffer').classList.contains('hidden')) applyDiscoveryExpansion({ reference: true });
-  });
-  $('showOtherGenres').addEventListener('click', (event) => {
-    if (event.currentTarget.classList.contains('hidden')) return;
-    applyDiscoveryExpansion({ related: true, reference: event.currentTarget.dataset.requiresReference === 'true' });
+    if (!$('referenceOffer').classList.contains('hidden')) applyDiscoveryExpansion();
   });
   $('restrictDiscovery').addEventListener('click', () => {
     if (!discoveryActive() || state.restCompleted || (!state.allowRelated && !state.allowReference)) return;
@@ -767,7 +749,6 @@
       state.top=[];state.discoveryContext=context;
     }
     hide($('discoveryOptions'));
-    if (offersReferencesFirst(condition)) state.allowReference = true;
     state.pre = { ...state.user, capturedAt: new Date().toISOString(), condition };
     stopRestTimer(false);
     state.submitted = false;
@@ -823,13 +804,6 @@
     (condition === 'D' ? $('d-rest') : $('d-top5')).scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   }
 
-  function updatePlaylistButton() {
-    $('makePlaylist').textContent = offersReferencesFirst($('researchCondition').value)
-      ? 'Xem bài tham khảo' : 'Xem gợi ý';
-  }
-  $('goal').addEventListener('change', updatePlaylistButton);
-  $('researchCondition').addEventListener('change', updatePlaylistButton);
-  updatePlaylistButton();
   $('makePlaylist').addEventListener('click', createPlaylist);
   $('refreshPlaylist').addEventListener('click', refreshRecommendations);
   function stopRestTimer(resetUnfinished = true) {
