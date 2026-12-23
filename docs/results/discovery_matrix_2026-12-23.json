@@ -1,0 +1,33 @@
+{
+  "version": "2.8.0-preview",
+  "recommendationRows": 1040,
+  "listeningRows": 1524,
+  "missingValence": 300,
+  "profiles": 360,
+  "modeRuns": 1080,
+  "coverage": {
+    "strict": {
+      "full": 135,
+      "short": 65,
+      "empty": 160
+    },
+    "reference": {
+      "full": 293,
+      "short": 47,
+      "empty": 20
+    },
+    "combined": {
+      "full": 360,
+      "short": 0,
+      "empty": 0
+    }
+  },
+  "violations": {
+    "goalGate": 0,
+    "unauthorizedGenre": 0,
+    "duplicateIdentity": 0,
+    "unauthorizedReference": 0,
+    "missingPlaybackSource": 0
+  },
+  "limit": "Real catalog with synthetic profiles and existing metadata gates. Source IDs were checked without live playback."
+}

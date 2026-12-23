@@ -67,9 +67,12 @@ Trên 360 tổ hợp tự đánh giá tổng hợp, chạy với nhãn và 1.040
 
 Trong 160 tổ hợp trống theo bộ lọc ban đầu, 150 thiếu ứng viên đạt ngưỡng tin cậy và 10 thiếu ứng viên theo thể loại. Mở rộng do người nghe lựa chọn. Điểm xếp hạng, trọng số 21,11% / 43,50% / 35,39%, thuật toán nghiên cứu và dữ liệu đầu vào được giữ nguyên. Độ chính xác của nhãn cảm xúc, khả năng nghe thực tế từ mỗi nguồn và hiệu quả cảm xúc cần kiểm chứng riêng.
 
+Trong 1.080 lượt tạo danh sách, script kiểm mã nguồn phát, bộ lọc mục tiêu, trùng định danh và điều kiện cho phép mở rộng. [Kết quả JSON](../../docs/results/discovery_matrix_2026-12-23.json)
+
 ```bash
 node --test tests/*.test.js
 node scripts/audit-discovery-strict.cjs
+node scripts/audit_discovery_matrix.cjs
 python3 scripts/smoke_work_preview.py http://127.0.0.1:3000/ --chromium /usr/bin/chromium
 ```
 
