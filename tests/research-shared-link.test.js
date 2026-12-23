@@ -11,6 +11,7 @@ test('shared study is closed by default and only allocates after consent and a b
     ...original,
     HS_PILOT23_ENABLED: 'false',
     HS_PILOT23_SHARED_ENABLED: 'true',
+    HS_PILOT23_SHARED_MODE: 'randomized',
     HS_PILOT23_SHARED_CAPACITY: '8',
     HS_PILOT23_STUDY_ORIGIN: origin,
     HS_PILOT_SUPABASE_URL: 'https://mockproject.supabase.co',
@@ -56,7 +57,7 @@ test('shared study is closed by default and only allocates after consent and a b
   assert.ok(url.endsWith('/hs_pilot23_enroll_shared'));
   assert.deepEqual(JSON.parse(options.body), {
     p_hash: crypto.createHash('sha256').update(token).digest('hex'),
-    p_consent: true, p_notice: intake.notice, p_capacity: 8, p_attempt: attempt
+    p_consent: true, p_notice: intake.notice, p_capacity: 8, p_attempt: attempt, p_guided_arm: null
   });
   simulated = { full: true };
   assert.equal((await call(enroll, { origin, cookie })).code, 409);
@@ -70,8 +71,15 @@ test('shared study is closed by default and only allocates after consent and a b
   assert.equal(intake.validate(ratings), false);
   assert.equal((await call(ratings, { origin, cookie })).result.saved, true);
   assert.ok(!upstream.mock.calls.at(-1).arguments[1].body.includes(token));
+  process.env.HS_PILOT23_SHARED_MODE = 'guided';
+  assert.deepEqual((await call(null, {}, 'GET')).result, { open: true, guided: true });
+  assert.equal((await call(enroll, { origin, cookie })).code, 400);
+  assert.equal((await call({ ...enroll, guidedArm: 'X' }, { origin, cookie })).code, 400);
+  simulated = { arm: 'C' };
+  assert.equal((await call({ ...enroll, guidedArm: 'C' }, { origin, cookie })).result.arm, 'C');
+  assert.equal(JSON.parse(upstream.mock.calls.at(-1).arguments[1].body).p_guided_arm, 'C');
   process.env.HS_PILOT23_SHARED_ENABLED = 'false';
   assert.deepEqual((await call(null, {}, 'GET')).result, { open: false });
   assert.equal((await call(ratings, { origin, cookie })).code, 503);
-  assert.equal(upstream.mock.callCount(), 3);
+  assert.equal(upstream.mock.callCount(), 4);
 });

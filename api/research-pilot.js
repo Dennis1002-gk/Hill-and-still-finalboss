@@ -14,13 +14,14 @@ module.exports=async(req,res)=>{
  res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
  const active=process.env.HS_PILOT23_ENABLED==="true";
  const capacity=Number(process.env.HS_PILOT23_SHARED_CAPACITY);
+ const guided=process.env.HS_PILOT23_SHARED_MODE==="guided";
  const studyOrigin=process.env.HS_PILOT23_STUDY_ORIGIN;
  const shared=active&&process.env.HS_PILOT23_SHARED_ENABLED==="true"&&
    Number.isInteger(capacity)&&capacity>=4&&capacity<=400&&capacity%4===0&&
    /^https:\/\/[a-z0-9.-]+$/.test(studyOrigin||"");
  const url=process.env.HS_PILOT_SUPABASE_URL,key=process.env.HS_PILOT_SERVER_KEY;
  const connected=Boolean(key&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url||""));
- if(req.method==="GET")return res.status(200).json({open:shared&&connected});
+ if(req.method==="GET")return res.status(200).json(shared&&connected&&guided?{open:true,guided:true}:{open:shared&&connected});
  if(req.method!=="POST")return res.status(405).json({error:"Method not allowed"});
  if(!active)return res.status(503).json({error:"Phiên nghiên cứu chưa mở."});
  if(!connected)return res.status(503).json({error:"Chưa cấu hình hệ thống."});
@@ -49,7 +50,10 @@ module.exports=async(req,res)=>{
   let name,args;
   if(b.action==="start"&&b.consent===true&&b.notice===intake.notice){name="hs_pilot23_start";args={p_hash:hash,p_consent:true,p_notice:b.notice};}
   else if(b.action==="enroll_shared"&&b.consent===true&&b.notice===intake.notice&&validAttempt(b.attempt)){
-   name="hs_pilot23_enroll_shared";args={p_hash:hash,p_consent:true,p_notice:b.notice,p_capacity:capacity,p_attempt:b.attempt};
+   if(guided?!["A","B","C","D"].includes(b.guidedArm):b.guidedArm!=null){
+    return res.status(400).json({error:"Nhóm được chọn không hợp lệ cho chế độ nghiên cứu này."});
+   }
+   name="hs_pilot23_enroll_shared";args={p_hash:hash,p_consent:true,p_notice:b.notice,p_capacity:capacity,p_attempt:b.attempt,p_guided_arm:guided?b.guidedArm:null};
   }
   else if ((b.action==="finish"||b.action==="finish_shared"&&validAttempt(b.attempt))&&intake.validate({ ...b, token })) {
    const p = Object.fromEntries(resultFields.map(field => [field, b[field]]));
@@ -64,6 +68,8 @@ module.exports=async(req,res)=>{
   const result=await r.json();
   if(b.action==="enroll_shared"&&result?.full)return res.status(409).json({error:"Nghiên cứu đã đủ số lượt tham gia."});
   if(b.action==="enroll_shared"&&result?.interrupted)return res.status(409).json({error:"Phiên đã được mở ở lần trước. Hãy liên hệ người phụ trách nếu cần hỗ trợ."});
+  if(b.action==="enroll_shared"&&result?.different_method)return res.status(409).json({error:"Đợt nghiên cứu này đã bắt đầu bằng cách phân nhóm khác."});
+  if(b.action==="enroll_shared"&&result?.group_locked)return res.status(409).json({error:"Phiên này đã được ghi nhận theo nhóm bạn chọn lần đầu."});
   return res.status(200).json(result);
  }catch(_){return res.status(503).json({error:"Chưa lưu được. Có thể thử lại."});}
 };

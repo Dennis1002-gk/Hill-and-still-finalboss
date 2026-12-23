@@ -26,3 +26,9 @@ Cookie chỉ chứa mã ngẫu nhiên, có giới hạn 14 ngày và không ph�
 Hai cờ máy chủ `HS_PILOT23_ENABLED` và `HS_PILOT23_SHARED_ENABLED` mặc định đóng. Cần cấu hình `HS_PILOT23_STUDY_ORIGIN` là origin HTTPS của trang nghiên cứu và `HS_PILOT23_SHARED_CAPACITY` là cỡ mẫu đã duyệt, bội số của 4 trong khoảng 4–400. Khi luồng dùng chung mở, API chỉ nhận các thao tác của luồng này. Dùng bí mật Supabase phía máy chủ. Không đưa bí mật lên trình duyệt hoặc repo.
 
 Kiểm thử kỹ thuật có thể tái hiện bằng `node --test tests/research-shared-link.test.js tests/research-api-payload.test.js tests/research-pilot.test.js` và `python3 scripts/smoke_shared_study.py --chromium /usr/bin/chromium`. Chromium dùng transport giả lập cho cả bốn nhóm và trạng thái đang đóng.
+
+## Một link, chọn nhóm theo hướng dẫn
+
+Đặt `HS_PILOT23_SHARED_MODE=guided` cho đợt dùng chỉ dẫn nhóm từ người phụ trách. Biểu mẫu hiển thị A/B/C/D ngay dưới thể loại. Người tham gia chọn nhóm đã được hướng dẫn, đồng thuận ở đầu phiên và gửi kết quả bằng một lần bấm ở cuối. Không dùng link sản phẩm để lấy kết quả A/B/C/D. Bản QA cho phép thử các lựa chọn mà không ghi phản hồi.
+
+Bảng phân nhóm ghi `method=guided` cho cách này. Một đợt đã có lượt phân nhóm sẽ từ chối chuyển giữa chế độ theo hướng dẫn và chế độ ngẫu nhiên. Khi tổng hợp, trình bày kết quả theo nhóm được hướng dẫn; không mô tả là thử nghiệm phân nhóm ngẫu nhiên.

@@ -11,11 +11,12 @@ ORIGIN = "https://study.test"
 STATIC = {
     "research-study.html", "style.css", "data/sounds.js", "ai/recommender.js",
     "data/playback-links.js", "data/listening-catalog.js", "playback.js",
-    "research/pilot-intake-core.js", "research/pilot-live-ui.js",
+    "research/pilot-intake-core.js", "research/pilot-live-ui.js", "research-pilot.html",
+    "research/pilot-core.js", "research/pilot-ui.js",
 }
 
 
-def run(browser, arm):
+def run(browser, arm, guided=False):
     calls = []
     page = browser.new_page(viewport={"width": 390, "height": 844})
     page.clock.install()
@@ -26,7 +27,7 @@ def run(browser, arm):
             route.fulfill(path=ROOT / path)
         elif path == "api/research-pilot":
             if route.request.method == "GET":
-                route.fulfill(json={"open": arm is not None})
+                route.fulfill(json={"open": arm is not None, "guided": guided})
                 return
             body = route.request.post_data_json
             calls.append(body)
@@ -55,6 +56,15 @@ def run(browser, arm):
         for field, value in {"preStress": "5", "preEnergy": "3", "mood": "neutral",
                              "goal": "relax", "genre": "pop"}.items():
             page.locator("#" + field).select_option(value)
+        if guided:
+            field = page.get_by_label("Nhóm theo hướng dẫn")
+            expect(field).to_be_visible()
+            page.locator("#assign").click()
+            expect(page.get_by_role("status")).to_have_text("Hãy chọn nhóm theo hướng dẫn.")
+            assert len(calls) == 1
+            field.select_option(arm)
+        else:
+            expect(page.locator("#guidedArmField")).to_be_hidden()
         page.locator("#assign").click()
         expect(page.locator("#experience")).to_be_visible()
         expect(page.locator("#tracks .track")).to_have_count(0 if arm == "D" else 5)
@@ -68,7 +78,38 @@ def run(browser, arm):
         expect(page.locator("#receipt")).to_have_text("synthetic-receipt")
         assert [body["action"] for body in calls] == ["prepare_shared", "enroll_shared", "finish_shared"]
         assert calls[1]["attempt"] == calls[2]["attempt"]
+        assert calls[1].get("guidedArm") == (arm if guided else None)
         assert calls[-1]["arm"] == arm and all("token" not in body for body in calls)
+    page.close()
+
+def run_qa(browser):
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page.clock.install()
+    requests = []
+    def handle(route):
+        path = urlsplit(route.request.url).path.lstrip("/")
+        if route.request.method == "GET" and path in STATIC:
+            route.fulfill(path=ROOT / path)
+        else:
+            requests.append(route.request.url)
+            route.abort()
+    page.route("**/*", handle)
+    page.goto(ORIGIN + "/research-pilot.html")
+    select = page.get_by_label("Nhóm theo hướng dẫn")
+    expect(select).to_have_value("")
+    page.locator("#startConsent").check()
+    page.locator("#start").click()
+    expect(page.locator("#status")).to_have_text("Hãy chọn nhóm theo hướng dẫn.")
+    page.get_by_label("Thể loại bạn yêu thích").select_option("rock")
+    select.select_option("D")
+    page.locator("#start").click()
+    expect(page.locator("#exposure")).to_be_visible()
+    expect(page.locator("#tracks li")).to_have_count(0)
+    page.locator("#timerStart").click()
+    page.clock.fast_forward(121_000)
+    page.locator("#submit").click()
+    expect(page.locator("#result")).to_contain_text("biên nhận giả lập")
+    assert not requests
     page.close()
 
 
@@ -80,4 +121,9 @@ if __name__ == "__main__":
         for arm in (None, "A", "B", "C", "D"):
             run(browser, arm)
             print(f"{arm or 'closed'}: passed")
+        for arm in ("A", "B", "C", "D"):
+            run(browser, arm, guided=True)
+            print(f"guided {arm}: passed")
+        run_qa(browser)
+        print("local QA: passed")
         browser.close()
