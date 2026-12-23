@@ -642,49 +642,27 @@
     return valid.filter(item => item.score >= Math.max(75, best - 18));
   }
 
-  function weightedAlternativeBatch(ranked, condition, history, currentItems, limit = 5) {
-    const shownIds = new Set(history.flatMap(batch => batch.items.map(item => item.id)));
-    const id = item => (item.sound || item).id;
-    const currentIds = new Set(currentItems.map(id));
-    const eligible = refreshEligible(ranked, condition);
-    const chosen = [];
-    const used = new Set();
-    const tiers = [
-      eligible.filter(item => !shownIds.has(id(item)) && !currentIds.has(id(item))),
-      eligible.filter(item => !currentIds.has(id(item))),
-      eligible
-    ];
-    for (const tier of tiers) {
-      const remaining = tier.filter(item => !used.has(id(item)));
-      while (chosen.length < limit && remaining.length) {
-        const minScore = Math.min(...remaining.map(item => item.score));
-        const weights = remaining.map(item => item.score - minScore + 1);
-        let point = Math.random() * weights.reduce((sum, weight) => sum + weight, 0);
-        let index = 0;
-        while (index < weights.length - 1 && (point -= weights[index]) > 0) index++;
-        const item = remaining.splice(index, 1)[0];
-        if (used.has(id(item))) continue;
-        used.add(id(item));
-        chosen.push(item);
-      }
-    }
-    return chosen.sort((a, b) => b.score - a.score
-      || String(id(a)).localeCompare(String(id(b)), 'en', { numeric: true }));
+  function freshTrialSuggestions() {
+    const shown = new Set(state.recommendationHistory.flatMap(batch => batch.items.map(item => item.id)));
+    return refreshEligible(state.ranked, state.condition).filter(item => !shown.has(item.sound.id));
+  }
+
+  function updateTrialRefresh() {
+    (['B', 'C'].includes(state.condition) && freshTrialSuggestions().length ? show : hide)($('refreshPlaylist'));
   }
 
   function refreshRecommendations() {
     if (discoveryActive() && !state.submitted && !state.restCompleted) { discoveryNext('refresh'); return; }
     if (!['B', 'C'].includes(state.condition) || !state.ranked.length || state.submitted || state.restCompleted) return;
-    const next = weightedAlternativeBatch(
-      state.ranked, state.condition, state.recommendationHistory, state.top, 5
-    );
+    const next = freshTrialSuggestions().slice(0, 5);
     if (!next.length) { toast('Không còn gợi ý đạt ngưỡng phù hợp.'); return; }
     state.top = next;
     state.refreshCount += 1;
     state.recommendationHistory.push(snapshotRecommendations(state.top, 'refresh'));
     renderTop(state.top);
     $('d-top5').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-    toast('Đã cập nhật gợi ý phù hợp. Một số bài có thể lặp lại.');
+    updateTrialRefresh();
+    toast('Đã cập nhật gợi ý phù hợp.');
   }
 
   function createPlaylist() {
@@ -772,6 +750,7 @@
       state.top = (condition === 'B' ? refreshEligible(ranked, condition) : ranked).slice(0, 5);
       state.recommendationHistory.push(snapshotRecommendations(state.top, 'initial'));
       renderTop(state.top);
+      updateTrialRefresh();
       }
       show($('d-top5'));
       state.exposureStartedAt = new Date().toISOString();
