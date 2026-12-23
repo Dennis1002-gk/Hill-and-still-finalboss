@@ -339,3 +339,8 @@ Applies to BOTH Chat and Work/Codex on every resumed task:
 
 - Commit `7719a41ec0529fe39535f9aa1f7a78ce31306909` trong [PR #20](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/pull/20). Bản QA cho chọn nhóm dưới Thể loại bạn yêu thích. Giao diện nghiên cứu chọn theo hướng dẫn khi máy chủ cấu hình chế độ `guided`. Đồng thuận ở đầu phiên, một lần bấm gửi ở cuối. Bảng Supabase ghi phương pháp phân nhóm, không trộn lượt theo hướng dẫn và lượt ngẫu nhiên trong cùng đợt. Thu dữ liệu thật vẫn đóng.
 - Node 3/3 đạt. Chromium chạy thử cả bốn nhóm theo hướng dẫn lẫn ngẫu nhiên, kiểm tra trạng thái đóng và bản QA cục bộ. Supabase kiểm tra lựa chọn D, gửi lại, khóa đổi nhóm và từ chối trộn chế độ bằng giao dịch rollback. Sau thử nghiệm còn 0 lượt phân và 0 kết quả. [Quy trình](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/7719a41ec0529fe39535f9aa1f7a78ce31306909/docs/ABCD_ALLOCATION.md)
+
+### 2026-12-23 — Work: nhóm thử A/B/C/D trên giao diện chính
+
+- Commit `cee63ec42205da75174f47b9988313f1b5695c57`. Đặt bộ chọn dưới Thể loại bạn yêu thích ngay trong Khám phá, mặc định Khám phá tự do. A/B/C dùng thuật toán từng nhóm, D dùng khoảng nghỉ hai phút. Đánh giá của nhóm thử không hiển thị nút gửi và không đi vào bảng phản hồi sản phẩm hoặc bảng nghiên cứu. Giao thức nghiên cứu và endpoint vẫn đóng.
+- Chromium 320/390/1440 qua smoke. Kiểm tra riêng ở 390 px chạy đủ bốn lựa chọn, đồng hồ D, trở về Khám phá tự do và xác nhận không phát sinh POST trong các lượt thử. Sites v8 đã xuất bản ở [web chính](https://hill-and-still-listen.hummingazure.chatgpt.site/).
