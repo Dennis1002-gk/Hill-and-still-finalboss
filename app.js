@@ -654,10 +654,10 @@
 
   function createPlaylist() {
     window.HSPlayback?.stop();
-    const selection = $('researchCondition').value;
-    const condition = selection === 'free' ? 'C' : selection;
+    const condition = $('researchCondition').value;
     if (!['A', 'B', 'C', 'D'].includes(condition)) {
-      toast('Không tải được chế độ khám phá. Hãy tải lại trang.');
+      $('discoveryError').textContent = 'Hãy chọn nhóm A, B, C hoặc D.';
+      $('researchCondition').focus();
       return;
     }
     if (!window.HSRecommender || !window.HSDiscovery || !window.HSDiscoveryUI || !Array.isArray(window.SOUNDS)) {
@@ -674,7 +674,7 @@
     hide($('referenceOffer'));
     hide($('restrictDiscovery'));
     try {
-      renderPlaylistForCondition(condition, selection !== 'free');
+      renderPlaylistForCondition(condition, true);
     } catch (error) {
       console.warn('[HILL AND STILL] Không thể tạo gợi ý:', error);
       hide($('d-top5'));
