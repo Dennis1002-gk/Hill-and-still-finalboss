@@ -1,6 +1,10 @@
 /* Server-only service credential. Closed by default. No body or token logging. */
 const crypto=require("node:crypto");
 const intake=require("../research/pilot-intake-core.js");
+const cohortCookie = "__Host-hs-pilot23";
+const validToken = token => typeof token === "string" && /^[a-f0-9]{64}$/.test(token);
+const validAttempt = attempt => typeof attempt === "string" &&
+  /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(attempt);
 const resultFields = [
  "protocol", "notice", "consent", "arm", "preStress", "postStress",
  "preEnergy", "postEnergy", "goalAchievement", "satisfaction",
@@ -8,24 +12,58 @@ const resultFields = [
 ];
 module.exports=async(req,res)=>{
  res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
- if(req.method!=="POST")return res.status(405).json({error:"Method not allowed"});
- if(process.env.HS_PILOT23_ENABLED!=="true")return res.status(503).json({error:"Phiên nghiên cứu chưa mở."});
+ const active=process.env.HS_PILOT23_ENABLED==="true";
+ const capacity=Number(process.env.HS_PILOT23_SHARED_CAPACITY);
+ const studyOrigin=process.env.HS_PILOT23_STUDY_ORIGIN;
+ const shared=active&&process.env.HS_PILOT23_SHARED_ENABLED==="true"&&
+   Number.isInteger(capacity)&&capacity>=4&&capacity<=400&&capacity%4===0&&
+   /^https:\/\/[a-z0-9.-]+$/.test(studyOrigin||"");
  const url=process.env.HS_PILOT_SUPABASE_URL,key=process.env.HS_PILOT_SERVER_KEY;
- if(!url||!key||!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url))return res.status(503).json({error:"Chưa cấu hình hệ thống."});
+ const connected=Boolean(key&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url||""));
+ if(req.method==="GET")return res.status(200).json({open:shared&&connected});
+ if(req.method!=="POST")return res.status(405).json({error:"Method not allowed"});
+ if(!active)return res.status(503).json({error:"Phiên nghiên cứu chưa mở."});
+ if(!connected)return res.status(503).json({error:"Chưa cấu hình hệ thống."});
  try{
   const b=typeof req.body==="string"?JSON.parse(req.body):req.body;
-  if(!b||typeof b.token!=="string"||! /^[a-f0-9]{64}$/.test(b.token))return res.status(400).json({error:"Mã mời không hợp lệ."});
-  const hash=crypto.createHash("sha256").update(b.token).digest("hex");
+  if(!b)return res.status(400).json({error:"Phiên hoặc dữ liệu không hợp lệ."});
+  const sharedAction=["prepare_shared","enroll_shared","finish_shared"].includes(b.action);
+  if(shared&&!sharedAction)return res.status(400).json({error:"Hãy sử dụng link chung của nghiên cứu."});
+  let token=b.token;
+  if(sharedAction){
+   if(!shared)return res.status(503).json({error:"Phiên nghiên cứu chưa mở."});
+   if(req.headers?.origin!==studyOrigin)return res.status(403).json({error:"Đường dẫn nghiên cứu không hợp lệ."});
+   token=(req.headers.cookie||"").split(";").map(part=>part.trim())
+     .find(part=>part.startsWith(cohortCookie+"="))?.slice(cohortCookie.length+1);
+   if(b.action==="prepare_shared"){
+    if(b.consent!==true||b.notice!==intake.notice)return res.status(400).json({error:"Cần xác nhận đồng thuận trước."});
+    if(!validToken(token)){
+     const id=crypto.randomBytes(32).toString("hex");
+     res.setHeader("Set-Cookie",cohortCookie+"="+id+"; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=1209600");
+    }
+    return res.status(200).json({ready:true});
+   }
+  }
+  if(!validToken(token))return res.status(400).json({error:sharedAction?"Cần cho phép cookie để tiếp tục phiên.":"Mã mời không hợp lệ."});
+  const hash=crypto.createHash("sha256").update(token).digest("hex");
   let name,args;
   if(b.action==="start"&&b.consent===true&&b.notice===intake.notice){name="hs_pilot23_start";args={p_hash:hash,p_consent:true,p_notice:b.notice};}
-  else if (b.action === "finish" && intake.validate(b)) {
-   name = "hs_pilot23_finish";
+  else if(b.action==="enroll_shared"&&b.consent===true&&b.notice===intake.notice&&validAttempt(b.attempt)){
+   name="hs_pilot23_enroll_shared";args={p_hash:hash,p_consent:true,p_notice:b.notice,p_capacity:capacity,p_attempt:b.attempt};
+  }
+  else if ((b.action==="finish"||b.action==="finish_shared"&&validAttempt(b.attempt))&&intake.validate({ ...b, token })) {
    const p = Object.fromEntries(resultFields.map(field => [field, b[field]]));
    args = {p_hash:hash, p};
+   if(b.action==="finish_shared"){
+    name="hs_pilot23_finish_shared";args.p_attempt=b.attempt;
+   }else name="hs_pilot23_finish";
   }
   else return res.status(400).json({error:"Phiên hoặc dữ liệu không hợp lệ."});
   const r=await fetch(url+"/rest/v1/rpc/"+name,{method:"POST",headers:{"Content-Type":"application/json",apikey:key,Authorization:"Bearer "+key},body:JSON.stringify(args),signal:AbortSignal.timeout(12000)});
-  if(!r.ok)return res.status(409).json({error:"Không thể xác nhận phiên. Kiểm tra mã mời hoặc liên hệ giáo viên."});
-  return res.status(200).json(await r.json());
+  if(!r.ok)return res.status(409).json({error:"Không thể xác nhận phiên. Hãy liên hệ người phụ trách nghiên cứu."});
+  const result=await r.json();
+  if(b.action==="enroll_shared"&&result?.full)return res.status(409).json({error:"Nghiên cứu đã đủ số lượt tham gia."});
+  if(b.action==="enroll_shared"&&result?.interrupted)return res.status(409).json({error:"Phiên đã được mở ở lần trước. Hãy liên hệ người phụ trách nếu cần hỗ trợ."});
+  return res.status(200).json(result);
  }catch(_){return res.status(503).json({error:"Chưa lưu được. Có thể thử lại."});}
 };

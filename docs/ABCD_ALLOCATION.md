@@ -16,3 +16,13 @@ A dùng danh sách tham chiếu; B dùng thể loại; C dùng trạng thái, m�
 Bảng lời mời và kết quả nằm riêng trong Supabase. Quyền người dùng công khai bị khóa. Cổng nhận nghiên cứu đóng theo mặc định và không cấp mã mời thật trong giai đoạn kiểm thử. Trang QA dùng tình huống giả lập riêng. Phản hồi sản phẩm trên link công khai không được đưa vào phân tích A/B/C/D.
 
 Trước khi mở nghiên cứu với học sinh, người phụ trách cần có xác nhận của nhà trường và đồng thuận phù hợp, chốt số mẫu và cách phân tích, xác minh bản thu dùng trong nghiên cứu, quyền truy cập, thời hạn lưu và quy trình rút dữ liệu.
+
+## Luồng dùng một link chung
+
+Khi bộ phận phụ trách chọn chế độ link chung, không cần phát mã mời hay chia nhóm thủ công. Trình duyệt nhận cookie phiên sau khi người tham gia đồng thuận. Sau phần đánh giá trước trải nghiệm, API yêu cầu cơ sở dữ liệu chọn ngẫu nhiên một trong các nhóm còn lại của khối bốn. Suất cấp, nhóm và giới hạn mẫu được kiểm tra trong cùng một giao dịch.
+
+Cookie chỉ chứa mã ngẫu nhiên, có giới hạn 14 ngày và không phải tài khoản. Cơ sở dữ liệu dùng bản băm của mã này. Gửi lại yêu cầu do lỗi mạng trong cùng trang giữ nguyên nhóm. Nếu tải lại sau khi đã cấp nhóm nhưng trước khi kết thúc, hệ thống đánh dấu tình huống bằng thông báo phiên gián đoạn và giữ suất cũ. Nếu kết quả đã lưu, cùng trình duyệt có thể mở lại biên nhận. Thiết bị khác hoặc việc xóa cookie có thể tạo lượt mới. Link chung không xác minh danh tính hay đủ điều kiện tham gia.
+
+Hai cờ máy chủ `HS_PILOT23_ENABLED` và `HS_PILOT23_SHARED_ENABLED` mặc định đóng. Cần cấu hình `HS_PILOT23_STUDY_ORIGIN` là origin HTTPS của trang nghiên cứu và `HS_PILOT23_SHARED_CAPACITY` là cỡ mẫu đã duyệt, bội số của 4 trong khoảng 4–400. Khi luồng dùng chung mở, API chỉ nhận các thao tác của luồng này. Dùng bí mật Supabase phía máy chủ. Không đưa bí mật lên trình duyệt hoặc repo.
+
+Kiểm thử kỹ thuật có thể tái hiện bằng `node --test tests/research-shared-link.test.js tests/research-api-payload.test.js tests/research-pilot.test.js` và `python3 scripts/smoke_shared_study.py --chromium /usr/bin/chromium`. Chromium dùng transport giả lập cho cả bốn nhóm và trạng thái đang đóng.
