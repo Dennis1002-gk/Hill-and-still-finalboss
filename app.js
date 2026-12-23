@@ -26,6 +26,7 @@
     restRemaining: 120,
     submitted: false,
     previewOnly: true,
+    trialMode: false,
     discoverySeen: new Set(),
     discoveryKeys: new Set(),
     discoveryExcluded: new Set(),
@@ -290,7 +291,6 @@
     if(!safeWrite(LIBRARY_KEY,window.HSDiscoveryUI.changeFavorites(list,song,remove)))return;
     // The free discovery layer reads explicit favorites directly; do not
     // create a second, contradictory stored preference profile.
-    if(!discoveryActive()&&!remove&&window.HSRecommender)window.HSRecommender.favorite(sound);
     syncFavoriteButtons();renderLibrary();
     button.classList.toggle('save-confirmed', !remove);
     toast(remove?'Đã bỏ bài khỏi bộ sưu tập.':'Đã lưu bài hát vào bộ sưu tập trên thiết bị này.');
@@ -466,7 +466,7 @@
     };
   }
 
-  function discoveryActive() { return state.previewOnly && state.condition === 'C'; }
+  function discoveryActive() { return state.previewOnly && !state.trialMode && state.condition === 'C'; }
   function discoveryRemember(items) {
     for (const r of items) { state.discoverySeen.add(r.sound.id); state.discoveryKeys.add(window.HSDiscovery.identity(r.sound)); }
   }
@@ -689,7 +689,8 @@
 
   function createPlaylist() {
     window.HSPlayback?.stop();
-    const condition = $('researchCondition').value;
+    const selection = $('researchCondition').value;
+    const condition = selection === 'free' ? 'C' : selection;
     if (!['A', 'B', 'C', 'D'].includes(condition)) {
       toast('Không tải được chế độ khám phá. Hãy tải lại trang.');
       return;
@@ -708,7 +709,7 @@
     hide($('referenceOffer'));
     hide($('restrictDiscovery'));
     try {
-      renderPlaylistForCondition(condition);
+      renderPlaylistForCondition(condition, selection !== 'free');
     } catch (error) {
       console.warn('[HILL AND STILL] Không thể tạo gợi ý:', error);
       hide($('d-top5'));
@@ -724,10 +725,12 @@
     }
   }
 
-  function renderPlaylistForCondition(condition) {
+  function renderPlaylistForCondition(condition, trialMode) {
+    stopRestTimer(false);
     state.condition = condition;
+    state.trialMode = trialMode;
     state.user = getUser();
-    const context = JSON.stringify(state.user);
+    const context = JSON.stringify({ condition, trialMode, ...state.user });
     if (context !== state.discoveryContext) {
       state.allowReference = false;
       state.allowRelated = false;
@@ -735,12 +738,11 @@
       if(discoveryActive()){
         const blocked=window.HSDiscovery.tasteExclusions([...state.discoveryFeedback.values()],window.HSRecommender.normalizeLibrary(window.SOUNDS));
         state.discoveryExcluded=blocked.ids;state.discoveryExcludedKeys=blocked.keys;
-      }else{state.discoveryExcluded.clear();state.discoveryExcludedKeys.clear();state.discoveryFeedback.clear();}
+      }else{state.discoveryExcluded.clear();state.discoveryExcludedKeys.clear();}
       state.top=[];state.discoveryContext=context;
     }
     hide($('discoveryOptions'));
     state.pre = { ...state.user, capturedAt: new Date().toISOString(), condition };
-    stopRestTimer(false);
     state.submitted = false;
     state.restCompleted = false;
     state.exposureStartedAt = null;
@@ -770,7 +772,6 @@
       state.top = (condition === 'B' ? refreshEligible(ranked, condition) : ranked).slice(0, 5);
       state.recommendationHistory.push(snapshotRecommendations(state.top, 'initial'));
       renderTop(state.top);
-      if (condition === 'B' || condition === 'C') show($('refreshPlaylist'));
       }
       show($('d-top5'));
       state.exposureStartedAt = new Date().toISOString();
@@ -782,6 +783,18 @@
   }
 
   $('makePlaylist').addEventListener('click', createPlaylist);
+  $('researchCondition').addEventListener('change', (event) => {
+    window.HSPlayback?.stop();
+    stopRestTimer(false);
+    state.pre = null;
+    state.restCompleted = false;
+    resetProductFeedback();
+    for (const section of ['d-top5', 'd-rest', 'd-research', 'emptyDiscoveryActions']) hide($(section));
+    $('discoveryError').textContent = '';
+    $('d-checkin').classList.remove('completed');
+    $('makePlaylist').textContent = event.target.value === 'D' ? 'Bắt đầu trải nghiệm' : 'Xem gợi ý';
+    setDiscoverStep(0);
+  });
   $('refreshPlaylist').addEventListener('click', refreshRecommendations);
   function stopRestTimer(resetUnfinished = true) {
     if (state.restInterval) clearInterval(state.restInterval);
@@ -830,7 +843,7 @@
 
   function syncProductFeedback() {
     const [fit, satisfaction, confirmation] = feedbackFields;
-    $('submitResearch').disabled = !feedbackReady || !state.restCompleted || state.submitted ||
+    $('submitResearch').disabled = state.trialMode || !feedbackReady || !state.restCompleted || state.submitted ||
       productFeedback?.pending || !confirmation.checked || !fit.value || !satisfaction.value;
   }
 
@@ -840,7 +853,11 @@
     $('goalAchievement').value = '';
     $('researchSatisfaction').value = '';
     $('reviewConfirm').checked = false;
-    $('productFeedbackStatus').textContent = feedbackReady ? '' : 'Tạm thời chưa nhận đánh giá trực tuyến.';
+    $('submitResearch').hidden = state.trialMode;
+    $('reviewConfirm').closest('label').hidden = state.trialMode;
+    $('productFeedbackStatus').textContent = state.trialMode
+      ? 'Bản thử nhóm ' + state.condition + '. Đánh giá chỉ hiển thị trên trang này.'
+      : feedbackReady ? '' : 'Tạm thời chưa nhận đánh giá trực tuyến.';
     syncProductFeedback();
   }
 
