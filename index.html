@@ -172,18 +172,19 @@
           <label class="range-field" for="postStress">Mức căng thẳng hiện tại <output id="postStressOut">5/10</output><input id="postStress" type="range" min="0" max="10" value="5"></label>
           <label class="range-field" for="postEnergy">Mức năng lượng hiện tại <output id="postEnergyOut">3/5</output><input id="postEnergy" type="range" min="1" max="5" value="3"></label>
           <label for="goalAchievement">Mức độ phù hợp với mục tiêu
-            <select id="goalAchievement"><option value="1">1 — Không phù hợp</option><option value="2">2 — Ít phù hợp</option><option value="3" selected>3 — Bình thường</option><option value="4">4 — Khá phù hợp</option><option value="5">5 — Rất phù hợp</option></select>
+            <select id="goalAchievement"><option value="" selected disabled>Chọn mức độ</option><option value="1">1 — Không phù hợp</option><option value="2">2 — Ít phù hợp</option><option value="3">3 — Bình thường</option><option value="4">4 — Khá phù hợp</option><option value="5">5 — Rất phù hợp</option></select>
           </label>
           <label for="researchSatisfaction">Mức độ hài lòng
-            <select id="researchSatisfaction"><option value="1">1 — Rất không hài lòng</option><option value="2">2 — Không hài lòng</option><option value="3" selected>3 — Bình thường</option><option value="4">4 — Hài lòng</option><option value="5">5 — Rất hài lòng</option></select>
+            <select id="researchSatisfaction"><option value="" selected disabled>Chọn mức độ</option><option value="1">1 — Rất không hài lòng</option><option value="2">2 — Không hài lòng</option><option value="3">3 — Bình thường</option><option value="4">4 — Hài lòng</option><option value="5">5 — Rất hài lòng</option></select>
           </label>
         </div>
         <label class="review-confirm">
           <input id="reviewConfirm" type="checkbox">
-          <span>Xác nhận gửi dữ liệu</span>
+          <span>Tôi đồng ý gửi hai điểm đánh giá</span>
         </label>
         <button id="submitResearch" class="primary full-button" type="button" disabled
-          title="Chưa bật gửi dữ liệu trên bản công khai" aria-description="Chưa bật gửi dữ liệu trên bản công khai">Gửi dữ liệu</button>
+          aria-describedby="productFeedbackStatus">Gửi dữ liệu</button>
+        <p id="productFeedbackStatus" class="status-line" role="status"></p>
       </section>
     </section>
 
@@ -191,7 +192,7 @@
       <section class="page-heading"><h1 tabindex="-1">Thư viện nhạc</h1></section>
       <div class="library-layout">
       <section class="panel saved-panel">
-        <div class="panel-heading"><h2>Nhạc đã lưu</h2><span class="pill" id="myMusicCount">0 bài đã lưu</span></div>
+        <div class="panel-heading"><h2>Bản nhạc yêu thích</h2><span class="pill" id="myMusicCount">0 bài yêu thích</span></div>
         <label class="search-label" for="myLibrarySearch">Tìm bài hát hoặc nghệ sĩ
           <input id="myLibrarySearch" type="search" placeholder="Nhập tên bài hát hoặc nghệ sĩ...">
         </label>
@@ -220,7 +221,7 @@
       <section class="panel settings-panel" aria-label="Tùy chọn trên thiết bị">
         <div class="setting-row"><div><strong>Hồ sơ gợi ý</strong><p>Xóa bài yêu thích đã lưu và phản hồi của lượt khám phá hiện tại.</p></div><button id="resetProfile" class="secondary" type="button">Đặt lại hồ sơ</button></div>
         <div class="setting-row"><div><strong>Bộ bài gợi ý</strong><p>Danh mục dùng cho trải nghiệm A/B/C/D.</p></div><span class="setting-value" id="libraryCount">Đang tải danh mục…</span></div>
-        <section id="hsUsage" tabindex="-1" aria-labelledby="hsUsageTitle"><h3 id="hsUsageTitle">Thông tin sử dụng và quyền riêng tư</h3><p>hillandstill gợi ý âm nhạc theo tự đánh giá, mục tiêu và sở thích. Điểm tương thích không phải xác suất. Gợi ý không bảo đảm cải thiện cảm xúc và không thay thế chẩn đoán, tư vấn hay điều trị sức khỏe. Thông tin cảm xúc và phản hồi khám phá chỉ dùng trong trang đang mở; bài yêu thích lưu trên trình duyệt này. Bản xem trước không gửi dữ liệu nghiên cứu. Khi chọn nghe, trình phát kết nối YouTube hoặc Spotify; khả năng phát và thời lượng phụ thuộc nền tảng. Khi thư viện thiếu bài phù hợp, gợi ý có thể gồm bài ngoài thể loại hoặc bài có dữ liệu cảm xúc độ tin cậy thấp. Bạn có thể bỏ qua bất kỳ bài nào.</p></section>
+        <section id="hsUsage" tabindex="-1" aria-labelledby="hsUsageTitle"><h3 id="hsUsageTitle">Thông tin sử dụng và quyền riêng tư</h3><p>hillandstill gợi ý âm nhạc theo tự đánh giá, mục tiêu và sở thích. Điểm tương thích không phải xác suất. Gợi ý không bảo đảm cải thiện cảm xúc và không thay thế chẩn đoán, tư vấn hay điều trị sức khỏe. Thông tin cảm xúc và phản hồi trên từng bài chỉ dùng trong trang đang mở; bài yêu thích lưu trên trình duyệt này. Nếu bạn đồng ý gửi đánh giá, hai điểm phù hợp và hài lòng được lưu để cải thiện website, cùng ngày gửi và mã chống gửi lặp. Các chỉ số căng thẳng, năng lượng và lịch sử nghe vẫn chỉ dùng trên trang đang mở. Khi chọn nghe, trình phát kết nối YouTube hoặc Spotify; khả năng phát và thời lượng phụ thuộc nền tảng. Khi thư viện thiếu bài phù hợp, gợi ý có thể gồm bài ngoài thể loại hoặc bài có dữ liệu cảm xúc độ tin cậy thấp. Bạn có thể bỏ qua bất kỳ bài nào.</p></section>
       </section>
     </section>
   </main>
@@ -236,6 +237,7 @@
   <script defer src="playback.js"></script>
   <script defer src="ai/discovery-v24.js"></script>
   <script defer src="ai/discovery-ui.js"></script>
+  <script defer src="data/product-feedback-config.js"></script>
   <script defer src="app.js"></script>
 
   <script>

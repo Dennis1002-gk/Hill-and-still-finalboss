@@ -118,15 +118,18 @@ def verify(browser, url, width):
     review = page.locator("#d-research")
     expect(review).to_be_visible()
     expect(review.get_by_role("heading", name="Đánh giá sau trải nghiệm")).to_be_focused()
-    assert review.locator("label").count() == 4
+    assert review.locator(".form-grid label").count() == 4
     assert review.locator("label input[type=text], .section-copy, #listeningReport").count() == 0
     review.locator("#postStress").fill("2")
     expect(review.locator("#postStressOut")).to_have_text("2/10")
     review.locator("#researchSatisfaction").select_option("4")
+    expect(review.get_by_role("checkbox", name="Tôi đồng ý gửi hai điểm đánh giá")).to_be_visible()
     expect(review.get_by_role("button", name="Gửi dữ liệu", exact=True)).to_be_disabled()
+    expect(review.locator("#productFeedbackStatus")).to_have_text("Tạm thời chưa nhận đánh giá trực tuyến.")
     assert not any(any(provider in host for provider in ("spotify", "youtube", "supabase")) for _, host in requests)
 
     page.get_by_role("button", name="Thư viện", exact=True).click()
+    expect(page.get_by_role("heading", name="Bản nhạc yêu thích", exact=True)).to_be_visible()
     assert page.locator("#myLibrary article").count() == 1
     assert page.locator("#listeningCount").inner_text() == "1524 bài · Trang 1/64"
     page.locator("#listeningNext").click()

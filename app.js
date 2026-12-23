@@ -396,7 +396,7 @@
     const query = normalize($('myLibrarySearch')?.value || '');
     const all = readFavorites();
     const items = all.filter((song) => !query || normalize(`${song.title} ${song.artist}`).includes(query));
-    $('myMusicCount').textContent = `${all.length} bài đã lưu`;
+    $('myMusicCount').textContent = `${all.length} bài yêu thích`;
     const mount = $('libraryPlayer');
     if (mount.querySelector('.hs-playback')) window.HSPlayback?.retainFor(mount, items.map(song => song.id));
     host.replaceChildren();
@@ -748,8 +748,7 @@
     $('finishExplore').disabled = false;
     $('postStress').value = 5; $('postStressOut').textContent = '5/10';
     $('postEnergy').value = 3; $('postEnergyOut').textContent = '3/5';
-    $('goalAchievement').value = '3'; $('researchSatisfaction').value = '3';
-    $('reviewConfirm').checked = false;
+    resetProductFeedback();
 
     hide($('d-top5')); hide($('d-rest')); hide($('d-research'));
     state.ranked = [];
@@ -823,6 +822,69 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state.restInterval) stopRestTimer();
   });
+
+  const feedbackConfig = window.HSProductFeedbackConfig;
+  const feedbackReady = Boolean(feedbackConfig?.url && feedbackConfig?.publicKey);
+  const feedbackFields = ['goalAchievement', 'researchSatisfaction', 'reviewConfirm'].map($);
+  let productFeedback;
+
+  function syncProductFeedback() {
+    const [fit, satisfaction, confirmation] = feedbackFields;
+    $('submitResearch').disabled = !feedbackReady || !state.restCompleted || state.submitted ||
+      productFeedback?.pending || !confirmation.checked || !fit.value || !satisfaction.value;
+  }
+
+  function resetProductFeedback() {
+    productFeedback = undefined;
+    for (const field of feedbackFields) field.disabled = false;
+    $('goalAchievement').value = '';
+    $('researchSatisfaction').value = '';
+    $('reviewConfirm').checked = false;
+    $('productFeedbackStatus').textContent = feedbackReady ? '' : 'Tạm thời chưa nhận đánh giá trực tuyến.';
+    syncProductFeedback();
+  }
+
+  async function sendProductFeedback() {
+    syncProductFeedback();
+    const button = $('submitResearch');
+    if (button.disabled) return;
+    const [fit, satisfaction] = feedbackFields;
+    const ratings = { goalFit: Number(fit.value), satisfaction: Number(satisfaction.value) };
+    if (!productFeedback) productFeedback = { requestId: crypto.randomUUID(), ...ratings };
+    const feedback = productFeedback;
+    feedback.pending = true;
+    for (const field of feedbackFields) field.disabled = true;
+    const status = $('productFeedbackStatus');
+    status.textContent = 'Đang gửi đánh giá…';
+    syncProductFeedback();
+    try {
+      const response = await fetch(feedbackConfig.url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: feedbackConfig.publicKey,
+          Authorization: 'Bearer ' + feedbackConfig.publicKey
+        },
+        body: JSON.stringify({ requestId: feedback.requestId, goalFit: feedback.goalFit, satisfaction: feedback.satisfaction }),
+        signal: AbortSignal.timeout(10000)
+      });
+      if (!response.ok || (await response.json()).saved !== true) throw new Error('Feedback not saved');
+      if (productFeedback !== feedback) return;
+      state.submitted = true;
+      status.textContent = 'Đã gửi đánh giá.';
+    } catch (_) {
+      if (productFeedback === feedback) status.textContent = 'Chưa xác nhận được đã lưu. Bạn có thể bấm Gửi dữ liệu để thử lại.';
+    } finally {
+      if (productFeedback === feedback) {
+        feedback.pending = false;
+        if (!state.submitted) feedbackFields[2].disabled = false;
+        syncProductFeedback();
+      }
+    }
+  }
+
+  feedbackFields.forEach(field => field.addEventListener('change', syncProductFeedback));
+  $('submitResearch').addEventListener('click', sendProductFeedback);
 
   $('resetProfile').addEventListener('click', () => {
     if (!confirm('Đặt lại hồ sơ gợi ý và các tín hiệu yêu thích trên thiết bị này?')) return;
