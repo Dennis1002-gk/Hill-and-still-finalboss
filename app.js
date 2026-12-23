@@ -749,6 +749,7 @@
     $('postStress').value = 5; $('postStressOut').textContent = '5/10';
     $('postEnergy').value = 3; $('postEnergyOut').textContent = '3/5';
     $('goalAchievement').value = '3'; $('researchSatisfaction').value = '3';
+    $('reviewConfirm').checked = false;
 
     hide($('d-top5')); hide($('d-rest')); hide($('d-research'));
     state.ranked = [];

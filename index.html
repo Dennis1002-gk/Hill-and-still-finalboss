@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111715">
-  <meta name="description" content="HILL AND STILL — khám phá gợi ý âm nhạc theo trạng thái, mục tiêu và sở thích cá nhân.">
+  <meta name="description" content="hillandstill — khám phá gợi ý âm nhạc theo trạng thái, mục tiêu và sở thích cá nhân.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <title>HILL AND STILL — Tìm nhịp điệu của riêng bạn</title>
+  <title>hillandstill</title>
   <link rel="stylesheet" href="style.css">
 
 </head>
@@ -16,9 +16,9 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="brand" href="#top" data-go="intro" aria-label="HILL AND STILL - trang chủ">
+    <a class="brand" href="#top" data-go="intro" aria-label="hillandstill - trang chủ">
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="brand-word">HILL AND STILL</span>
+      <span class="brand-word">hillandstill</span>
     </a>
     <nav class="nav-links" aria-label="Điều hướng chính">
       <button class="nav-tab active" data-tab="intro" aria-current="page" type="button">Trang chủ</button>
@@ -178,6 +178,10 @@
             <select id="researchSatisfaction"><option value="1">1 — Rất không hài lòng</option><option value="2">2 — Không hài lòng</option><option value="3" selected>3 — Bình thường</option><option value="4">4 — Hài lòng</option><option value="5">5 — Rất hài lòng</option></select>
           </label>
         </div>
+        <label class="review-confirm">
+          <input id="reviewConfirm" type="checkbox">
+          <span>Xác nhận gửi dữ liệu</span>
+        </label>
         <button id="submitResearch" class="primary full-button" type="button" disabled
           title="Chưa bật gửi dữ liệu trên bản công khai" aria-description="Chưa bật gửi dữ liệu trên bản công khai">Gửi dữ liệu</button>
       </section>
@@ -216,12 +220,12 @@
       <section class="panel settings-panel" aria-label="Tùy chọn trên thiết bị">
         <div class="setting-row"><div><strong>Hồ sơ gợi ý</strong><p>Xóa bài yêu thích đã lưu và phản hồi của lượt khám phá hiện tại.</p></div><button id="resetProfile" class="secondary" type="button">Đặt lại hồ sơ</button></div>
         <div class="setting-row"><div><strong>Bộ bài gợi ý</strong><p>Danh mục dùng cho trải nghiệm A/B/C/D.</p></div><span class="setting-value" id="libraryCount">Đang tải danh mục…</span></div>
-        <section id="hsUsage" tabindex="-1" aria-labelledby="hsUsageTitle"><h3 id="hsUsageTitle">Thông tin sử dụng và quyền riêng tư</h3><p>HILL AND STILL gợi ý âm nhạc theo tự đánh giá, mục tiêu và sở thích. Điểm tương thích không phải xác suất. Gợi ý không bảo đảm cải thiện cảm xúc và không thay thế chẩn đoán, tư vấn hay điều trị sức khỏe. Thông tin cảm xúc và phản hồi khám phá chỉ dùng trong trang đang mở; bài yêu thích lưu trên trình duyệt này. Bản xem trước không gửi dữ liệu nghiên cứu. Khi chọn nghe, trình phát kết nối YouTube hoặc Spotify; khả năng phát và thời lượng phụ thuộc nền tảng. Khi thư viện thiếu bài phù hợp, gợi ý có thể gồm bài ngoài thể loại hoặc bài có dữ liệu cảm xúc độ tin cậy thấp. Bạn có thể bỏ qua bất kỳ bài nào.</p></section>
+        <section id="hsUsage" tabindex="-1" aria-labelledby="hsUsageTitle"><h3 id="hsUsageTitle">Thông tin sử dụng và quyền riêng tư</h3><p>hillandstill gợi ý âm nhạc theo tự đánh giá, mục tiêu và sở thích. Điểm tương thích không phải xác suất. Gợi ý không bảo đảm cải thiện cảm xúc và không thay thế chẩn đoán, tư vấn hay điều trị sức khỏe. Thông tin cảm xúc và phản hồi khám phá chỉ dùng trong trang đang mở; bài yêu thích lưu trên trình duyệt này. Bản xem trước không gửi dữ liệu nghiên cứu. Khi chọn nghe, trình phát kết nối YouTube hoặc Spotify; khả năng phát và thời lượng phụ thuộc nền tảng. Khi thư viện thiếu bài phù hợp, gợi ý có thể gồm bài ngoài thể loại hoặc bài có dữ liệu cảm xúc độ tin cậy thấp. Bạn có thể bỏ qua bất kỳ bài nào.</p></section>
       </section>
     </section>
   </main>
 
-  <footer class="footer"><span class="footer-mark">H</span><strong>HILL AND STILL</strong></footer>
+  <footer class="footer"><span class="footer-mark">H</span><strong>hillandstill</strong></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="data/sounds.js"></script>

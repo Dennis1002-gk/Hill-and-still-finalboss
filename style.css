@@ -517,3 +517,27 @@ button:disabled { opacity: .54; cursor: not-allowed; }
 
 .discovery-recovery { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 12px; }
 .discovery-recovery p { font-size: .9rem; }
+
+.review-confirm {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block: 18px 12px;
+  min-height: 48px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.review-confirm input { inline-size: 20px; block-size: 20px; flex: none; margin: 0; accent-color: var(--accent-ink); }
+.review-confirm:has(input:checked) { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.review-confirm:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.review-confirm:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .review-confirm { transition: none; }
+  .review-confirm:active { transform: none; }
+}
