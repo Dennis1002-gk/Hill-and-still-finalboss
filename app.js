@@ -821,7 +821,8 @@
     $('researchSatisfaction').value = '';
     $('reviewConfirm').checked = false;
     $('reviewConfirm').disabled = state.trialMode;
-    $('submitResearch').title = state.trialMode ? 'Chưa mở gửi dữ liệu nghiên cứu' : '';
+    $('submitResearch').textContent = state.trialMode ? 'Chưa mở gửi khảo sát A/B/C/D' : 'Gửi dữ liệu';
+    $('submitResearch').title = '';
     $('productFeedbackStatus').textContent = state.trialMode || feedbackReady
       ? '' : 'Tạm thời chưa nhận đánh giá trực tuyến.';
     syncProductFeedback();
