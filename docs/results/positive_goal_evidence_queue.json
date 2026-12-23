@@ -1,0 +1,2345 @@
+{
+  "inputs": {
+    "ai/recommender.js": "1bbfba359ee923bdf1e58f51929ef5b45ace919acc534eb5001042402e77b156",
+    "data/sounds.js": "26ff410859f2ba0b1da849613a4de084a0e0d5aab547c553792368726374bfa9",
+    "data/listening-catalog.js": "f5def447bae216adcc98099091a6653f6cb2daa5cd30aeb2e6a40d48482efd48",
+    "data/playback-links.js": "d2044861689f2dea484d90321fe0794ba035467741ab9edcc271e05fccbb13bb",
+    "playback.js": "5ca4d95b02105856c9f6234f25183f37f3fb8d9819be37f580fade29d2dc8c58",
+    "ai/discovery-v24.js": "3bd2313e96c9773192203eb9abf6ccd18784f64fb1ecb04b46268f40ab6c1aa3",
+    "docs/results/valence_62_locator_review_2026-12-10.json": "692567599397732f08aed7fed9db4c6e61c3b5fe9a9346e9c9b0732937d58f8d",
+    "docs/results/work_catalog_readiness_2026-12-10.json": "4c1c9efe1015611525086aa77831bae3385ff827a74e132532d540adb60facd4"
+  },
+  "sourceVersion": "2.8.0-preview",
+  "scope": "Mapped HIGH/MEDIUM tracks lacking Valence that pass non-Valence metadata preconditions. This is a verification queue.",
+  "ordering": "Previously located rows without recorded conflict first, then held conflicts, then rows without locators. Within each tier, prioritize combinations without another earlier review candidate.",
+  "limitations": "A structural match does not predict an evidence value, goal fit for a specific user, live playback, or listener benefit. No source values were read or imported.",
+  "evidenceNeeded": [
+    "Match exact edition and audio segment to the existing provider recording ID.",
+    "Document permission and citation for the independently acquired evidence.",
+    "Provide time-aligned Valence or a validated calibration to the engine scale, with method and uncertainty.",
+    "Review positive-goal eligibility and conflicting evidence independently before any catalog change."
+  ],
+  "counts": {
+    "total": 76,
+    "byGoal": {
+      "energize": 54,
+      "uplift": 76
+    },
+    "byProvenance": {
+      "CONFLICT_REVIEW": 2,
+      "HISTORICAL_LOCATOR_RIGHTS_HELD": 14,
+      "NO_PINNED_MAPPED_VALENCE_LOCATOR": 60
+    },
+    "bySpecificGoalGenrePair": {
+      "energize/ballad": 1,
+      "energize/electronic": 9,
+      "energize/indie": 1,
+      "energize/nature": 1,
+      "energize/pop": 35,
+      "energize/rap": 3,
+      "energize/rnb": 2,
+      "energize/rock": 4,
+      "uplift/ballad": 3,
+      "uplift/country": 1,
+      "uplift/electronic": 10,
+      "uplift/indie": 2,
+      "uplift/nature": 1,
+      "uplift/pop": 52,
+      "uplift/rap": 5,
+      "uplift/rnb": 3,
+      "uplift/rock": 4
+    }
+  },
+  "rows": [
+    {
+      "priority": 1,
+      "additionalPairsInReviewOrder": [
+        "uplift/pop",
+        "uplift/indie",
+        "energize/pop",
+        "energize/indie"
+      ],
+      "id": "S238",
+      "title": "Thích Em Hơi Nhiều",
+      "artist": "Wren Evans",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Indie pop",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop",
+        "indie"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "uplift/indie",
+        "energize/pop",
+        "energize/indie"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 1
+      }
+    },
+    {
+      "priority": 2,
+      "additionalPairsInReviewOrder": [
+        "uplift/electronic",
+        "energize/electronic"
+      ],
+      "id": "S061",
+      "title": "Levels",
+      "artist": "Avicii",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "electronic",
+      "currentSubgenre": "Progressive house, EDM",
+      "mappedProviders": [
+        "spotify"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "electronic"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/electronic",
+        "energize/electronic"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 1
+      }
+    },
+    {
+      "priority": 3,
+      "additionalPairsInReviewOrder": [
+        "uplift/nature",
+        "energize/nature"
+      ],
+      "id": "S095",
+      "title": "Open Eye Signal",
+      "artist": "Jon Hopkins",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "ambient",
+      "currentSubgenre": "Ambient techno, electronica",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "nature"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/nature",
+        "energize/nature"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 2
+      }
+    },
+    {
+      "priority": 4,
+      "additionalPairsInReviewOrder": [
+        "uplift/rap",
+        "energize/rap"
+      ],
+      "id": "S243",
+      "title": "Yêu 5",
+      "artist": "Rhymastic",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "hiphop",
+      "currentSubgenre": "Pop rap",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "rap"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/rap",
+        "energize/rap"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 3
+      }
+    },
+    {
+      "priority": 5,
+      "additionalPairsInReviewOrder": [],
+      "id": "S156",
+      "title": "Roar",
+      "artist": "Katy Perry",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 3
+      }
+    },
+    {
+      "priority": 6,
+      "additionalPairsInReviewOrder": [],
+      "id": "S172",
+      "title": "Bad Blood",
+      "artist": "Taylor Swift",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 1
+      }
+    },
+    {
+      "priority": 7,
+      "additionalPairsInReviewOrder": [],
+      "id": "S173",
+      "title": "Blank Space",
+      "artist": "Taylor Swift",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 3
+      }
+    },
+    {
+      "priority": 8,
+      "additionalPairsInReviewOrder": [],
+      "id": "S227",
+      "title": "Making My Way",
+      "artist": "Sơn Tùng M-TP",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 1
+      }
+    },
+    {
+      "priority": 9,
+      "additionalPairsInReviewOrder": [],
+      "id": "S233",
+      "title": "Dạ Vũ",
+      "artist": "Tăng Duy Tân",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "electronic",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "spotify"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "electronic"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/electronic",
+        "energize/electronic"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 2
+      }
+    },
+    {
+      "priority": 10,
+      "additionalPairsInReviewOrder": [],
+      "id": "S250",
+      "title": "Sáng Mắt Chưa",
+      "artist": "Trúc Nhân",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 1
+      }
+    },
+    {
+      "priority": 11,
+      "additionalPairsInReviewOrder": [],
+      "id": "S296",
+      "title": "Shivers",
+      "artist": "Ed Sheeran",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 1
+      }
+    },
+    {
+      "priority": 12,
+      "additionalPairsInReviewOrder": [],
+      "id": "S117",
+      "title": "Mặt Trời Của Em",
+      "artist": "Phương Ly",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 1
+      }
+    },
+    {
+      "priority": 13,
+      "additionalPairsInReviewOrder": [],
+      "id": "S120",
+      "title": "Anh Nhà Ở Đâu Thế",
+      "artist": "Amee",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 1
+      }
+    },
+    {
+      "priority": 14,
+      "additionalPairsInReviewOrder": [],
+      "id": "S273",
+      "title": "Love Story",
+      "artist": "Taylor Swift",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Country pop",
+      "mappedProviders": [
+        "spotify"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "HISTORICAL_LOCATOR_RIGHTS_HELD",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [],
+        "locatorCount": 1
+      }
+    },
+    {
+      "priority": 15,
+      "additionalPairsInReviewOrder": [
+        "uplift/rock",
+        "energize/rock"
+      ],
+      "id": "S045",
+      "title": "Viva La Vida",
+      "artist": "Coldplay",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "rock",
+      "currentSubgenre": "Baroque pop-rock",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "rock"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/rock",
+        "energize/rock"
+      ],
+      "provenance": {
+        "status": "CONFLICT_REVIEW",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [
+          "PREVIOUSLY_REPORTED_WITHIN_ID_VALENCE_DIFFERENCE_GT_0_0005"
+        ],
+        "locatorCount": 4
+      }
+    },
+    {
+      "priority": 16,
+      "additionalPairsInReviewOrder": [],
+      "id": "S300",
+      "title": "A Sky Full of Stars",
+      "artist": "Coldplay",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "electronic",
+      "currentSubgenre": "Progressive house",
+      "mappedProviders": [
+        "spotify",
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "electronic"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/electronic",
+        "energize/electronic"
+      ],
+      "provenance": {
+        "status": "CONFLICT_REVIEW",
+        "priorConsistency": "NOT_INDEPENDENTLY_VERIFIED",
+        "conflicts": [
+          "PREVIOUSLY_REPORTED_WITHIN_ID_VALENCE_DIFFERENCE_GT_0_0005"
+        ],
+        "locatorCount": 4
+      }
+    },
+    {
+      "priority": 17,
+      "additionalPairsInReviewOrder": [
+        "uplift/ballad",
+        "energize/ballad"
+      ],
+      "id": "S005",
+      "title": "Sau Tất Cả",
+      "artist": "ERIK",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Contemporary pop ballad",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "ballad",
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/ballad",
+        "uplift/pop",
+        "energize/ballad",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 18,
+      "additionalPairsInReviewOrder": [
+        "uplift/rnb",
+        "energize/rnb"
+      ],
+      "id": "S160",
+      "title": "Uptown Funk",
+      "artist": "Mark Ronson ft. Bruno Mars",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "rnb",
+      "currentSubgenre": "Funk-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "rnb"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/rnb",
+        "energize/rnb"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 19,
+      "additionalPairsInReviewOrder": [
+        "uplift/country"
+      ],
+      "id": "S177",
+      "title": "Old Town Road",
+      "artist": "Lil Nas X ft. Billy Ray Cyrus",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "country",
+      "currentSubgenre": "Country rap",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "country"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/country"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 20,
+      "additionalPairsInReviewOrder": [],
+      "id": "S014",
+      "title": "Waiting For You",
+      "artist": "MONO",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 21,
+      "additionalPairsInReviewOrder": [],
+      "id": "S030",
+      "title": "Alright",
+      "artist": "Kendrick Lamar",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "hiphop",
+      "currentSubgenre": "Conscious hip-hop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "rap"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/rap",
+        "energize/rap"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 22,
+      "additionalPairsInReviewOrder": [],
+      "id": "S036",
+      "title": "Đường Đến Ngày Vinh Quang",
+      "artist": "Bức Tường",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "rock",
+      "currentSubgenre": "Rock anthem",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "rock"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/rock",
+        "energize/rock"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 23,
+      "additionalPairsInReviewOrder": [],
+      "id": "S041",
+      "title": "Boulevard of Broken Dreams",
+      "artist": "Green Day",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "rock",
+      "currentSubgenre": "Alternative rock",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "rock"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/rock",
+        "energize/rock"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 24,
+      "additionalPairsInReviewOrder": [],
+      "id": "S049",
+      "title": "Use Somebody",
+      "artist": "Kings of Leon",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "rock",
+      "currentSubgenre": "Alternative rock",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "rock"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/rock",
+        "energize/rock"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 25,
+      "additionalPairsInReviewOrder": [],
+      "id": "S051",
+      "title": "The New World",
+      "artist": "Hoaprox",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "electronic",
+      "currentSubgenre": "Future bass, electronic dance",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "electronic"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/electronic",
+        "energize/electronic"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 26,
+      "additionalPairsInReviewOrder": [],
+      "id": "S057",
+      "title": "Unity",
+      "artist": "TheFatRat",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "electronic",
+      "currentSubgenre": "Electro house, electronic",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "electronic"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/electronic",
+        "energize/electronic"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 27,
+      "additionalPairsInReviewOrder": [],
+      "id": "S062",
+      "title": "Wake Me Up",
+      "artist": "Avicii",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "electronic",
+      "currentSubgenre": "Folk house, dance",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "electronic"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/electronic",
+        "energize/electronic"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 28,
+      "additionalPairsInReviewOrder": [],
+      "id": "S064",
+      "title": "Titanium",
+      "artist": "David Guetta ft. Sia",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "electronic",
+      "currentSubgenre": "Electro house, dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "electronic"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/electronic",
+        "energize/electronic"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 29,
+      "additionalPairsInReviewOrder": [],
+      "id": "S065",
+      "title": "Summer",
+      "artist": "Calvin Harris",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "electronic",
+      "currentSubgenre": "Dance-pop, progressive house",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "electronic"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/electronic",
+        "energize/electronic"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 30,
+      "additionalPairsInReviewOrder": [],
+      "id": "S067",
+      "title": "Rather Be",
+      "artist": "Clean Bandit ft. Jess Glynne",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "electronic",
+      "currentSubgenre": "Electronic pop, dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "electronic"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/electronic",
+        "energize/electronic"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 31,
+      "additionalPairsInReviewOrder": [],
+      "id": "S102",
+      "title": "Hồng Nhan",
+      "artist": "Jack",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "V-Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 32,
+      "additionalPairsInReviewOrder": [],
+      "id": "S155",
+      "title": "Firework",
+      "artist": "Katy Perry",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 33,
+      "additionalPairsInReviewOrder": [],
+      "id": "S158",
+      "title": "Can't Stop the Feeling",
+      "artist": "Justin Timberlake",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 34,
+      "additionalPairsInReviewOrder": [],
+      "id": "S159",
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Synthpop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 35,
+      "additionalPairsInReviewOrder": [],
+      "id": "S166",
+      "title": "Sugar",
+      "artist": "Maroon 5",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop rock",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 36,
+      "additionalPairsInReviewOrder": [],
+      "id": "S188",
+      "title": "In My Feelings",
+      "artist": "Drake",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "hiphop",
+      "currentSubgenre": "Trap rap",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "rap"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/rap",
+        "energize/rap"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 37,
+      "additionalPairsInReviewOrder": [],
+      "id": "S193",
+      "title": "Juice",
+      "artist": "Lizzo",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "rnb",
+      "currentSubgenre": "Funk",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "rnb"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/rnb",
+        "energize/rnb"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 38,
+      "additionalPairsInReviewOrder": [],
+      "id": "S203",
+      "title": "Gác Lại Âu Lo",
+      "artist": "Da LAB ft. Miu Lê",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 39,
+      "additionalPairsInReviewOrder": [],
+      "id": "S206",
+      "title": "Cứ Chill Thôi",
+      "artist": "Chillies, Suni Hạ Linh & Rhymastic",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Chill pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 40,
+      "additionalPairsInReviewOrder": [],
+      "id": "S215",
+      "title": "Đi Đu Đưa Đi",
+      "artist": "Bích Phương",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 41,
+      "additionalPairsInReviewOrder": [],
+      "id": "S225",
+      "title": "Có Chắc Yêu Là Đây",
+      "artist": "Sơn Tùng M-TP",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 42,
+      "additionalPairsInReviewOrder": [],
+      "id": "S230",
+      "title": "Em Của Ngày Hôm Qua",
+      "artist": "Sơn Tùng M-TP",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 43,
+      "additionalPairsInReviewOrder": [],
+      "id": "S235",
+      "title": "Dễ Đến Dễ Đi",
+      "artist": "Quang Hùng MasterD",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 44,
+      "additionalPairsInReviewOrder": [],
+      "id": "S249",
+      "title": "Ngày Mai",
+      "artist": "Tóc Tiên",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 45,
+      "additionalPairsInReviewOrder": [],
+      "id": "S252",
+      "title": "Bốn Chữ Lắm",
+      "artist": "Trúc Nhân & Trương Thảo Nhi",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 46,
+      "additionalPairsInReviewOrder": [],
+      "id": "S256",
+      "title": "Tình Yêu Màu Nắng",
+      "artist": "Đoàn Thúy Trang ft. BigDaddy",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Folk pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 47,
+      "additionalPairsInReviewOrder": [],
+      "id": "S258",
+      "title": "Trên Tình Bạn Dưới Tình Yêu",
+      "artist": "MIN",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 48,
+      "additionalPairsInReviewOrder": [],
+      "id": "S260",
+      "title": "Em Mới Là Người Yêu Anh",
+      "artist": "MIN",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 49,
+      "additionalPairsInReviewOrder": [],
+      "id": "S262",
+      "title": "Sao Anh Chưa Về Nhà",
+      "artist": "AMEE ft. Ricky Star",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "spotify"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 50,
+      "additionalPairsInReviewOrder": [],
+      "id": "S264",
+      "title": "Yêu Thì Yêu Không Yêu Thì Yêu",
+      "artist": "AMEE",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 51,
+      "additionalPairsInReviewOrder": [],
+      "id": "S267",
+      "title": "Người Hãy Quên Em Đi",
+      "artist": "Mỹ Tâm",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 52,
+      "additionalPairsInReviewOrder": [],
+      "id": "S268",
+      "title": "As It Was",
+      "artist": "Harry Styles",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Synth-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 53,
+      "additionalPairsInReviewOrder": [],
+      "id": "S269",
+      "title": "Watermelon Sugar",
+      "artist": "Harry Styles",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop rock",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 54,
+      "additionalPairsInReviewOrder": [],
+      "id": "S272",
+      "title": "Cruel Summer",
+      "artist": "Taylor Swift",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Synth-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 55,
+      "additionalPairsInReviewOrder": [],
+      "id": "S285",
+      "title": "Levitating",
+      "artist": "Dua Lipa",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Nu-disco",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 56,
+      "additionalPairsInReviewOrder": [],
+      "id": "S286",
+      "title": "Don't Start Now",
+      "artist": "Dua Lipa",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Nu-disco",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 57,
+      "additionalPairsInReviewOrder": [],
+      "id": "S287",
+      "title": "New Rules",
+      "artist": "Dua Lipa",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Dance-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 58,
+      "additionalPairsInReviewOrder": [],
+      "id": "S288",
+      "title": "Dance the Night",
+      "artist": "Dua Lipa",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Disco-pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift",
+        "energize"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "energize/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 59,
+      "additionalPairsInReviewOrder": [],
+      "id": "S007",
+      "title": "Hơn Cả Yêu",
+      "artist": "Đức Phúc",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Romantic pop ballad",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "ballad",
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/ballad",
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 60,
+      "additionalPairsInReviewOrder": [],
+      "id": "S013",
+      "title": "Có Em",
+      "artist": "Madihu ft. Low G",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Indie pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop",
+        "indie"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop",
+        "uplift/indie"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 61,
+      "additionalPairsInReviewOrder": [],
+      "id": "S054",
+      "title": "Make Me Move",
+      "artist": "Culture Code ft. Karra",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "electronic",
+      "currentSubgenre": "Future bass",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "electronic"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/electronic"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 62,
+      "additionalPairsInReviewOrder": [],
+      "id": "S141",
+      "title": "Baby Baby",
+      "artist": "MONSTAR",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 63,
+      "additionalPairsInReviewOrder": [],
+      "id": "S143",
+      "title": "Vì Yêu Cứ Đâm Đầu",
+      "artist": "MIN",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 64,
+      "additionalPairsInReviewOrder": [],
+      "id": "S154",
+      "title": "Counting Stars",
+      "artist": "OneRepublic",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop rock",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 65,
+      "additionalPairsInReviewOrder": [],
+      "id": "S170",
+      "title": "Sunflower",
+      "artist": "Post Malone ft. Swae Lee",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "hiphop",
+      "currentSubgenre": "Pop-rap",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "rap"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/rap"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 66,
+      "additionalPairsInReviewOrder": [],
+      "id": "S187",
+      "title": "Hotline Bling",
+      "artist": "Drake",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "hiphop",
+      "currentSubgenre": "R&B rap",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "rap"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/rap"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 67,
+      "additionalPairsInReviewOrder": [],
+      "id": "S211",
+      "title": "Từ Đó",
+      "artist": "Phan Mạnh Quỳnh",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop ballad",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "ballad",
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/ballad",
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 68,
+      "additionalPairsInReviewOrder": [],
+      "id": "S216",
+      "title": "Đố Anh Đoán Được",
+      "artist": "Bích Phương",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 69,
+      "additionalPairsInReviewOrder": [],
+      "id": "S222",
+      "title": "Tình Yêu Chậm Trễ",
+      "artist": "MONSTAR",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 70,
+      "additionalPairsInReviewOrder": [],
+      "id": "S224",
+      "title": "Muộn Rồi Mà Sao Còn",
+      "artist": "Sơn Tùng M-TP",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 71,
+      "additionalPairsInReviewOrder": [],
+      "id": "S228",
+      "title": "Đừng Làm Trái Tim Anh Đau",
+      "artist": "Sơn Tùng M-TP",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 72,
+      "additionalPairsInReviewOrder": [],
+      "id": "S259",
+      "title": "Có Em Chờ",
+      "artist": "MIN ft. Mr A",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 73,
+      "additionalPairsInReviewOrder": [],
+      "id": "S261",
+      "title": "Đen Đá Không Đường",
+      "artist": "AMEE",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 74,
+      "additionalPairsInReviewOrder": [],
+      "id": "S263",
+      "title": "Anh Đánh Rơi Người Yêu Này",
+      "artist": "Andiez ft. AMEE",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 75,
+      "additionalPairsInReviewOrder": [],
+      "id": "S270",
+      "title": "Golden",
+      "artist": "Harry Styles",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "pop",
+      "currentSubgenre": "Pop",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "pop"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/pop"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    },
+    {
+      "priority": 76,
+      "additionalPairsInReviewOrder": [],
+      "id": "S290",
+      "title": "Peaches",
+      "artist": "Justin Bieber ft. Daniel Caesar & Giveon",
+      "currentConfidence": "MEDIUM",
+      "currentGenre": "rnb",
+      "currentSubgenre": "Contemporary R&B",
+      "mappedProviders": [
+        "youtube"
+      ],
+      "conditionalGoals": [
+        "uplift"
+      ],
+      "exactGenres": [
+        "rnb"
+      ],
+      "specificGoalGenrePairs": [
+        "uplift/rnb"
+      ],
+      "provenance": {
+        "status": "NO_PINNED_MAPPED_VALENCE_LOCATOR",
+        "priorConsistency": null,
+        "conflicts": [],
+        "locatorCount": 0
+      }
+    }
+  ]
+}

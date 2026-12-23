@@ -77,3 +77,29 @@ python3 scripts/smoke_work_preview.py http://127.0.0.1:3000/ --chromium /usr/bin
 ```
 
 Node đạt 19/19 kiểm tra. Chromium đạt ở 320, 390 và 1440 px với CPU chậm 4 lần, mạng giả lập 200 kB/s và trễ 100 ms. Reviewer chạy lại trên Chromium riêng ở 390 và 1440 px. Bộ kiểm thử trình phát dùng nhà cung cấp giả lập. Preview tĩnh vẫn chặn các đường dẫn nghiên cứu.
+
+## REC-02 — Độ bao phủ theo lựa chọn thực tế
+
+Baseline `04c90c2`. Master sửa nhận diện Indie trong Khám phá. Thể loại Indie nay bao gồm các bài có nhãn phụ Indie pop, Indie rock và Indie folk, dù thể loại chính là Pop hoặc Rock. Reviewer tái hiện trên Chromium 390 và 1440 px. Với Giải tỏa + Indie ở thông số mặc định, ba bài S293, S208 và S204 qua bộ lọc ban đầu. Giới hạn nguồn, nhãn cảm xúc và độ tin cậy giữ nguyên.
+
+Ma trận 19.800 tổ hợp gồm toàn bộ tâm trạng, mục tiêu, thể loại và mức trên hai thanh trượt. Chỉ kiểm lượt gợi ý đầu tiên với catalog hiện tại, trước khi có phản hồi hoặc lịch sử. [Ma trận và xác minh chéo](../../docs/results/discovery_form_coverage_2026-12-23.json)
+
+| Chế độ | Tổ hợp trống trước | Tổ hợp trống sau |
+| --- | ---: | ---: |
+| Bộ lọc ban đầu | 9.576 | 9.191 |
+| Cho phép tham khảo đúng thể loại | 1.821 | 1.721 |
+| Cho phép tham khảo và mở rộng thể loại | 0 | 0 |
+
+Ở mức căng thẳng 5 và năng lượng 3, số tổ hợp trống theo bộ lọc ban đầu giảm từ 160 xuống 154 trên 360. Trong ma trận đầy đủ, 385 tổ hợp có bài mới gồm 275 trường hợp Giải tỏa + Indie và 110 trường hợp Duy trì + Indie. Reviewer xác minh không mất ứng viên đủ điều kiện. Hai mục tiêu Nạp năng lượng và Cải thiện tâm trạng vẫn có tổng cộng 6.600 tổ hợp trống theo bộ lọc ban đầu. Không tìm được bản thu Jazz hoặc Nhạc không lời/Cổ điển có nhãn Giải tỏa trong thư viện. Các mục này cần bằng chứng mới. Chromium chạy qua cả 320, 390 và 1440 px.
+
+Data xây hàng đợi cho 76 bản thu thiếu Valence mà thông số còn lại phù hợp để xem xét cho Cải thiện tâm trạng. Trong đó 54 bài cũng đủ các điều kiện ngoài Valence của Nạp năng lượng. Có 14 bản đã định vị nguồn nhưng đang chờ quyền, 2 bản vướng đối chiếu giá trị theo mã và 60 bản chưa có vị trí nguồn được ghim. [Hàng đợi và nguồn đầu vào](../../docs/results/positive_goal_evidence_queue.json)
+
+Rights kiểm những nguồn có thể bổ sung. Nhãn Valence trong Music4All-Onion được tạo từ từ vựng lời hát, khác phương pháp cảm nhận bản thu. Nhãn MERP có giấy phép riêng, nhưng ba bản thu được sàng lọc chưa khớp thư viện hiện tại. AcousticBrainz hỗ trợ thông số âm thanh kỹ thuật. Cần nguồn cảm nhận âm thanh đúng bản thu và đoạn trích, có quyền công bố, trước khi nhập giá trị. Không có giá trị Valence mới nào được nhập. [Music4All-Onion](https://zenodo.org/records/15394646) · [MERP](https://huggingface.co/datasets/amaai-lab/MERP) · [AcousticBrainz](https://acousticbrainz.org/)
+
+```bash
+node --test tests/*.test.js
+node scripts/audit_discovery_form.cjs
+node scripts/audit_discovery_matrix.cjs
+node scripts/build_positive_goal_evidence_queue.cjs
+python3 scripts/smoke_work_preview.py http://127.0.0.1:3000/ --chromium /usr/bin/chromium
+```

@@ -54,3 +54,19 @@ test('empty refresh applies normal retention filters to existing items', () => {
   }).items;
   assert.deepEqual(next.map(row => row.sound.id), [first.sound.id]);
 });
+
+test('explicit indie subgenres recover a strict release batch without admitting untagged pop or rock', () => {
+  const user = { ...args.user, goal: 'release', genre: 'indie' };
+  const ranked = discovery.rankForDiscovery({ ...args, user });
+  const { items } = discovery.planBatch(ranked.items);
+  assert.ok(items.some(row => ['S204', 'S208', 'S293'].includes(row.sound.id)));
+  for (const item of items) {
+    assert.ok(item.discovery.exact && item.discovery.quality > 0 && !item.discovery.reference);
+    assert.ok(item.sound.canonicalGenre === 'indie' || /\bindie[ -](pop|rock|folk)\b/i.test(item.sound.subgenre));
+    assert.equal(item.sound.goal, 'RELEASE');
+  }
+  const byId = new Map(args.engine.normalizeLibrary(args.sounds).map(track => [track.id, track]));
+  assert.ok(discovery.exactGenre(byId.get('S001'), user));
+  assert.ok(!discovery.exactGenre(byId.get('S109'), user));
+  assert.ok(!discovery.exactGenre(byId.get('S098'), user));
+});

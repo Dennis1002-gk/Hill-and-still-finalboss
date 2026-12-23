@@ -14,6 +14,9 @@
     const p=key(u),g=t.canonicalGenre,sub=ascii(t.subgenre);
     if(p==='any')return true;
     if(p==='ballad')return /\bballad\b/.test(sub)||/\bballad\b/.test(ascii(t.Genre));
+    // A recording can have both a primary genre and an explicit hybrid category.
+    // Use the catalog's named tags without inferring features from artists or titles.
+    if(p==='indie')return g==='indie'||/\bindie[ -](?:pop|rock|folk)\b/.test(sub);
     return g===({rap:'hiphop',instrumental:'classical',nature:'ambient'}[p]||p);
   }
   function focusDescriptor(t){

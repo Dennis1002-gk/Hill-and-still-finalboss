@@ -46,6 +46,16 @@ def verify(browser, url, width):
     offer = page.locator("#showOtherGenres")
     references = page.locator("#showReferences")
 
+    page.locator("#goal").select_option("release")
+    page.locator("#genre").select_option("indie")
+    make.click()
+    expect(tracks.first).to_be_visible()
+    assert page.locator("#playlist .is-reference").count() == 0
+    expect(page.locator("#playlist .discovery-track-label").first).to_have_text(
+        "Khớp bộ lọc theo dữ liệu hiện có"
+    )
+
+    page.locator("#goal").select_option("calm")
     page.locator("#genre").select_option("country")
     make.click()
     expect(references).to_be_visible()

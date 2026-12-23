@@ -1,0 +1,161 @@
+{
+  "baselineCommit": "04c90c2",
+  "form": {
+    "moods": [
+      "neutral",
+      "low",
+      "tense",
+      "positive",
+      "restless"
+    ],
+    "goals": [
+      "calm",
+      "focus",
+      "energize",
+      "uplift",
+      "release",
+      "maintain"
+    ],
+    "genres": [
+      "any",
+      "ballad",
+      "pop",
+      "rap",
+      "rock",
+      "electronic",
+      "instrumental",
+      "nature",
+      "rnb",
+      "jazz",
+      "country",
+      "indie"
+    ],
+    "stresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "energies": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "profiles": 19800,
+  "before": {
+    "totalEmpty": {
+      "strict": 9576,
+      "exactWithReferences": 1821,
+      "anyWithReferences": 0
+    },
+    "emptyByGoal": {
+      "calm": {
+        "strict": 275,
+        "exactWithReferences": 0,
+        "anyWithReferences": 0
+      },
+      "focus": {
+        "strict": 275,
+        "exactWithReferences": 0,
+        "anyWithReferences": 0
+      },
+      "energize": {
+        "strict": 3300,
+        "exactWithReferences": 275,
+        "anyWithReferences": 0
+      },
+      "uplift": {
+        "strict": 3300,
+        "exactWithReferences": 275,
+        "anyWithReferences": 0
+      },
+      "release": {
+        "strict": 1675,
+        "exactWithReferences": 1150,
+        "anyWithReferences": 0
+      },
+      "maintain": {
+        "strict": 751,
+        "exactWithReferences": 121,
+        "anyWithReferences": 0
+      }
+    }
+  },
+  "after": {
+    "totalEmpty": {
+      "strict": 9191,
+      "exactWithReferences": 1721,
+      "anyWithReferences": 0
+    },
+    "emptyByGoal": {
+      "calm": {
+        "strict": 275,
+        "exactWithReferences": 0,
+        "anyWithReferences": 0
+      },
+      "focus": {
+        "strict": 275,
+        "exactWithReferences": 0,
+        "anyWithReferences": 0
+      },
+      "energize": {
+        "strict": 3300,
+        "exactWithReferences": 275,
+        "anyWithReferences": 0
+      },
+      "uplift": {
+        "strict": 3300,
+        "exactWithReferences": 275,
+        "anyWithReferences": 0
+      },
+      "release": {
+        "strict": 1400,
+        "exactWithReferences": 1050,
+        "anyWithReferences": 0
+      },
+      "maintain": {
+        "strict": 641,
+        "exactWithReferences": 121,
+        "anyWithReferences": 0
+      }
+    }
+  },
+  "defaultCoverageAfter": {
+    "strict": {
+      "full": 150,
+      "short": 56,
+      "empty": 154
+    },
+    "reference": {
+      "full": 293,
+      "short": 47,
+      "empty": 20
+    },
+    "combined": {
+      "full": 360,
+      "short": 0,
+      "empty": 0
+    }
+  },
+  "independentChecks": {
+    "directDefaultVerification": 360,
+    "removedEligibleStrictOccurrences": 0,
+    "removedEligibleReferenceOccurrences": 0,
+    "unexpectedNonIndieChanges": 0,
+    "protocolsGateOrSourceViolations": 0,
+    "recoveredStrictEmptyByGoalAndGenre": {
+      "release/indie": 275,
+      "maintain/indie": 110
+    }
+  }
+}
