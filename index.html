@@ -138,7 +138,6 @@
         <div class="discover-submit-row">
           <button id="makePlaylist" class="primary action-arrow" type="button">Xem gợi ý</button>
         </div>
-        <p id="researchStatus" class="status-line" role="status" aria-live="polite"></p>
       </section>
 
       <section class="panel results-panel hidden" id="d-top5" tabindex="-1" aria-labelledby="recommendationsHeading">
@@ -167,17 +166,11 @@
         <button class="primary" id="startRest" type="button">Bắt đầu 2 phút nghỉ yên tĩnh</button>
       </section>
 
-      <section class="panel research-panel hidden" id="d-research">
-        <div class="panel-heading"><div><div><h2>Đánh giá sau trải nghiệm</h2></div></div></div>
-        <p class="section-copy">Với A/B/C, hãy đánh giá trải nghiệm của bạn sau khi xem hoặc tự nghe bài hát gợi ý. Với D, hãy đánh giá sau khoảng nghỉ yên tĩnh.</p>
+      <section class="panel research-panel hidden" id="d-research" aria-labelledby="experienceReviewHeading">
+        <div class="panel-heading"><h2 id="experienceReviewHeading" tabindex="-1">Đánh giá sau trải nghiệm</h2></div>
         <div class="form-grid">
-          <label>Mã người tham gia<input id="participantCode" type="text" readonly value="Đang chờ cấp mã"></label>
-          <label>Điều kiện<input id="researchConditionLabel" type="text" readonly value="Chưa chọn"></label>
           <label class="range-field" for="postStress">Mức căng thẳng hiện tại <output id="postStressOut">5/10</output><input id="postStress" type="range" min="0" max="10" value="5"></label>
           <label class="range-field" for="postEnergy">Mức năng lượng hiện tại <output id="postEnergyOut">3/5</output><input id="postEnergy" type="range" min="1" max="5" value="3"></label>
-          <label id="listeningReportField" for="listeningReport">Bạn đã tự nghe ít nhất một bài được gợi ý chưa?
-            <select id="listeningReport"><option value="" selected disabled>Chọn câu trả lời</option><option value="listened">Đã nghe</option><option value="not_listened">Chưa nghe, chỉ xem gợi ý</option></select>
-          </label>
           <label for="goalAchievement">Mức độ phù hợp với mục tiêu
             <select id="goalAchievement"><option value="1">1 — Không phù hợp</option><option value="2">2 — Ít phù hợp</option><option value="3" selected>3 — Bình thường</option><option value="4">4 — Khá phù hợp</option><option value="5">5 — Rất phù hợp</option></select>
           </label>
@@ -185,9 +178,8 @@
             <select id="researchSatisfaction"><option value="1">1 — Rất không hài lòng</option><option value="2">2 — Không hài lòng</option><option value="3" selected>3 — Bình thường</option><option value="4">4 — Hài lòng</option><option value="5">5 — Rất hài lòng</option></select>
           </label>
         </div>
-        <input id="researchConsent" type="checkbox" hidden disabled aria-hidden="true"><p class="section-copy">Phần đánh giá này chỉ dùng trên thiết bị, không gửi dữ liệu nghiên cứu.</p>
-        <button id="submitResearch" class="primary full-button" type="button" disabled>Không gửi dữ liệu — khám phá tự do</button>
-        <p id="submitStatus" class="status-line" role="status" aria-live="polite"></p>
+        <button id="submitResearch" class="primary full-button" type="button" disabled
+          title="Chưa bật gửi dữ liệu trên bản công khai" aria-description="Chưa bật gửi dữ liệu trên bản công khai">Gửi dữ liệu</button>
       </section>
     </section>
 

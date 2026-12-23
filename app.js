@@ -15,7 +15,6 @@
     condition: null,
     user: null,
     pre: null,
-    participantCode: null,
     top: [],
     ranked: [],
     recommendationHistory: [],
@@ -150,7 +149,10 @@
         show($('d-research'));
         setDiscoverStep(2);
       }
-      if (state.restCompleted) $('d-research').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+      if (state.restCompleted) {
+        $('experienceReviewHeading').focus({ preventScroll: true });
+        $('d-research').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+      }
     });
   });
 
@@ -441,12 +443,6 @@
   function show(el) { el.classList.remove('hidden'); }
   function hide(el) { el.classList.add('hidden'); }
 
-  function allocateParticipantCode() {
-    state.previewOnly = true;
-    state.participantCode = 'PREVIEW-LOCAL';
-    $('participantCode').value = state.participantCode;
-  }
-
   function snapshotRecommendations(items, trigger) {
     return {
       trigger,
@@ -711,9 +707,7 @@
     hide($('emptyDiscoveryActions'));
     hide($('referenceOffer'));
     hide($('restrictDiscovery'));
-    $('researchStatus').textContent = '';
     try {
-      if (!state.participantCode || state.submitted) allocateParticipantCode();
       renderPlaylistForCondition(condition);
     } catch (error) {
       console.warn('[HILL AND STILL] Không thể tạo gợi ý:', error);
@@ -748,20 +742,13 @@
     state.pre = { ...state.user, capturedAt: new Date().toISOString(), condition };
     stopRestTimer(false);
     state.submitted = false;
-    $('submitResearch').disabled = true;
     state.restCompleted = false;
     state.exposureStartedAt = null;
     state.exposureCompletedAt = null;
-    $('researchConsent').checked = false;
-    $('listeningReport').value = '';
-    if (condition === 'D') hide($('listeningReportField'));
-    else show($('listeningReportField'));
     $('finishExplore').disabled = false;
     $('postStress').value = 5; $('postStressOut').textContent = '5/10';
     $('postEnergy').value = 3; $('postEnergyOut').textContent = '3/5';
     $('goalAchievement').value = '3'; $('researchSatisfaction').value = '3';
-    $('researchConditionLabel').value = `${condition} — ${({ A: 'Bộ bài tham chiếu cố định', B: 'Theo thể loại yêu thích', C: 'Trạng thái + mục tiêu + sở thích', D: 'Nghỉ yên tĩnh' })[condition]}`;
-    $('submitStatus').textContent = 'Khám phá tự do — không gửi dữ liệu nghiên cứu.';
 
     hide($('d-top5')); hide($('d-rest')); hide($('d-research'));
     state.ranked = [];
@@ -774,9 +761,6 @@
       $('restStatus').textContent = 'Sẵn sàng bắt đầu khoảng nghỉ 2 phút.';
       $('startRest').disabled = false;
       show($('d-rest'));
-      $('researchStatus').textContent = state.previewOnly
-        ? 'Bản xem trước không gửi dữ liệu nghiên cứu.'
-        : `Đã cấp mã tham gia ${state.participantCode}. Hoàn thành 2 phút nghỉ yên tĩnh rồi đánh giá sau.`;
     } else {
       if (discoveryActive()) {
         if (!discoveryNext('initial')) return;
@@ -790,9 +774,6 @@
       }
       show($('d-top5'));
       state.exposureStartedAt = new Date().toISOString();
-      $('researchStatus').textContent = state.previewOnly
-        ? ''
-        : `Đã cấp mã tham gia ${state.participantCode}. Bạn có thể mở trình phát nhạc hoặc nghe trên nền tảng gốc, rồi đánh giá.`;
     }
     $('d-checkin').classList.add('completed');
     setDiscoverStep(1);
@@ -841,11 +822,6 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state.restInterval) stopRestTimer();
   });
-
-  async function submitResearch() {
-    $('submitStatus').textContent = 'Bản xem trước không gửi dữ liệu nghiên cứu.';
-  }
-  $('submitResearch').addEventListener('click', submitResearch);
 
   $('resetProfile').addEventListener('click', () => {
     if (!confirm('Đặt lại hồ sơ gợi ý và các tín hiệu yêu thích trên thiết bị này?')) return;
