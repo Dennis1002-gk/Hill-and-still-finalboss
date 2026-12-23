@@ -27,6 +27,7 @@
     submitted: false,
     previewOnly: true,
     trialMode: false,
+    trialVotes: new Map(),
     discoverySeen: new Set(),
     discoveryKeys: new Set(),
     discoveryExcluded: new Set(),
@@ -45,9 +46,6 @@
     country: 'Nhạc đồng quê', indie: 'Nhạc độc lập', jazz: 'Jazz', rnb: 'R&B / Soul',
     'r&b / soul': 'R&B / Soul', 'hip-hop': 'Hip-hop', 'pop / ballad': 'Pop / Ballad', other: 'Thể loại khác'
   };
-  const moodLabels = { CALM: 'Bình yên', NEUTRAL: 'Trung tính', UPLIFTING: 'Phấn chấn', INTENSE: 'Mạnh', SAD: 'Trầm buồn' };
-  const goalLabels = { RELAX: 'Thư giãn', FOCUS: 'Tập trung', UPLIFT: 'Cải thiện tâm trạng', RELEASE: 'Giải tỏa', MAINTAIN: 'Giữ trạng thái hiện tại' };
-  const confidenceLabels = { HIGH: 'Cao', MEDIUM: 'Trung bình', LOW: 'Thấp' };
 
   function displayGenre(sound) {
     const category = String(sound.category || '').toLowerCase();
@@ -146,7 +144,8 @@
         state.restCompleted = true;
         state.exposureCompletedAt = new Date().toISOString();
         hide($('refreshPlaylist'));
-        if(discoveryActive()){hide($('referenceOffer'));hide($('restrictDiscovery'));hide($('discoveryOptions'));$('playlist').querySelectorAll('[data-hs-feedback]').forEach(b=>b.disabled=true);}
+        if(discoveryActive()){hide($('referenceOffer'));hide($('restrictDiscovery'));hide($('discoveryOptions'));}
+        $('playlist').querySelectorAll('[data-hs-feedback]').forEach(b=>b.disabled=true);
         show($('d-research'));
         setDiscoverStep(2);
       }
@@ -180,18 +179,6 @@
     return `assets/${map[sound.genre] || 'cover-nature.svg'}`;
   }
 
-  function metaHTML(sound) {
-    const mood = moodLabels[sound.moodTag] || 'Chưa phân loại';
-    const goal = goalLabels[sound.goal] || 'Chưa phân loại';
-    const confidence = confidenceLabels[sound.confidence] || 'Chưa xác định';
-    return `<div class="track-meta">
-      <span>${escapeHTML(displayGenre(sound))}</span>
-      <span>${escapeHTML(displayTempo(sound.bpm))}</span><span>${escapeHTML(displayEnergy(sound.energy))}</span>
-      <span>Sắc thái: ${mood}</span><span>Mục tiêu: ${goal}</span>
-      <span>Độ tin cậy: ${confidence}</span>
-    </div>`;
-  }
-
   let pendingResultsReveal;
   function renderTop(items) {
     if(discoveryActive())window.HSPlayback?.retainFor($('discoveryPlayer'),items.map(r=>(r.sound||r).id));else window.HSPlayback?.stop();
@@ -221,30 +208,6 @@
       artist.className = 'artist';
       artist.textContent = sound.artist || 'Nghệ sĩ chưa cập nhật';
       info.append(title, artist);
-      if (!discovery) {
-        const meta = document.createElement('div');
-        meta.innerHTML = metaHTML(sound);
-        const score = document.createElement('div');
-        score.className = 'track-score';
-        score.textContent = state.condition === 'A'
-          ? `Vị trí ${index + 1}/5 trong bộ tham chiếu cố định`
-          : state.condition === 'B'
-            ? `Điểm khớp thể loại theo quy tắc: ${Math.round(item.score)}/100`
-            : `Điểm tương thích theo quy tắc: ${Math.round(item.score)}/100`;
-        const reason = document.createElement('p');
-        reason.className = 'track-reason';
-        reason.textContent = item.reason || 'Được chọn bởi phương pháp của điều kiện nghiên cứu.';
-        const details = document.createElement('details');
-        details.className = 'track-details';
-        const summary = document.createElement('summary');
-        summary.textContent = 'Lý do và thông tin bài hát';
-        const detailContent = document.createElement('div');
-        detailContent.className = 'track-detail-content';
-        detailContent.append(reason, meta);
-        details.append(summary, detailContent);
-        info.append(score, details);
-      }
-
       const actions = document.createElement('div');
       actions.className = 'track-actions';
       const save = document.createElement('button');
@@ -267,6 +230,30 @@
         const skip = document.createElement('button'); skip.type='button';skip.dataset.hsFeedback='1'; skip.textContent='Không hợp gu'; skip.addEventListener('click',()=>rejectDiscovery(sound.id,true));
         const mismatch=document.createElement('button'); mismatch.type='button';mismatch.dataset.hsFeedback='1'; mismatch.textContent='Không hợp mục tiêu'; mismatch.addEventListener('click',()=>rejectDiscovery(sound.id,false));
         actions.append(like,skip,mismatch);
+      } else if (state.trialMode) {
+        const votes = state.trialVotes.get(sound.id) || new Set();
+        for (const [id, label] of [['like', 'Hợp gu'], ['dislike', 'Không hợp gu'], ['mismatch', 'Không hợp mục tiêu']]) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.dataset.hsFeedback = id;
+          button.textContent = label;
+          button.setAttribute('aria-pressed', String(votes.has(id)));
+          button.setAttribute('aria-pressed', String(votes.has(id)));
+          button.addEventListener('click', () => {
+            if (state.restCompleted) return;
+            const opposite = {like: 'dislike', dislike: 'like'}[id];
+            if (votes.has(id)) votes.delete(id);
+            else {
+              votes.add(id);
+              if (opposite) votes.delete(opposite);
+            }
+            state.trialVotes.set(sound.id, votes);
+            for (const item of actions.querySelectorAll('[data-hs-feedback]')) {
+              item.setAttribute('aria-pressed', String(votes.has(item.dataset.hsFeedback)));
+            }
+          });
+          actions.append(button);
+        }
       }
       card.append(rank, info, actions);
       host.append(card);
@@ -707,6 +694,7 @@
     stopRestTimer(false);
     state.condition = condition;
     state.trialMode = trialMode;
+    state.trialVotes.clear();
     state.user = getUser();
     const context = JSON.stringify({ condition, trialMode, ...state.user });
     if (context !== state.discoveryContext) {
