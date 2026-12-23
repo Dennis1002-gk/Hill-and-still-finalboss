@@ -270,8 +270,7 @@ input[type="range"] { margin: 0; width: 100%; min-height: 26px; cursor: pointer;
 .panel-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 20px; }
 .pill, .setting-value { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .section-copy { margin: 12px 0; max-width: 69ch; }
-.discovery-track-label.is-reference { color: var(--warn); }
-.discovery-track-label, .track-score { margin: 4px 0; font-size: .76rem; color: var(--accent); }
+.track-score { margin: 4px 0; font-size: .76rem; color: var(--accent); }
 .track-details { margin-top: 6px; }
 .track-details summary { width: fit-content; padding: 6px 0; color: var(--accent); cursor: pointer; font-size: .8rem; }
 .track-reason, #discoveryTechnical { max-width: 70ch; margin: 6px 0; font-size: .84rem; overflow-wrap: anywhere; }

@@ -43,6 +43,7 @@ def verify(browser, url, width):
     page.locator('[data-go="discover"]').click()
     make = page.locator("#makePlaylist")
     tracks = page.locator("#playlist article")
+    favorites = page.locator("#playlist [data-hs-favorite]")
     assert page.locator("#view-discover").get_by_text("Thông tin sử dụng và quyền riêng tư").count() == 0
     assert page.get_by_text("Chọn tâm trạng và mục tiêu để tìm bài hát phù hợp.").count() == 0
 
@@ -50,17 +51,15 @@ def verify(browser, url, width):
     page.locator("#genre").select_option("indie")
     make.click()
     expect(tracks.first).to_be_visible()
-    assert page.locator("#playlist .is-reference").count() == 0
-    expect(page.locator("#playlist .discovery-track-label").first).to_have_text(
-        "Khớp bộ lọc theo dữ liệu hiện có"
-    )
+    assert page.locator("#playlist .track-info").first.evaluate(
+        "(info) => Array.from(info.children, child => child.tagName)"
+    ) == ["STRONG", "SMALL"]
 
     page.locator("#goal").select_option("calm")
     page.locator("#genre").select_option("country")
     make.click()
     expect(tracks).to_have_count(5)
-    assert page.get_by_text("Ngoài thể loại đã chọn", exact=True).count() == 0
-    assert page.get_by_text("Tham khảo · dữ liệu lịch sử, độ tin cậy thấp", exact=True).count() == 5
+    assert page.locator("#playlist .discovery-track-label, #playlist .track-details").count() == 0
     page.locator("#restrictDiscovery").click()
     expect(page.locator("#d-top5")).to_be_hidden()
     make.click()
@@ -69,8 +68,11 @@ def verify(browser, url, width):
     page.locator("#genre").select_option("rap")
     make.click()
     assert tracks.count() == 5
+    initial_ids = set(favorites.evaluate_all("(buttons) => buttons.map(button => button.dataset.hsFavorite)"))
     page.locator("#refreshPlaylist").click()
     assert tracks.count() == 2
+    next_ids = set(favorites.evaluate_all("(buttons) => buttons.map(button => button.dataset.hsFavorite)"))
+    assert not initial_ids.intersection(next_ids)
     for _ in range(2):
         tracks.first.get_by_role("button", name="Không hợp mục tiêu").click()
     expect(page.locator("#undoEmptyDiscovery")).to_be_visible()
@@ -85,7 +87,7 @@ def verify(browser, url, width):
     expect(tracks).to_have_count(5)
     expect(page.locator("#discoveryError")).to_be_empty()
     assert page.get_by_role("button", name="Xem bài tham khảo ở thể loại khác").count() == 0
-    assert all("Ngoài thể loại" in label for label in page.locator("#playlist .discovery-track-label").all_text_contents())
+    assert page.locator("#playlist .discovery-track-label, #playlist .track-details").count() == 0
 
     for goal in ("uplift", "energize"):
         page.locator("#goal").select_option(goal)
@@ -93,15 +95,13 @@ def verify(browser, url, width):
         expect(make).to_have_text("Xem gợi ý")
         make.click()
         expect(tracks.first).to_be_visible()
-        labels = page.locator("#playlist .discovery-track-label").all_text_contents()
-        assert labels and all("Tham khảo" in label and "Ngoài thể loại" not in label for label in labels)
 
     page.locator("#goal").select_option("calm")
     page.locator("#genre").select_option("any")
     expect(make).to_have_text("Xem gợi ý")
     make.click()
     assert tracks.count() == 5
-    assert page.locator("#playlist .is-reference").count() == 0
+    assert page.locator("#playlist .discovery-track-label, #playlist .track-details").count() == 0
     expect(page.locator("#d-top5 .panel-heading")).to_have_text("Gợi ý âm nhạc cho bạn")
     assert page.get_by_text("Vì sao hệ thống chọn những bài này?").count() == 0
     expect(page.locator("#discoveryOptions")).to_be_hidden()

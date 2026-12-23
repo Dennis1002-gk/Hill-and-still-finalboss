@@ -201,6 +201,7 @@
       return;
     }
     const favorites = readFavorites();
+    const discovery = discoveryActive();
     items.forEach((item, index) => {
       const sound = item.sound || item;
       const card = document.createElement('article');
@@ -216,35 +217,30 @@
       const artist = document.createElement('small');
       artist.className = 'artist';
       artist.textContent = sound.artist || 'Nghệ sĩ chưa cập nhật';
-      const meta = document.createElement('div');
-      meta.innerHTML = metaHTML(sound);
-      const score = document.createElement('div');
-      score.className = 'track-score';
-      score.textContent = state.condition === 'A'
-        ? `Vị trí ${index + 1}/5 trong bộ tham chiếu cố định`
-        : state.condition === 'B'
-          ? `Điểm khớp thể loại theo quy tắc: ${Math.round(item.score)}/100`
-          : `Điểm tương thích theo quy tắc: ${Math.round(item.score)}/100`;
-      const reason = document.createElement('p');
-      reason.className = 'track-reason';
-      reason.textContent = item.reason || 'Được chọn bởi phương pháp của điều kiện nghiên cứu.';
-      const details = document.createElement('details');
-      details.className = 'track-details';
-      const summary = document.createElement('summary');
-      summary.textContent = 'Lý do và thông tin bài hát';
-      const detailContent = document.createElement('div');
-      detailContent.className = 'track-detail-content';
-      detailContent.append(reason, meta);
-      details.append(summary, detailContent);
       info.append(title, artist);
-      if (discoveryActive() && item.discovery) {
-        const label = document.createElement('p');
-        label.className = 'discovery-track-label' + (!item.discovery.exact || !item.discovery.quality ? ' is-reference' : '');
-        label.textContent = window.HSDiscoveryUI.trackLabel(item);
-        if (item.discovery.exact && item.discovery.quality) label.hidden = true;
-        info.append(label, details);
-        detailContent.prepend(score);
-      } else info.append(score, details);
+      if (!discovery) {
+        const meta = document.createElement('div');
+        meta.innerHTML = metaHTML(sound);
+        const score = document.createElement('div');
+        score.className = 'track-score';
+        score.textContent = state.condition === 'A'
+          ? `Vị trí ${index + 1}/5 trong bộ tham chiếu cố định`
+          : state.condition === 'B'
+            ? `Điểm khớp thể loại theo quy tắc: ${Math.round(item.score)}/100`
+            : `Điểm tương thích theo quy tắc: ${Math.round(item.score)}/100`;
+        const reason = document.createElement('p');
+        reason.className = 'track-reason';
+        reason.textContent = item.reason || 'Được chọn bởi phương pháp của điều kiện nghiên cứu.';
+        const details = document.createElement('details');
+        details.className = 'track-details';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Lý do và thông tin bài hát';
+        const detailContent = document.createElement('div');
+        detailContent.className = 'track-detail-content';
+        detailContent.append(reason, meta);
+        details.append(summary, detailContent);
+        info.append(score, details);
+      }
 
       const actions = document.createElement('div');
       actions.className = 'track-actions';
@@ -256,7 +252,7 @@
       save.textContent = alreadySaved ? '♥ Đã lưu' : '♡ Yêu thích';
       save.addEventListener('click', () => saveFavorite(sound, save));
       actions.append(makeListenButton(sound, card), save);
-      if (discoveryActive()) {
+      if (discovery) {
         const like = document.createElement('button');
         like.type='button';like.dataset.hsFeedback='1'; like.textContent=state.discoveryFeedback.get(sound.id)?.vote==='like'?'✓ Hợp gu':'Hợp gu';
         like.setAttribute('aria-pressed',String(state.discoveryFeedback.get(sound.id)?.vote==='like'));
