@@ -45,6 +45,7 @@ def verify(browser, url, width):
     tracks = page.locator("#playlist article")
     offer = page.locator("#showOtherGenres")
     references = page.locator("#showReferences")
+    assert page.locator("#view-discover").get_by_text("Thông tin sử dụng và quyền riêng tư").count() == 0
 
     page.locator("#goal").select_option("release")
     page.locator("#genre").select_option("indie")
@@ -83,6 +84,7 @@ def verify(browser, url, width):
     assert tracks.count() == 1
 
     page.locator("#goal").select_option("energize")
+    expect(make).to_have_text("Xem bài tham khảo")
     page.locator("#genre").select_option("ballad")
     make.click()
     assert page.locator("#d-top5").is_hidden()
@@ -93,11 +95,24 @@ def verify(browser, url, width):
     assert tracks.count() == 5
     assert all("Ngoài thể loại" in label for label in page.locator("#playlist .discovery-track-label").all_text_contents())
 
+    for goal in ("uplift", "energize"):
+        page.locator("#goal").select_option(goal)
+        page.locator("#genre").select_option("any")
+        expect(make).to_have_text("Xem bài tham khảo")
+        make.click()
+        expect(tracks.first).to_be_visible()
+        labels = page.locator("#playlist .discovery-track-label").all_text_contents()
+        assert labels and all("Tham khảo" in label and "Ngoài thể loại" not in label for label in labels)
+
     page.locator("#goal").select_option("calm")
     page.locator("#genre").select_option("any")
+    expect(make).to_have_text("Xem gợi ý")
     make.click()
     assert tracks.count() == 5
     assert page.locator("#playlist .is-reference").count() == 0
+    expect(page.locator("#d-top5 .panel-heading")).to_have_text("Gợi ý âm nhạc cho bạn")
+    assert page.get_by_text("Vì sao hệ thống chọn những bài này?").count() == 0
+    expect(page.locator("#discoveryOptions")).to_be_hidden()
     actions = tracks.first.locator(".track-actions button")
     assert actions.count() == 5
     ys = actions.evaluate_all("(buttons)=>buttons.map(button=>button.getBoundingClientRect().top)")

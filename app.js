@@ -146,7 +146,7 @@
         state.restCompleted = true;
         state.exposureCompletedAt = new Date().toISOString();
         hide($('refreshPlaylist'));
-        if(discoveryActive()){hide($('referenceOffer'));hide($('restrictDiscovery'));hide($('restartDiscovery'));hide($('undoDiscovery'));$('playlist').querySelectorAll('[data-hs-feedback]').forEach(b=>b.disabled=true);}
+        if(discoveryActive()){hide($('referenceOffer'));hide($('restrictDiscovery'));hide($('discoveryOptions'));$('playlist').querySelectorAll('[data-hs-feedback]').forEach(b=>b.disabled=true);}
         show($('d-research'));
         setDiscoverStep(2);
       }
@@ -475,6 +475,9 @@
   }
 
   function discoveryActive() { return state.previewOnly && state.condition === 'C'; }
+  function offersReferencesFirst(condition) {
+    return state.previewOnly && condition === 'C' && ['uplift', 'energize'].includes($('goal').value);
+  }
   function discoveryRemember(items) {
     for (const r of items) { state.discoverySeen.add(r.sound.id); state.discoveryKeys.add(window.HSDiscovery.identity(r.sound)); }
   }
@@ -495,21 +498,14 @@
     state.ranked = result.items;
     return result;
   }
-  function updateDiscoveryGuide(result, items, exhausted = false, hasFresh = true) {
-    const textOf = id => Array.from($(id).options).find(o=>o.value===state.user[id])?.textContent.trim() || '';
-    const s = result.stats;
-    const view = window.HSDiscoveryUI.describe(s, items, {
-      genre: textOf('genre'), goal: textOf('goal').toLowerCase(), anyGenre: state.user.genre === 'any',
-      exhausted, hasFresh, allowLow: state.allowReference, allowRelated: state.allowRelated
-    });
-    $('discoveryTitle').textContent = view.title;
-    $('discoveryStatus').textContent = view.body;
-    (view.showRestart ? show : hide)($('restartDiscovery'));
-    $('discoveryTechnical').textContent = 'Trong kho có ' + s.goalCandidates + ' bài qua bộ lọc mục tiêu và có nguồn phát được ánh xạ; ' + s.exactCandidates + ' bài khớp thể loại, trong đó ' + s.exactHigherConfidence + ' bài không mang nhãn độ tin cậy thấp. Các nhãn vẫn chưa được xác minh độc lập. Điểm phù hợp là điểm xếp hạng, không phải xác suất cải thiện cảm xúc.';
-    $('resultHint').textContent = items.length + ' bài gợi ý';
-    $('finishExplore').disabled = items.length === 0;
-    (state.discoveryUndo&&!state.restCompleted?show:hide)($('undoDiscovery'));
-    (view.showRefresh ? show : hide)($('refreshPlaylist'));
+  function updateDiscoveryControls(plan) {
+    const canUndo = !!state.discoveryUndo && !state.restCompleted;
+    const canRestart = plan.exhausted && !state.restCompleted;
+    (canRestart ? show : hide)($('restartDiscovery'));
+    (canUndo ? show : hide)($('undoDiscovery'));
+    (canUndo || canRestart ? show : hide)($('discoveryOptions'));
+    (plan.hasFresh ? show : hide)($('refreshPlaylist'));
+    $('finishExplore').disabled = false;
   }
   function nextGenreOffer(args, plan, batchOptions) {
     const button = $('showOtherGenres');
@@ -521,11 +517,11 @@
       return false;
     }
     button.dataset.requiresReference = String(offer.requiresReference);
-    button.textContent = offer.requiresReference
+    button.textContent = offer.includesReference
       ? 'Xem bài tham khảo ở thể loại khác'
       : 'Xem thể loại khác';
-    if (offer.requiresReference) button.setAttribute('aria-describedby', 'otherGenreNote');
-    (offer.requiresReference ? show : hide)($('otherGenreNote'));
+    if (offer.includesReference) button.setAttribute('aria-describedby', 'otherGenreNote');
+    (offer.includesReference ? show : hide)($('otherGenreNote'));
     show(button);
     return true;
   }
@@ -579,7 +575,9 @@
       const messages = {
         feedback_exhausted: 'Không còn bài sau các lượt bỏ qua.',
         history_exhausted: 'Bạn đã xem hết bài theo lựa chọn này.',
-        confidence_gap: 'Chưa đủ dữ liệu tin cậy cho lựa chọn này.',
+        confidence_gap: state.allowReference
+          ? 'Chưa có bài tham khảo khớp với lựa chọn này.'
+          : 'Chưa đủ dữ liệu tin cậy cho lựa chọn này.',
         genre_gap: 'Chưa có bài thuộc thể loại đã chọn cho mục tiêu này.',
         goal_or_source_gap: 'Chưa có bài có nguồn phát phù hợp với mục tiêu này.'
       };
@@ -587,7 +585,7 @@
       return false;
     }
     error.textContent = '';
-    updateDiscoveryGuide(result, next, plan.exhausted, plan.hasFresh);
+    updateDiscoveryControls(plan);
     state.exposureStartedAt ??= new Date().toISOString();
     show($('d-top5'));
     setDiscoverStep(1);
@@ -711,7 +709,6 @@
     state.refreshCount += 1;
     state.recommendationHistory.push(snapshotRecommendations(state.top, 'refresh'));
     renderTop(state.top);
-    $('resultHint').textContent = `Điều kiện ${state.condition} · ${state.top.length} gợi ý · Lần tạo lại ${state.refreshCount}`;
     $('d-top5').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     toast('Đã cập nhật gợi ý phù hợp. Một số bài có thể lặp lại.');
   }
@@ -769,7 +766,8 @@
       }else{state.discoveryExcluded.clear();state.discoveryExcludedKeys.clear();state.discoveryFeedback.clear();}
       state.top=[];state.discoveryContext=context;
     }
-    if (discoveryActive()) show($('discoveryOptions')); else hide($('discoveryOptions'));
+    hide($('discoveryOptions'));
+    if (offersReferencesFirst(condition)) state.allowReference = true;
     state.pre = { ...state.user, capturedAt: new Date().toISOString(), condition };
     stopRestTimer(false);
     state.submitted = false;
@@ -811,7 +809,6 @@
       state.top = (condition === 'B' ? refreshEligible(ranked, condition) : ranked).slice(0, 5);
       state.recommendationHistory.push(snapshotRecommendations(state.top, 'initial'));
       renderTop(state.top);
-      $('resultHint').textContent = `Điều kiện ${condition} · ${state.top.length} gợi ý${condition === 'C' ? ' · đã sàng lọc mục tiêu' : ''}`;
       if (condition === 'B' || condition === 'C') show($('refreshPlaylist'));
       }
       show($('d-top5'));
@@ -822,9 +819,17 @@
     }
     $('d-checkin').classList.add('completed');
     setDiscoverStep(1);
+    if (discoveryActive()) $('d-top5').focus({ preventScroll: true });
     (condition === 'D' ? $('d-rest') : $('d-top5')).scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   }
 
+  function updatePlaylistButton() {
+    $('makePlaylist').textContent = offersReferencesFirst($('researchCondition').value)
+      ? 'Xem bài tham khảo' : 'Xem gợi ý';
+  }
+  $('goal').addEventListener('change', updatePlaylistButton);
+  $('researchCondition').addEventListener('change', updatePlaylistButton);
+  updatePlaylistButton();
   $('makePlaylist').addEventListener('click', createPlaylist);
   $('refreshPlaylist').addEventListener('click', refreshRecommendations);
   function stopRestTimer(resetUnfinished = true) {

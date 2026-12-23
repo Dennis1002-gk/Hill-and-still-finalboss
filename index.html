@@ -139,24 +139,18 @@
         </div>
 
         <div class="discover-submit-row">
-          <div class="condition-explainer"><a class="text-button" href="#hsUsage" data-go="settings">Thông tin sử dụng và quyền riêng tư</a></div>
           <button id="makePlaylist" class="primary action-arrow" type="button">Xem gợi ý</button>
         </div>
         <p id="researchStatus" class="status-line" role="status" aria-live="polite"></p>
       </section>
 
       <section class="panel results-panel hidden" id="d-top5" tabindex="-1" aria-labelledby="recommendationsHeading">
-        <div class="panel-heading"><div><div><h2 id="recommendationsHeading">Gợi ý âm nhạc cho bạn</h2></div></div><span class="pill" id="resultHint">Chưa tạo gợi ý</span></div>
+        <div class="panel-heading"><h2 id="recommendationsHeading">Gợi ý âm nhạc cho bạn</h2></div>
 
 
-        <div id="discoveryOptions" class="condition-explainer discovery-guide hidden">
-          <div role="status" aria-live="polite">
-            <strong id="discoveryTitle"></strong>
-            <p id="discoveryStatus"></p>
-          </div>
+        <div id="discoveryOptions" class="discovery-recovery hidden">
           <button id="undoDiscovery" class="secondary hidden" type="button">Hoàn tác bỏ bài gần nhất</button>
           <button id="restartDiscovery" class="secondary hidden" type="button">Xem lại các bài đã gợi ý</button>
-          <details class="discovery-details"><summary>Vì sao hệ thống chọn những bài này?</summary><p id="discoveryTechnical"></p></details>
         </div>
         <button class="secondary hidden" id="restrictDiscovery" type="button">Tắt gợi ý mở rộng</button>
         <div class="discovery-recovery hidden" id="referenceOffer">

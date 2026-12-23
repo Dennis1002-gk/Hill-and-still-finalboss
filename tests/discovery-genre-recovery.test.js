@@ -15,6 +15,8 @@ function run(w){
  }
  const strict={...base,user:{mood:'neutral',goal:'energize',genre:'ballad',stress:5,energy:3}};
  const offer=e.genreRecovery(strict);ok(offer.available&&offer.requiresReference,'requires separate reference consent');
+ const accepted=e.genreRecovery({...strict,allowReference:true});
+ ok(accepted.available&&!accepted.requiresReference&&accepted.includesReference,'reference disclosure remains after consent');
  ok(!e.genreRecovery({...strict,allowRelated:true}).available,'already expanded');
  ok(!e.genreRecovery({...strict,user:{...strict.user,genre:'any'}}).available,'no expansion for any');
  return {checks,remaining,recovered,full,existingUnchanged};

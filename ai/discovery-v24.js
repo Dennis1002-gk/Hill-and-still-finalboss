@@ -213,16 +213,16 @@
     if(args.allowRelated||key(args.user)==='any')return {available:false,count:0,requiresReference:false};
     const same=rankForDiscovery({...args,allowRelated:false});
     if(planBatch(same.items,batchOptions).items.length)return {available:false,count:0,requiresReference:false};
-    const countFor=allowReference=>{
+    const batchFor=allowReference=>{
       const expanded=rankForDiscovery({...args,allowRelated:true,allowReference});
       const off=expanded.items.filter(r=>!r.discovery.exact);
-      return planBatch(off,{...batchOptions,current:[],trigger:'initial'}).items.length;
+      return planBatch(off,{...batchOptions,current:[],trigger:'initial'}).items;
     };
-    const count=countFor(Boolean(args.allowReference));
-    if(count)return {available:true,count,requiresReference:false};
+    const batch=batchFor(Boolean(args.allowReference));
+    if(batch.length)return {available:true,count:batch.length,requiresReference:false,includesReference:batch.some(r=>r.discovery.reference)};
     if(!args.allowReference){
-      const provisional=countFor(true);
-      if(provisional)return {available:true,count:provisional,requiresReference:true};
+      const provisional=batchFor(true);
+      if(provisional.length)return {available:true,count:provisional.length,requiresReference:true,includesReference:true};
     }
     return {available:false,count:0,requiresReference:false};
   }

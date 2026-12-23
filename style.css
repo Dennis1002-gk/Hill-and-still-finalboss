@@ -250,7 +250,7 @@ input:is([type="text"],[type="search"]), select {
 input::placeholder { color: var(--dim); opacity: 1; }
 input:is([type="range"],[type="checkbox"]) { accent-color: var(--accent); }
 input[type="range"] { margin: 0; width: 100%; min-height: 26px; cursor: pointer; }
-.discover-submit-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.discover-submit-row { display: flex; align-items: center; justify-content: flex-end; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
 .discover-submit-row .primary { min-width: 176px; }
 .status-line { margin-top: 12px; color: var(--muted); font-size: .85rem; }
 .status-line:empty { display: none; }
@@ -270,14 +270,10 @@ input[type="range"] { margin: 0; width: 100%; min-height: 26px; cursor: pointer;
 .panel-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 20px; }
 .pill, .setting-value { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .section-copy { margin: 12px 0; max-width: 69ch; }
-.discovery-guide { border-block: 1px solid var(--line); padding: 16px 0; margin-bottom: 12px; font-size: 1rem; }
-.discovery-guide strong { color: var(--ink); }
-.discovery-guide p { margin-top: 6px; }
 .discovery-track-label.is-reference { color: var(--warn); }
-.discovery-guide > button { margin: 12px 8px 0 0; }
 .discovery-track-label, .track-score { margin: 4px 0; font-size: .76rem; color: var(--accent); }
-.track-details, .discovery-details { margin-top: 6px; }
-.track-details summary, .discovery-details summary { width: fit-content; padding: 6px 0; color: var(--accent); cursor: pointer; font-size: .8rem; }
+.track-details { margin-top: 6px; }
+.track-details summary { width: fit-content; padding: 6px 0; color: var(--accent); cursor: pointer; font-size: .8rem; }
 .track-reason, #discoveryTechnical { max-width: 70ch; margin: 6px 0; font-size: .84rem; overflow-wrap: anywhere; }
 .playlist { display: grid; min-width: 0; }
 .catalog-track { display: grid; min-width: 0; grid-template-columns: 28px minmax(0,1fr) auto; align-items: start; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
