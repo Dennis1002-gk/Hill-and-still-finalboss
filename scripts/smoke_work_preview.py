@@ -4,7 +4,7 @@ import json
 import re
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
 MOCK_PLAYER = (
@@ -33,19 +33,52 @@ def verify(browser, url, width):
     cdp.send("Network.emulateNetworkConditions",
              {"offline": False, "latency": 100, "downloadThroughput": 200000, "uploadThroughput": 90000})
     page.goto(url, wait_until="load")
+    page.evaluate("localStorage.setItem('hs_main_mood_background_v1', 'tense')")
+    page.reload(wait_until="load")
+    assert page.evaluate("localStorage.getItem('hs_main_mood_background_v1')") is None
+    assert page.locator('[data-hero-mood="neutral"]').get_attribute("aria-pressed") == "true"
     page.get_by_role("button", name="Bình yên", exact=True).click()
     page.wait_for_function("document.querySelector('#heroSceneName').textContent === 'Suối giữa rừng'")
+    assert page.evaluate("localStorage.getItem('hs_main_mood_background_v1')") is None
     page.locator('[data-go="discover"]').click()
     make = page.locator("#makePlaylist")
     tracks = page.locator("#playlist article")
+    offer = page.locator("#showOtherGenres")
+    references = page.locator("#showReferences")
+
+    page.locator("#genre").select_option("country")
+    make.click()
+    expect(references).to_be_visible()
+    expect(offer).to_have_accessible_description("")
+    offer.click()
+    assert page.get_by_text("Ngoài thể loại đã chọn", exact=True).count() == 5
+    expect(references).to_be_visible()
+    references.click()
+    assert page.get_by_text("Ngoài thể loại đã chọn", exact=True).count() == 0
+    assert page.get_by_text("Tham khảo · dữ liệu lịch sử, độ tin cậy thấp", exact=True).count() == 5
+    page.locator("#restrictDiscovery").click()
+    expect(page.locator("#d-top5")).to_be_hidden()
+    expect(references).to_be_visible()
+
+    page.locator("#genre").select_option("rap")
+    make.click()
+    assert tracks.count() == 5
+    page.locator("#refreshPlaylist").click()
+    assert tracks.count() == 2
+    for _ in range(2):
+        tracks.first.get_by_role("button", name="Không hợp mục tiêu").click()
+    expect(page.locator("#undoEmptyDiscovery")).to_be_visible()
+    expect(page.locator("#replayEmptyDiscovery")).to_be_visible()
+    page.locator("#undoEmptyDiscovery").click()
+    assert tracks.count() == 1
 
     page.locator("#goal").select_option("energize")
     page.locator("#genre").select_option("ballad")
     make.click()
     assert page.locator("#d-top5").is_hidden()
-    offer = page.locator("#showOtherGenres")
     assert offer.is_visible()
     assert "tham khảo" in offer.inner_text() and page.locator("#otherGenreNote").is_visible()
+    expect(offer).to_have_accessible_description(re.compile("độ tin cậy thấp"))
     offer.click()
     assert tracks.count() == 5
     assert all("Ngoài thể loại" in label for label in page.locator("#playlist .discovery-track-label").all_text_contents())

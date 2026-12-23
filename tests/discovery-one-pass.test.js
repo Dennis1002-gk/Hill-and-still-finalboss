@@ -8,10 +8,10 @@ function run(w){
  function prior(a){
  const strict=e.catalogRank({...a,allowLow:false}),expanded=e.catalogRank({...a,allowLow:true,allowRelated:true});
  const refs=expanded.items.filter(r=>!r.discovery.quality&&!r.discovery.incomplete&&e.referenceEvidence(r.sound,a.sourcesFor)).map(r=>({...r,discovery:{...r.discovery,reference:true},reason:r.reason+' Dữ liệu lịch sử có mã Spotify trùng nguồn phát đã lưu; chưa kiểm chứng độc lập.'}));
- const referenceExact=refs.filter(r=>r.discovery.exact).length;
+ const exactReferences=refs.filter(r=>r.discovery.exact);
  const combined=a.allowReference?[...strict.items,...refs.filter(r=>r.discovery.exact||a.allowRelated)]:strict.items;
  const items=a.allowRelated&&a.allowReference?combined.filter(r=>r.discovery.exact).concat(combined.filter(r=>!r.discovery.exact)):combined;
- return {...strict,items,stats:{...strict.stats,eligible:items.length,referenceExact,referenceOther:refs.length-referenceExact}};
+ return {...strict,items,exactReferences,stats:{...strict.stats,eligible:items.length,referenceExact:exactReferences.length,referenceOther:refs.length-exactReferences.length}};
  }
  for(const [i,goal] of ['calm','focus','energize','uplift','release','maintain'].entries())for(const [j,genre] of ['any','ballad','pop','rap','rock','electronic','instrumental','nature','rnb','jazz','country','indie'].entries()){
  const k=(i+j)%3;

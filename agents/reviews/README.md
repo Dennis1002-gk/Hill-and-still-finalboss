@@ -45,3 +45,32 @@ Reviewer độc lập xác minh chỉ lập chỉ mục một lần, sáu tình 
 ```bash
 python3 scripts/benchmark_library_preview.py http://127.0.0.1:3000/ --baseline 77e3cdb
 ```
+
+## REC-01 — Phục hồi gợi ý và kiểm soát mở rộng
+
+Mốc đối chiếu là `e10ba1a`. Master sửa luồng Khám phá tự do. Data kiểm độ bao phủ và luồng hoàn tác. Review kiểm thứ tự ưu tiên và hành vi khi người nghe mở rộng. Rights kiểm quyền riêng tư và thông báo dành cho trình đọc màn hình.
+
+| Tình huống tái hiện trên thư viện thật | Kết quả |
+| --- | --- |
+| Bình thường, thư giãn, Country, căng thẳng 5 và năng lượng 3. Mở thể loại khác trước. | Danh sách có năm bài ngoài thể loại. Nút xem tham khảo vẫn mở được. Sau khi chọn, danh sách ưu tiên năm bài tham khảo đúng thể loại. Tắt mở rộng đưa về bộ lọc ban đầu. |
+| Bình thường, thư giãn, Rap, cùng chỉ số. Tạo gợi ý, tải đợt kế tiếp và bỏ cả hai bài còn lại. | Màn hình hết bài hiển thị cả hoàn tác và xem lại. Hoàn tác khôi phục bài vừa bỏ. |
+| Bản mở rộng Country có bài đáng tin cậy hơn và bản mở rộng Ballad nạp năng lượng cần bài tham khảo. | Chỉ phương án cần bài tham khảo có mô tả độ tin cậy thấp cho trình đọc màn hình. |
+| Đổi cảnh theo tâm trạng ở trang chủ rồi tải lại. | Lựa chọn chỉ có hiệu lực ở trang hiện tại. Tải lại dùng cảnh mặc định và xóa khóa lưu cũ. |
+
+Trên 360 tổ hợp tự đánh giá tổng hợp, chạy với nhãn và 1.040 bản ghi thật trong thư viện gợi ý. Có 1.008 bài được ánh xạ ít nhất một nguồn. Các con số đo khả năng tạo danh sách theo điều kiện.
+
+| Chế độ | Đủ 5 bài | 1–4 bài | 0 bài |
+| --- | ---: | ---: | ---: |
+| Bộ lọc ban đầu | 135 | 65 | 160 |
+| Cho phép bài tham khảo cùng thể loại | 293 | 47 | 20 |
+| Cho phép cả bài tham khảo và thể loại khác | 360 | 0 | 0 |
+
+Trong 160 tổ hợp trống theo bộ lọc ban đầu, 150 thiếu ứng viên đạt ngưỡng tin cậy và 10 thiếu ứng viên theo thể loại. Mở rộng do người nghe lựa chọn. Điểm xếp hạng, trọng số 21,11% / 43,50% / 35,39%, thuật toán nghiên cứu và dữ liệu đầu vào được giữ nguyên. Độ chính xác của nhãn cảm xúc, khả năng nghe thực tế từ mỗi nguồn và hiệu quả cảm xúc cần kiểm chứng riêng.
+
+```bash
+node --test tests/*.test.js
+node scripts/audit-discovery-strict.cjs
+python3 scripts/smoke_work_preview.py http://127.0.0.1:3000/ --chromium /usr/bin/chromium
+```
+
+Node đạt 19/19 kiểm tra. Chromium đạt ở 320, 390 và 1440 px với CPU chậm 4 lần, mạng giả lập 200 kB/s và trễ 100 ms. Reviewer chạy lại trên Chromium riêng ở 390 và 1440 px. Bộ kiểm thử trình phát dùng nhà cung cấp giả lập. Preview tĩnh vẫn chặn các đường dẫn nghiên cứu.

@@ -146,7 +146,7 @@
         state.restCompleted = true;
         state.exposureCompletedAt = new Date().toISOString();
         hide($('refreshPlaylist'));
-        if(discoveryActive()){hide($('referenceOffer'));hide($('restartDiscovery'));hide($('undoDiscovery'));$('playlist').querySelectorAll('[data-hs-feedback]').forEach(b=>b.disabled=true);}
+        if(discoveryActive()){hide($('referenceOffer'));hide($('restrictDiscovery'));hide($('restartDiscovery'));hide($('undoDiscovery'));$('playlist').querySelectorAll('[data-hs-feedback]').forEach(b=>b.disabled=true);}
         show($('d-research'));
         setDiscoverStep(2);
       }
@@ -513,6 +513,7 @@
   }
   function nextGenreOffer(args, plan, batchOptions) {
     const button = $('showOtherGenres');
+    button.removeAttribute('aria-describedby');
     const offer = plan.items.length ? null : window.HSDiscovery.genreRecovery(args, batchOptions);
     if (!offer?.available) {
       hide(button);
@@ -523,6 +524,7 @@
     button.textContent = offer.requiresReference
       ? 'Xem bài tham khảo ở thể loại khác'
       : 'Xem thể loại khác';
+    if (offer.requiresReference) button.setAttribute('aria-describedby', 'otherGenreNote');
     (offer.requiresReference ? show : hide)($('otherGenreNote'));
     show(button);
     return true;
@@ -545,18 +547,27 @@
     const offer = $('referenceOffer');
     const recovery = $('emptyDiscoveryActions');
     const diagnosis = window.HSDiscovery.diagnoseEmpty(args, result, plan);
-    const canUndo = diagnosis === 'feedback_exhausted' && !!state.discoveryUndo;
+    const canUndo = !next.length && !!state.discoveryUndo && !state.restCompleted;
     const canReplay = diagnosis === 'history_exhausted';
-    const showOffer = !state.allowReference && next.length < 5 && result.stats.referenceExact > 0;
+    const showOffer = !state.allowReference && window.HSDiscovery.canOfferReference(result, next, {
+      seenIds: [...state.discoverySeen], seenKeys: [...state.discoveryKeys]
+    });
+    const restrict = $('restrictDiscovery');
+    const canRestrict = (state.allowRelated || state.allowReference) && !state.restCompleted;
     (canUndo ? show : hide)($('undoEmptyDiscovery'));
     (canReplay ? show : hide)($('replayEmptyDiscovery'));
-    (canUndo || canReplay || genreOffer || (!next.length && showOffer) ? show : hide)(recovery);
+    (canUndo || canReplay || genreOffer || (!next.length && (showOffer || canRestrict)) ? show : hide)(recovery);
     const offerParent = next.length ? $('d-top5') : recovery;
     if (offer.parentNode !== offerParent) {
       if (next.length) $('discoveryPlayer').before(offer);
       else recovery.append(offer);
     }
+    $('referenceNote').textContent = state.allowRelated
+      ? 'Ưu tiên bài khớp thể loại. Các bài tham khảo có dữ liệu cảm xúc độ tin cậy thấp.'
+      : 'Các bài tham khảo khớp bộ lọc thể loại và có dữ liệu cảm xúc độ tin cậy thấp.';
     (showOffer ? show : hide)(offer);
+    if (restrict.parentNode !== offerParent) offer.before(restrict);
+    (canRestrict ? show : hide)(restrict);
     if (!next.length) {
       hide($('d-top5'));
       checkin.classList.remove('completed');
@@ -612,7 +623,7 @@
     state.allowRelated ||= related;
     state.allowReference ||= reference;
     try {
-      if (!discoveryNext('filter_change')) return;
+      if (!discoveryNext(reference && !previous.reference ? 'reference_expand' : 'filter_change')) return;
       const results = $('d-top5');
       results.focus({ preventScroll: true });
       results.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
@@ -623,10 +634,23 @@
       toast('Không thể mở thêm gợi ý. Vui lòng thử lại.');
     }
   }
-  $('showReferences').addEventListener('click', () => applyDiscoveryExpansion({ reference: true }));
+  $('showReferences').addEventListener('click', () => {
+    if (!$('referenceOffer').classList.contains('hidden')) applyDiscoveryExpansion({ reference: true });
+  });
   $('showOtherGenres').addEventListener('click', (event) => {
     if (event.currentTarget.classList.contains('hidden')) return;
     applyDiscoveryExpansion({ related: true, reference: event.currentTarget.dataset.requiresReference === 'true' });
+  });
+  $('restrictDiscovery').addEventListener('click', () => {
+    if (!discoveryActive() || state.restCompleted || (!state.allowRelated && !state.allowReference)) return;
+    for (const item of state.top) {
+      if (item.discovery.exact && !item.discovery.reference) continue;
+      state.discoverySeen.delete(item.sound.id);
+      state.discoveryKeys.delete(window.HSDiscovery.identity(item.sound));
+    }
+    state.allowRelated = false;
+    state.allowReference = false;
+    if (discoveryNext('filter_change')) $('d-top5').focus({ preventScroll: true });
   });
   $('undoEmptyDiscovery').addEventListener('click', () => $('undoDiscovery').click());
   $('replayEmptyDiscovery').addEventListener('click', () => $('restartDiscovery').click());
@@ -711,6 +735,7 @@
     $('discoveryError').textContent = '';
     hide($('emptyDiscoveryActions'));
     hide($('referenceOffer'));
+    hide($('restrictDiscovery'));
     $('researchStatus').textContent = '';
     try {
       if (!state.participantCode || state.submitted) allocateParticipantCode();

@@ -119,6 +119,10 @@
   // Preserve eligible displayed items on filter change or single-song rejection.
   // Re-rank only fresh candidates; a rejected or no-longer-eligible item cannot survive.
   function planBatch(items,{current=[],seenIds=[],seenKeys=[],trigger='initial',limit=5}={}){
+    if(trigger==='reference_expand'){
+      const exact=planBatch(items.filter(r=>r.discovery.exact),{current,seenIds,seenKeys,trigger:'filter_change',limit});
+      return planBatch(items,{current:[...exact.items,...current],seenIds,seenKeys,trigger:'filter_change',limit});
+    }
     const eligible=new Map(items.map(r=>[r.sound.id,r]));
     const retained=[];
     if(['filter_change','feedback_skip','initial'].includes(trigger)){
@@ -130,7 +134,7 @@
       }
     }
     let next=select(items,{seenIds,seenKeys,retained,limit});
-    if(trigger==='refresh'&&!next.length)next=retained.length?retained:current.filter(r=>eligible.has(r.sound.id)).map(r=>eligible.get(r.sound.id));
+    if(trigger==='refresh'&&!next.length)return planBatch(items,{current,seenIds,seenKeys,trigger:'filter_change',limit});
     const seen=[...seenIds,...next.map(r=>r.sound.id)],keys=[...seenKeys,...next.map(r=>identity(r.sound))];
     const hasFresh=select(items,{seenIds:seen,seenKeys:keys,limit:1}).length>0;
     return {items:next,hasFresh,exhausted:!hasFresh&&items.length>0};
@@ -174,13 +178,20 @@
     const strict={...expanded,items:expanded.items.filter(r=>r.discovery.quality>0&&(r.discovery.exact||args.allowRelated))};
     const references=expanded.items.filter(r=>!r.discovery.quality&&!r.discovery.incomplete&&referenceEvidence(r.sound,args.sourcesFor))
       .map(r=>({...r,discovery:{...r.discovery,reference:true},reason:r.reason+' Dữ liệu lịch sử có mã Spotify trùng nguồn phát đã lưu; chưa kiểm chứng độc lập.'}));
-    const referenceExact=references.filter(r=>r.discovery.exact).length;
+    const exactReferences=references.filter(r=>r.discovery.exact);
     const permitted=references.filter(r=>r.discovery.exact||args.allowRelated);
     // Exact genre stays ahead of out-of-genre tracks even after both opt-ins.
     // Within each genre tier, preserve strict-before-reference and score order.
     const combined=args.allowReference?[...strict.items,...permitted]:strict.items;
     const items=args.allowRelated&&args.allowReference?combined.filter(r=>r.discovery.exact).concat(combined.filter(r=>!r.discovery.exact)):combined;
-    return {...strict,items,stats:{...strict.stats,eligible:items.length,referenceExact,referenceOther:references.length-referenceExact}};
+    return {...strict,items,exactReferences,stats:{...strict.stats,eligible:items.length,referenceExact:exactReferences.length,referenceOther:references.length-exactReferences.length}};
+  }
+  function canOfferReference(result, current, {seenIds=[],seenKeys=[],limit=5}={}){
+    const exact=current.filter(r=>r.discovery.exact);
+    if(exact.length>=limit||!result.exactReferences.length)return false;
+    const candidates=[...result.items.filter(r=>r.discovery.exact),...result.exactReferences];
+    return planBatch(candidates,{current:exact,seenIds,seenKeys,trigger:'filter_change',limit})
+      .items.some(r=>r.discovery.reference);
   }
   // Distinguish absence in the original pool from rejection/history exhaustion.
   function diagnoseEmpty(args,result,plan){
@@ -212,5 +223,5 @@
     }
     return {available:false,count:0,requiresReference:false};
   }
-  global.HSDiscovery=Object.freeze({version:VERSION,weights:W,catalogRank,select,planBatch,identity,exactGenre,affinity,feedbackFit,tasteExclusions,undoRejection,rejectionVote,referenceEvidence,rankForDiscovery,diagnoseEmpty,genreRecovery});
+  global.HSDiscovery=Object.freeze({version:VERSION,weights:W,catalogRank,select,planBatch,identity,exactGenre,affinity,feedbackFit,tasteExclusions,undoRejection,rejectionVote,referenceEvidence,rankForDiscovery,canOfferReference,diagnoseEmpty,genreRecovery});
 })(typeof window!=='undefined'?window:globalThis);
