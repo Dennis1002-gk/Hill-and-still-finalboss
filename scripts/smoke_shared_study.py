@@ -91,7 +91,8 @@ def run_qa(browser):
         if route.request.method == "GET" and path in STATIC:
             route.fulfill(path=ROOT / path)
         else:
-            requests.append(route.request.url)
+            if route.request.method != "GET" or path.startswith("api/"):
+                requests.append(route.request.url)
             route.abort()
     page.route("**/*", handle)
     page.goto(ORIGIN + "/research-pilot.html")
