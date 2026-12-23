@@ -832,11 +832,10 @@
     $('goalAchievement').value = '';
     $('researchSatisfaction').value = '';
     $('reviewConfirm').checked = false;
-    $('submitResearch').hidden = state.trialMode;
-    $('reviewConfirm').closest('label').hidden = state.trialMode;
-    $('productFeedbackStatus').textContent = state.trialMode
-      ? 'Bản thử nhóm ' + state.condition + '. Đánh giá chỉ hiển thị trên trang này.'
-      : feedbackReady ? '' : 'Tạm thời chưa nhận đánh giá trực tuyến.';
+    $('reviewConfirm').disabled = state.trialMode;
+    $('submitResearch').title = state.trialMode ? 'Chưa mở gửi dữ liệu nghiên cứu' : '';
+    $('productFeedbackStatus').textContent = state.trialMode || feedbackReady
+      ? '' : 'Tạm thời chưa nhận đánh giá trực tuyến.';
     syncProductFeedback();
   }
 
