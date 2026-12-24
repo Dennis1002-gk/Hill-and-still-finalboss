@@ -32,8 +32,7 @@ function enroll(attempt,chosenArm,key,existingToken,now=Date.now()){
  if(!validAttempt(attempt)||!validArm(chosenArm))throw Error("Invalid attempt or arm");
  const existing=verify(existingToken,key,now);
  if(existing){
-  if(existing.attempt!==attempt||existing.arm!==chosenArm)throw Error("Active session already exists");
-  return {arm:existing.arm,token:existingToken};
+  if(existing.attempt===attempt){if(existing.arm!==chosenArm)throw Error("Active session already exists");return {arm:existing.arm,token:existingToken};}
  }
  const arm=chosenArm;
  return {arm,token:issue({attempt,arm},key,now)};
