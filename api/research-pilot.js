@@ -14,7 +14,8 @@ const resultFields = [
 module.exports=async(req,res)=>{
  res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
  // Enrollment must remain closed until replacement session allocation is verified.
- const active=process.env.HS_RESEARCH_TEST_MODE==="true";
+ const testMode=process.env.HS_RESEARCH_TEST_MODE==="true";
+ const active=testMode||process.env.HS_RESEARCH_LIVE_MODE==="true";
  const capacity=Number(process.env.HS_PILOT23_SHARED_CAPACITY);
  const guided=true;
  const studyOrigin=process.env.HS_PILOT23_STUDY_ORIGIN;
@@ -55,7 +56,7 @@ module.exports=async(req,res)=>{
    if(!session||session.attempt!==b.attempt||session.arm!==b.arm)return res.status(403).json({error:"Phiên nghiên cứu không hợp lệ."});
    const p={submission_id:session.attempt,arm:b.arm,pre_stress:b.preStress,pre_energy:b.preEnergy,pre_mood:b.preMood,goal:b.goal,preferred_genre:b.preferredGenre,post_stress:b.postStress,post_energy:b.postEnergy,goal_achievement:b.goalAchievement,satisfaction:b.satisfaction,elapsed_seconds:b.elapsedSeconds,listening_details:[{exposure:b.exposure,interruptions:b.interruptions}],algorithm_version:b.algorithm,catalog_version:b.catalog,protocol_version:b.protocol};
    const tracks=b.recommendations.map(t=>({track_id:t.track_id,track_title:t.track_title,artist:t.artist,recommendation_rank:t.recommendation_rank,recommendation_score:t.recommendation_score,listened_seconds:t.listened_seconds,playback_status:t.playback_status,favorite:typeof t.favorite==='boolean'?t.favorite:null,taste_feedback:['fits','does_not_fit'].includes(t.taste_feedback)?t.taste_feedback:null,goal_feedback:['fits','does_not_fit'].includes(t.goal_feedback)?t.goal_feedback:null}));
-   if(active)return res.status(200).json({saved:true,receipt:"TEST-"+session.attempt});
+   if(testMode)return res.status(200).json({saved:true,receipt:"TEST-"+session.attempt});
    const response=await fetch(url+"/rest/v1/rpc/hs_submit_research",{method:"POST",headers:{"Content-Type":"application/json",apikey:key},body:JSON.stringify({p,tracks}),redirect:"error",signal:AbortSignal.timeout(12000)});
    if(!response.ok)return res.status(409).json({error:"Chưa xác nhận lưu kết quả."});
    const id=await response.json();
