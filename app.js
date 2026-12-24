@@ -813,7 +813,7 @@
       const sound=item.sound||item,v=state.trialVotes.get(sound.id)||new Set();
       return {track_id:String(sound.id),track_title:sound.title||'Chưa cập nhật',artist:sound.artist||'Chưa cập nhật',recommendation_rank:i+1,recommendation_score:Number.isFinite(item.score)?item.score:null,listened_seconds:0,playback_status:'not_listened',taste_feedback:v.has('like')?'fits':v.has('dislike')?'does_not_fit':null,goal_feedback:v.has('mismatch')?'does_not_fit':null,favorite:readFavorites().some(x=>x.id===sound.id)?true:null};
     });
-    if(pre.condition!=='D'&&recommendations.length!==5){status.textContent='Cần đủ 5 bài gợi ý để gửi đánh giá.';return;}
+    if(recommendations.length>5){status.textContent='Danh sách gợi ý không hợp lệ.';return;}
     const attempt=productFeedback?.attempt||crypto.randomUUID();
     const feedback=productFeedback={attempt,pending:true};
     const common={attempt,consent:true,notice:'hs-consent-2026-12-07-v1'};
