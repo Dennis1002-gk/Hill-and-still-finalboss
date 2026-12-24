@@ -21,4 +21,11 @@ function verify(token,key,now=Date.now()){
   return p;
  }catch{return null;}
 }
-module.exports={issue,verify};
+// Stable assignment for a server-generated cohort identifier, not a client-selected UUID.
+// This gives equal probabilities, not guaranteed equal group sizes.
+function assignArm(cohort,key){
+ if(!validKey(key)||typeof cohort!=="string"||!/^[a-f0-9]{64}$/.test(cohort))throw Error("Invalid cohort");
+ const digest=crypto.createHmac("sha256",key).update("hs-research-arm-v1:"+cohort).digest();
+ return ["A","B","C","D"][digest[0]&3];
+}
+module.exports={issue,verify,assignArm};
