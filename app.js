@@ -148,6 +148,7 @@
         $('playlist').querySelectorAll('[data-hs-feedback]').forEach(b=>b.disabled=true);
         show($('d-research'));
         setDiscoverStep(2);
+        syncProductFeedback();
       }
       if (state.restCompleted) {
         $('experienceReviewHeading').focus({ preventScroll: true });
@@ -725,8 +726,8 @@
     hide($('refreshPlaylist'));
     if (condition === 'D') {
       state.top = [];
-      $('restTimer').textContent = '02:00';
-      $('restStatus').textContent = 'Sẵn sàng bắt đầu khoảng nghỉ 2 phút.';
+      $('restTimer').textContent = '00:00';
+      $('restStatus').textContent = 'Có thể tiếp tục đánh giá ngay.';
       $('startRest').disabled = false;
       show($('d-rest'));
     } else {
@@ -774,97 +775,54 @@
       $('restStatus').textContent = 'Bắt đầu lại khoảng nghỉ khi sẵn sàng.';
     }
   }
-  function startExposure() {
-    window.HSPlayback?.stop();
-    if (state.restInterval || state.restCompleted || state.condition !== 'D' || document.hidden) return;
-    state.exposureStartedAt = new Date().toISOString();
-    state.restRemaining = 120;
-    $('restTimer').textContent = '02:00';
-    $('startRest').disabled = true;
-    $('restStatus').textContent = 'Đang nghỉ yên tĩnh. Không mở nhạc.';
-    state.restInterval = setInterval(() => {
-      if (document.hidden) { stopRestTimer(); return; }
-      state.restRemaining -= 1;
-      const minutes = String(Math.floor(state.restRemaining / 60)).padStart(2, '0');
-      const seconds = String(state.restRemaining % 60).padStart(2, '0');
-      $('restTimer').textContent = minutes + ':' + seconds;
-      if (state.restRemaining <= 0) {
-        stopRestTimer(false);
-        state.restCompleted = true;
-        state.exposureCompletedAt = new Date().toISOString();
-        $('restStatus').textContent = 'Đã hoàn thành 2 phút. Bạn có thể đánh giá sau trải nghiệm.';
-        show($('d-research'));
-        setDiscoverStep(2);
-      }
-    }, 1000);
+  function startExposure(){
+    if(state.condition!=='D'||!state.pre)return;
+    state.restCompleted=true;show($('d-research'));setDiscoverStep(2);syncProductFeedback();
+    $('d-research').scrollIntoView({behavior:scrollBehavior(),block:'start'});
   }
   $('startRest').addEventListener('click', startExposure);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state.restInterval) stopRestTimer();
   });
 
-  const feedbackConfig = window.HSProductFeedbackConfig;
-  const feedbackReady = Boolean(feedbackConfig?.url && feedbackConfig?.publicKey);
-  const feedbackFields = ['goalAchievement', 'researchSatisfaction', 'reviewConfirm'].map($);
+  const feedbackFields = ['goalAchievement','researchSatisfaction','reviewConfirm'].map($);
   let productFeedback;
-
-  function syncProductFeedback() {
-    const [fit, satisfaction, confirmation] = feedbackFields;
-    $('submitResearch').disabled = state.trialMode || !feedbackReady || !state.restCompleted || state.submitted ||
-      productFeedback?.pending || !confirmation.checked || !fit.value || !satisfaction.value;
+  function syncProductFeedback(){
+    $('submitResearch').disabled=!state.pre||!state.restCompleted||state.submitted||!!productFeedback?.pending;
   }
-
-  function resetProductFeedback() {
-    productFeedback = undefined;
-    for (const field of feedbackFields) field.disabled = false;
-    $('goalAchievement').value = '';
-    $('researchSatisfaction').value = '';
-    $('reviewConfirm').checked = false;
-    $('reviewConfirm').disabled = state.trialMode;
-    $('submitResearch').textContent = state.trialMode ? 'Chưa mở gửi khảo sát A/B/C/D' : 'Gửi dữ liệu';
-    $('submitResearch').title = '';
-    $('productFeedbackStatus').textContent = state.trialMode || feedbackReady
-      ? '' : 'Tạm thời chưa nhận đánh giá trực tuyến.';
+  function resetProductFeedback(){
+    productFeedback=undefined;
+    for(const field of feedbackFields)field.disabled=false;
+    $('goalAchievement').value='';$('researchSatisfaction').value='';$('reviewConfirm').checked=false;
+    $('submitResearch').textContent='Gửi dữ liệu';$('productFeedbackStatus').textContent='';
     syncProductFeedback();
   }
-
-  async function sendProductFeedback() {
-    syncProductFeedback();
-    const button = $('submitResearch');
-    if (button.disabled) return;
-    const [fit, satisfaction] = feedbackFields;
-    const ratings = { goalFit: Number(fit.value), satisfaction: Number(satisfaction.value) };
-    if (!productFeedback) productFeedback = { requestId: crypto.randomUUID(), ...ratings };
-    const feedback = productFeedback;
-    feedback.pending = true;
-    for (const field of feedbackFields) field.disabled = true;
-    const status = $('productFeedbackStatus');
-    status.textContent = 'Đang gửi đánh giá…';
-    syncProductFeedback();
-    try {
-      const response = await fetch(feedbackConfig.url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: feedbackConfig.publicKey,
-          Authorization: 'Bearer ' + feedbackConfig.publicKey
-        },
-        body: JSON.stringify({ requestId: feedback.requestId, goalFit: feedback.goalFit, satisfaction: feedback.satisfaction }),
-        signal: AbortSignal.timeout(10000)
-      });
-      if (!response.ok || (await response.json()).saved !== true) throw new Error('Feedback not saved');
-      if (productFeedback !== feedback) return;
-      state.submitted = true;
-      status.textContent = 'Đã gửi đánh giá.';
-    } catch (_) {
-      if (productFeedback === feedback) status.textContent = 'Chưa xác nhận được đã lưu. Bạn có thể bấm Gửi dữ liệu để thử lại.';
-    } finally {
-      if (productFeedback === feedback) {
-        feedback.pending = false;
-        if (!state.submitted) feedbackFields[2].disabled = false;
-        syncProductFeedback();
-      }
-    }
+  async function sendProductFeedback(){
+    if(!state.pre||!state.restCompleted||state.submitted||productFeedback?.pending)return;
+    const [fit,satisfaction,confirmation]=feedbackFields;
+    const missing=feedbackFields.find(f=>f===confirmation?!f.checked:!f.value);
+    if(missing){missing.focus();missing.scrollIntoView({block:'center',behavior:scrollBehavior()});$('productFeedbackStatus').textContent='Vui lòng hoàn thành mục còn thiếu.';return;}
+    const status=$('productFeedbackStatus');
+    const pre=state.pre;
+    const recommendations=state.top.map((item,i)=>{
+      const sound=item.sound||item,v=state.trialVotes.get(sound.id)||new Set();
+      return {track_id:String(sound.id),track_title:sound.title||'Chưa cập nhật',artist:sound.artist||'Chưa cập nhật',recommendation_rank:i+1,recommendation_score:Number.isFinite(item.score)?item.score:null,listened_seconds:0,playback_status:'not_listened',taste_feedback:v.has('like')?'fits':v.has('dislike')?'does_not_fit':null,goal_feedback:v.has('mismatch')?'does_not_fit':null,favorite:readFavorites().some(x=>x.id===sound.id)?true:null};
+    });
+    if(pre.condition!=='D'&&recommendations.length!==5){status.textContent='Cần đủ 5 bài gợi ý để gửi đánh giá.';return;}
+    const attempt=productFeedback?.attempt||crypto.randomUUID();
+    const feedback=productFeedback={attempt,pending:true};
+    const common={attempt,consent:true,notice:'hs-consent-2026-12-07-v1'};
+    async function request(body){const response=await fetch('/api/research-pilot',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});const data=await response.json();if(!response.ok)throw Error(data.error||'Không thể gửi');return data;}
+    syncProductFeedback();status.textContent='Đang gửi đánh giá…';
+    try{
+      await request({...common,action:'prepare_shared'});
+      await request({...common,action:'enroll_shared',guidedArm:pre.condition});
+      const result=await request({...common,action:'finish_shared',protocol:'hs-pilot-2.3',arm:pre.condition,preStress:pre.stress,preEnergy:pre.energy,preMood:pre.mood,goal:pre.goal,preferredGenre:pre.genre,postStress:Number($('postStress').value),postEnergy:Number($('postEnergy').value),goalAchievement:Number(fit.value),satisfaction:Number(satisfaction.value),elapsedSeconds:0,exposure:'not_listened',interruptions:0,algorithm:'2.3.0',catalog:'fb41016-1040',recommendations});
+      if(productFeedback!==feedback)return;
+      if(!result.saved)throw Error('Chưa xác nhận');
+      state.submitted=true;status.textContent='Đã gửi đánh giá. Biên nhận: '+result.receipt;
+    }catch(e){if(productFeedback===feedback)status.textContent=e.message||'Chưa gửi được. Hãy thử lại.';}
+    finally{feedback.pending=false;syncProductFeedback();}
   }
 
   feedbackFields.forEach(field => field.addEventListener('change', syncProductFeedback));
