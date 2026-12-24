@@ -14,8 +14,6 @@ STEMPETITION 2026–2027 · THPT FPT Quy Nhơn
 
 </div>
 
-> README này giới thiệu phiên bản demo V2.3.0. Nhánh `main` vẫn giữ mã nguồn lịch sử; [mã nguồn đúng phiên bản demo](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/tree/412166d26c0b1f80b22c7fe5c02fb1add199868c) và các minh chứng được liên kết theo phiên bản. Không có thay đổi mã nguồn hay cơ sở dữ liệu khi công bố README.
-
 ---
 
 ## 1. Giới thiệu
