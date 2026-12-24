@@ -16,7 +16,7 @@ module.exports=async(req,res)=>{
  // Enrollment must remain closed until replacement session allocation is verified.
  const active=false;
  const capacity=Number(process.env.HS_PILOT23_SHARED_CAPACITY);
- const guided=process.env.HS_PILOT23_SHARED_MODE==="guided";
+ const guided=true;
  const studyOrigin=process.env.HS_PILOT23_STUDY_ORIGIN;
  const shared=active&&process.env.HS_PILOT23_SHARED_ENABLED==="true"&&
    Number.isInteger(capacity)&&capacity>=4&&capacity<=400&&capacity%4===0&&
@@ -68,7 +68,12 @@ module.exports=async(req,res)=>{
    if(guided?!["A","B","C","D"].includes(b.guidedArm):b.guidedArm!=null){
     return res.status(400).json({error:"Nhóm được chọn không hợp lệ cho chế độ nghiên cứu này."});
    }
-   name="hs_pilot23_enroll_shared";args={p_hash:hash,p_consent:true,p_notice:b.notice,p_capacity:capacity,p_attempt:b.attempt,p_guided_arm:guided?b.guidedArm:null};
+   const signed=(req.headers?.cookie||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("__Host-hs-research-session="))?.slice("__Host-hs-research-session=".length);
+   let enrollment;
+   try{enrollment=sessions.enroll(b.attempt,b.guidedArm,process.env.HS_RESEARCH_SESSION_KEY,signed);}
+   catch{return res.status(409).json({error:"Không thể cấp phiên hoặc thay đổi nhóm đã chọn."});}
+   res.setHeader("Set-Cookie","__Host-hs-research-session="+enrollment.token+"; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=7200");
+   return res.status(200).json({arm:enrollment.arm});
   }
   else if ((b.action==="finish"||b.action==="finish_shared"&&validAttempt(b.attempt))&&intake.validate({ ...b, token })) {
    const p = Object.fromEntries(resultFields.map(field => [field, b[field]]));
