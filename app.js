@@ -654,6 +654,10 @@
   }
 
   function createPlaylist() {
+    const required=['mood','goal','genre','researchCondition'].map($);
+    const missing=required.find(field=>!field.value);
+    for(const field of required){field.setAttribute('aria-invalid',String(!field.value));field.style.outline=field.value?'':'2px solid #e9a15c';}
+    if(missing){$('discoveryError').textContent='Vui lòng chọn đầy đủ các mục bắt buộc.';missing.focus({preventScroll:true});missing.scrollIntoView({behavior:scrollBehavior(),block:'center'});return;}
     window.HSPlayback?.stop();
     const condition = $('researchCondition').value;
     if (!['A', 'B', 'C', 'D'].includes(condition)) {
@@ -750,6 +754,7 @@
     (condition === 'D' ? $('d-rest') : $('d-top5')).scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   }
 
+  for(const id of ['mood','goal','genre','researchCondition'])$(id).addEventListener('change',()=>{$(id).removeAttribute('aria-invalid');$(id).style.outline='';});
   $('makePlaylist').addEventListener('click', createPlaylist);
   $('researchCondition').addEventListener('change', (event) => {
     window.HSPlayback?.stop();
