@@ -112,7 +112,7 @@
               <label class="range-field" for="stress">Mức căng thẳng <output id="stressOut">5/10</output><input id="stress" type="range" min="0" max="10" value="5"><span class="range-ends"><span>Thấp</span><span>Cao</span></span></label>
               <label class="range-field" for="energy">Mức năng lượng <output id="energyOut">3/5</output><input id="energy" type="range" min="1" max="5" value="3"><span class="range-ends"><span>Thấp</span><span>Cao</span></span></label>
               <label class="wide-field" for="mood">Tâm trạng hiện tại
-                <select id="mood"><option value="neutral">Bình thường</option><option value="low">Trầm / buồn</option><option value="tense">Căng thẳng</option><option value="positive">Tích cực</option><option value="restless">Bồn chồn</option></select>
+                <select id="mood" required><option value="" selected disabled>Vui lòng chọn</option><option value="neutral">Bình thường</option><option value="low">Trầm / buồn</option><option value="tense">Căng thẳng</option><option value="positive">Tích cực</option><option value="restless">Bồn chồn</option></select>
               </label>
             </div>
           </section>
@@ -123,16 +123,16 @@
             </div>
             <div class="form-grid direction-fields">
               <label for="goal">Mục tiêu cảm xúc
-                <select id="goal"><option value="calm">Thư giãn, dịu lại</option><option value="focus">Tập trung</option><option value="energize">Nạp năng lượng</option><option value="uplift">Cải thiện tâm trạng</option><option value="release">Giải tỏa cảm xúc</option><option value="maintain">Duy trì trạng thái hiện tại</option></select>
+                <select id="goal" required><option value="" selected disabled>Vui lòng chọn</option><option value="calm">Thư giãn, dịu lại</option><option value="focus">Tập trung</option><option value="energize">Nạp năng lượng</option><option value="uplift">Cải thiện tâm trạng</option><option value="release">Giải tỏa cảm xúc</option><option value="maintain">Duy trì trạng thái hiện tại</option></select>
               </label>
               <label for="genre">Thể loại bạn yêu thích
-                <select id="genre">
+                <select id="genre" required><option value="" selected disabled>Vui lòng chọn</option>
                   <option value="any">Không giới hạn</option><option value="ballad">Ballad</option><option value="pop">Pop</option><option value="rap">Rap / Hip-Hop</option><option value="rock">Rock</option><option value="electronic">Nhạc điện tử</option><option value="instrumental">Nhạc không lời / Cổ điển</option><option value="nature">Nhạc nền / Âm thanh thiên nhiên</option><option value="rnb">R&amp;B / Soul</option><option value="jazz">Jazz</option><option value="country">Nhạc đồng quê</option><option value="indie">Indie (pop, rock, folk)</option>
                 </select>
               </label>
               <label for="researchCondition">Nhóm trải nghiệm thử
-                <select id="researchCondition">
-                  <option value="" selected disabled>Chọn nhóm A, B, C hoặc D</option>
+                <select id="researchCondition" required><option value="" selected disabled>Vui lòng chọn</option>
+                  <option value="" disabled>Chọn nhóm A, B, C hoặc D</option>
                   <option value="A">A — Bộ bài cố định</option>
                   <option value="B">B — Theo thể loại</option>
                   <option value="C">C — Theo trạng thái và mục tiêu</option>
