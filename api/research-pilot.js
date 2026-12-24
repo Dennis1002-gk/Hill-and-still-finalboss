@@ -14,13 +14,11 @@ const resultFields = [
 module.exports=async(req,res)=>{
  res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
  // Enrollment must remain closed until replacement session allocation is verified.
- const active=false;
+ const active=process.env.HS_RESEARCH_TEST_MODE==="true";
  const capacity=Number(process.env.HS_PILOT23_SHARED_CAPACITY);
  const guided=true;
  const studyOrigin=process.env.HS_PILOT23_STUDY_ORIGIN;
- const shared=active&&process.env.HS_PILOT23_SHARED_ENABLED==="true"&&
-   Number.isInteger(capacity)&&capacity>=4&&capacity<=400&&capacity%4===0&&
-   /^https:\/\/[a-z0-9.-]+$/.test(studyOrigin||"");
+ const shared=active&&/^https:\/\/[a-z0-9.-]+$/.test(studyOrigin||"")&&typeof process.env.HS_RESEARCH_SESSION_KEY==="string"&&process.env.HS_RESEARCH_SESSION_KEY.length>=32;
  const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SECRET_KEY;
  const connected=Boolean(key&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url||""));
  if(req.method==="GET")return res.status(200).json(shared&&connected&&guided?{open:true,guided:true}:{open:shared&&connected});
@@ -57,14 +55,14 @@ module.exports=async(req,res)=>{
    if(!session||session.attempt!==b.attempt||session.arm!==b.arm)return res.status(403).json({error:"Phiên nghiên cứu không hợp lệ."});
    const p={submission_id:session.attempt,arm:b.arm,pre_stress:b.preStress,pre_energy:b.preEnergy,pre_mood:b.preMood,goal:b.goal,preferred_genre:b.preferredGenre,post_stress:b.postStress,post_energy:b.postEnergy,goal_achievement:b.goalAchievement,satisfaction:b.satisfaction,elapsed_seconds:b.elapsedSeconds,listening_details:[{exposure:b.exposure,interruptions:b.interruptions}],algorithm_version:b.algorithm,catalog_version:b.catalog,protocol_version:b.protocol};
    const tracks=b.recommendations.map(t=>({track_id:t.track_id,track_title:t.track_title,artist:t.artist,recommendation_rank:t.recommendation_rank,recommendation_score:t.recommendation_score,listened_seconds:t.listened_seconds,playback_status:t.playback_status,favorite:typeof t.favorite==='boolean'?t.favorite:null,taste_feedback:['fits','does_not_fit'].includes(t.taste_feedback)?t.taste_feedback:null,goal_feedback:['fits','does_not_fit'].includes(t.goal_feedback)?t.goal_feedback:null}));
+   if(active)return res.status(200).json({saved:true,receipt:"TEST-"+session.attempt});
    const response=await fetch(url+"/rest/v1/rpc/hs_submit_research",{method:"POST",headers:{"Content-Type":"application/json",apikey:key},body:JSON.stringify({p,tracks}),redirect:"error",signal:AbortSignal.timeout(12000)});
    if(!response.ok)return res.status(409).json({error:"Chưa xác nhận lưu kết quả."});
    const id=await response.json();
    if(!Number.isSafeInteger(id)||id<1)return res.status(503).json({error:"Chưa nhận biên nhận."});
    return res.status(200).json({saved:true,receipt:String(id)});
   }
-  if(b.action==="start"&&b.consent===true&&b.notice===intake.notice){name="hs_pilot23_start";args={p_hash:hash,p_consent:true,p_notice:b.notice};}
-  else if(b.action==="enroll_shared"&&b.consent===true&&b.notice===intake.notice&&validAttempt(b.attempt)){
+  if(b.action==="enroll_shared"&&b.consent===true&&b.notice===intake.notice&&validAttempt(b.attempt)){
    if(guided?!["A","B","C","D"].includes(b.guidedArm):b.guidedArm!=null){
     return res.status(400).json({error:"Nhóm được chọn không hợp lệ cho chế độ nghiên cứu này."});
    }
@@ -75,21 +73,6 @@ module.exports=async(req,res)=>{
    res.setHeader("Set-Cookie","__Host-hs-research-session="+enrollment.token+"; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=7200");
    return res.status(200).json({arm:enrollment.arm});
   }
-  else if ((b.action==="finish"||b.action==="finish_shared"&&validAttempt(b.attempt))&&intake.validate({ ...b, token })) {
-   const p = Object.fromEntries(resultFields.map(field => [field, b[field]]));
-   args = {p_hash:hash, p};
-   if(b.action==="finish_shared"){
-    name="hs_pilot23_finish_shared";args.p_attempt=b.attempt;
-   }else name="hs_pilot23_finish";
-  }
-  else return res.status(400).json({error:"Phiên hoặc dữ liệu không hợp lệ."});
-  const r=await fetch(url+"/rest/v1/rpc/"+name,{method:"POST",headers:{"Content-Type":"application/json",apikey:key,Authorization:"Bearer "+key},body:JSON.stringify(args),signal:AbortSignal.timeout(12000)});
-  if(!r.ok)return res.status(409).json({error:"Không thể xác nhận phiên. Hãy liên hệ người phụ trách nghiên cứu."});
-  const result=await r.json();
-  if(b.action==="enroll_shared"&&result?.full)return res.status(409).json({error:"Nghiên cứu đã đủ số lượt tham gia."});
-  if(b.action==="enroll_shared"&&result?.interrupted)return res.status(409).json({error:"Phiên đã được mở ở lần trước. Hãy liên hệ người phụ trách nếu cần hỗ trợ."});
-  if(b.action==="enroll_shared"&&result?.different_method)return res.status(409).json({error:"Đợt nghiên cứu này đã bắt đầu bằng cách phân nhóm khác."});
-  if(b.action==="enroll_shared"&&result?.group_locked)return res.status(409).json({error:"Phiên này đã được ghi nhận theo nhóm bạn chọn lần đầu."});
-  return res.status(200).json(result);
+  return res.status(400).json({error:"Phiên hoặc dữ liệu không hợp lệ."});
  }catch(_){return res.status(503).json({error:"Chưa lưu được. Có thể thử lại."});}
 };
