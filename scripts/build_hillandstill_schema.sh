@@ -9,5 +9,6 @@ printf '%s\n' '-- hillandstill A/B/C/D schema for an empty project. Intake remai
 sed '/^begin;$/d; /^commit;$/d' research/pilot23-intake-reviewed.sql
 cat research/pilot23-shared-allocation.sql \
     research/pilot23-guided-allocation.sql \
-    research/pilot23-result-number.sql
+    research/pilot23-result-number.sql \
+    research/hillandstill-connectivity.sql
 printf '%s\n' 'commit;'
