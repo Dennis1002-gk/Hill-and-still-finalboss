@@ -6,7 +6,11 @@
   let youtubePlayer = null;
   let youtubeAPI = null;
   let generation = 0;
+  function report(state,provider="YouTube"){
+    if(activeTrack)window.dispatchEvent(new CustomEvent("hs-playback-state",{detail:{trackId:activeTrack,state,provider}}));
+  }
   function disposePlayer() {
+    report("stopped");
     generation += 1;
     const old = youtubePlayer;
     youtubePlayer = null;
@@ -119,10 +123,11 @@
         notice.textContent = reason + 'Spotify · Có thể chỉ phát đoạn nghe thử. Nếu trình phát không tải, hãy dùng liên kết Mở trực tiếp trên Spotify.';
       } else return;
       frameHost.append(iframe);
-      if (provider !== 'YouTube') return;
+      if (provider !== 'YouTube') {report('unverified','Spotify');return;}
       const active = () => generation === token && panel===owner && frameHost.isConnected;
       function handleError(event) {
         if (!active()) return;
+        report('failed');
         const code = Number(event.data);
         const prefix = 'YouTube không phát được (mã ' + code + '). ';
         if (sp) {
@@ -133,7 +138,7 @@
       }
       loadYouTubeAPI().then(YT => {
         if (!active()) return;
-        const player = new YT.Player(iframe, {events:{onError:handleError}});
+        const player = new YT.Player(iframe, {events:{onError:handleError,onStateChange:event=>{if(!active())return;const states={1:'playing',2:'paused',0:'ended',3:'buffering',5:'paused','-1':'paused'};if(states[event.data])report(states[event.data]);}}});
         if(active())youtubePlayer=player;else{try{player.destroy();}catch(_){}}
       }).catch(() => {
         if (!active()) return;
