@@ -24,6 +24,10 @@ Project `hillandstill` đã được tạo trong cùng tổ chức với project
 
 Giữ `HS_PILOT23_ENABLED` và `HS_PILOT23_SHARED_ENABLED` ở trạng thái đóng trước khi hồ sơ phê duyệt, nội dung đồng thuận và cấu hình nghiên cứu được xác nhận. Luồng chọn nhóm theo hướng dẫn dùng `HS_PILOT23_SHARED_MODE=guided`. Xem [cấu hình phân nhóm](ABCD_ALLOCATION.md) để đặt origin và cỡ mẫu đã được duyệt.
 
+### Production Vercel
+
+[Bản Vercel riêng](https://hillandstill-one.vercel.app) chạy giao diện hiện tại cùng hai hàm API. `/api/database-health` dùng `HS_PILOT_SUPABASE_URL` và `HS_SUPABASE_PUBLISHABLE_KEY` phía máy chủ để gọi hàm kiểm tra schema. Phép kiểm tra trả về một giá trị boolean và không đọc dữ liệu người tham gia. Hai cờ khảo sát được đặt thành `false`. Không có khóa ghi `HS_PILOT_SERVER_KEY` ở bản này.
+
 ## Kiểm tra ngày 24/12/2026
 
 - Trong Supabase mới, thực hiện RPC bằng vai trò máy chủ với bốn phiên giả lập chọn A/B/C/D. Cả bốn từ chối nhóm sai, lưu theo số 1–4, giữ đúng các điểm đã đối chiếu và trả lại cùng mã biên nhận khi gửi lại.
