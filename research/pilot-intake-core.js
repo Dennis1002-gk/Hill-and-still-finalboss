@@ -7,7 +7,7 @@ function makeIntake(){
  function validateResearch(p){
   const str=(v,max)=>typeof v==="string"&&v.trim().length>0&&v.length<=max;
   if(!validateShared(p)||!str(p.preMood,80)||!str(p.goal,80)||!str(p.preferredGenre,80)||!Array.isArray(p.recommendations))return false;
-  if(p.recommendations.length!==(p.arm==="D"?0:5))return false;
+  if(p.arm==="D"?p.recommendations.length!==0:p.recommendations.length>5)return false;
   const ids=new Set();
   return p.recommendations.every((t,i)=>{
    if(!t||!str(t.track_id,128)||ids.has(t.track_id)||!str(t.track_title,300)||!str(t.artist,300)||t.recommendation_rank!==i+1||!(t.recommendation_score===null||Number.isFinite(t.recommendation_score))||!validScale(t.listened_seconds,0,p.elapsedSeconds)||!["not_listened","completed","interrupted","failed"].includes(t.playback_status))return false;
