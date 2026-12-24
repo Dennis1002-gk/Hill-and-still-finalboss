@@ -1,6 +1,7 @@
 /* Server-only service credential. Closed by default. No body or token logging. */
 const crypto=require("node:crypto");
 const intake=require("../research/pilot-intake-core.js");
+const sessions=require("../research/server-session.js");
 const cohortCookie = "__Host-hs-pilot23";
 const validToken = token => typeof token === "string" && /^[a-f0-9]{64}$/.test(token);
 const validAttempt = attempt => typeof attempt === "string" &&
@@ -51,7 +52,10 @@ module.exports=async(req,res)=>{
   let name,args;
   // New submission adapter; intentionally gated until server-side session binding exists.
   if(b.action==="finish_shared" && validAttempt(b.attempt) && intake.validateResearch(b)){
-   const p={submission_id:b.attempt,arm:b.arm,pre_stress:b.preStress,pre_energy:b.preEnergy,pre_mood:b.preMood,goal:b.goal,preferred_genre:b.preferredGenre,post_stress:b.postStress,post_energy:b.postEnergy,goal_achievement:b.goalAchievement,satisfaction:b.satisfaction,elapsed_seconds:b.elapsedSeconds,listening_details:[{exposure:b.exposure,interruptions:b.interruptions}],algorithm_version:b.algorithm,catalog_version:b.catalog,protocol_version:b.protocol};
+   const signed=(req.headers?.cookie||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("__Host-hs-research-session="))?.slice("__Host-hs-research-session=".length);
+   const session=sessions.verify(signed,process.env.HS_RESEARCH_SESSION_KEY);
+   if(!session||session.attempt!==b.attempt||session.arm!==b.arm)return res.status(403).json({error:"Phiên nghiên cứu không hợp lệ."});
+   const p={submission_id:session.attempt,arm:b.arm,pre_stress:b.preStress,pre_energy:b.preEnergy,pre_mood:b.preMood,goal:b.goal,preferred_genre:b.preferredGenre,post_stress:b.postStress,post_energy:b.postEnergy,goal_achievement:b.goalAchievement,satisfaction:b.satisfaction,elapsed_seconds:b.elapsedSeconds,listening_details:[{exposure:b.exposure,interruptions:b.interruptions}],algorithm_version:b.algorithm,catalog_version:b.catalog,protocol_version:b.protocol};
    const tracks=b.recommendations.map(t=>({track_id:t.track_id,track_title:t.track_title,artist:t.artist,recommendation_rank:t.recommendation_rank,recommendation_score:t.recommendation_score,listened_seconds:t.listened_seconds,playback_status:t.playback_status}));
    const response=await fetch(url+"/rest/v1/rpc/hs_submit_research",{method:"POST",headers:{"Content-Type":"application/json",apikey:key},body:JSON.stringify({p,tracks}),redirect:"error",signal:AbortSignal.timeout(12000)});
    if(!response.ok)return res.status(409).json({error:"Chưa xác nhận lưu kết quả."});
