@@ -28,4 +28,14 @@ function assignArm(cohort,key){
  const digest=crypto.createHmac("sha256",key).update("hs-research-arm-v1:"+cohort).digest();
  return ["A","B","C","D"][digest[0]&3];
 }
-module.exports={issue,verify,assignArm};
+function enroll(attempt,cohort,key,existingToken,now=Date.now()){
+ if(!validAttempt(attempt))throw Error("Invalid attempt");
+ const existing=verify(existingToken,key,now);
+ if(existing){
+  if(existing.attempt!==attempt)throw Error("Active session already exists");
+  return {arm:existing.arm,token:existingToken};
+ }
+ const arm=assignArm(cohort,key);
+ return {arm,token:issue({attempt,arm},key,now)};
+}
+module.exports={issue,verify,assignArm,enroll};
