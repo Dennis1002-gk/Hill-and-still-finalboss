@@ -18,13 +18,13 @@ async function showAvailability(){
    return;
   }
  }catch(_){}
- $("consent").disabled=true;
+
  status("Nghiên cứu chưa mở nhận người tham gia.");
 }
 $("begin").onclick=async()=>{
  const button=$("begin");
  if(button.disabled)return;
- if(!$("consent").checked){status("Hãy xác nhận đồng thuận trước khi bắt đầu.");return;}
+
  button.disabled=true;
  try{
   await request({action:"prepare_shared",consent:true,notice:core.notice});
