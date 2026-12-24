@@ -11,6 +11,8 @@ function makeIntake(){
   const ids=new Set();
   return p.recommendations.every((t,i)=>{
    if(!t||!str(t.track_id,128)||ids.has(t.track_id)||!str(t.track_title,300)||!str(t.artist,300)||t.recommendation_rank!==i+1||!(t.recommendation_score===null||Number.isFinite(t.recommendation_score))||!validScale(t.listened_seconds,0,p.elapsedSeconds)||!["not_listened","completed","interrupted","failed"].includes(t.playback_status))return false;
+   if(t.favorite!=null&&typeof t.favorite!=="boolean")return false;
+   for(const field of ["taste_feedback","goal_feedback"])if(t[field]!=null&&!["fits","does_not_fit"].includes(t[field]))return false;
    ids.add(t.track_id);return true;
   });
  }
