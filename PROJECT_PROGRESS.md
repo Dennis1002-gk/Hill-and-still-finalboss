@@ -271,3 +271,9 @@ Applies to BOTH Chat and Work/Codex on every resumed task:
 - Nhánh Work lên `9cf2120c92840ecc9142cb2492fc3811acc87ef6`. Thêm script Chromaprint, JSON kết quả và [báo cáo có lệnh tái hiện](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/blob/9cf2120c92840ecc9142cb2492fc3811acc87ef6/docs/MERP_FINGERPRINT_SCREEN_2026-12-11.md). Tải lại bộ tham chiếu chính thức sau khi Cloud khởi động lại và xác minh SHA-256. Tệp âm thanh lưu cục bộ.
 - Với 00_883, 10_130 và 10_942, đối chiếu được 1.802/1.802 đoạn DEAM và 751/794 đoạn PMEmo. 43 đoạn PMEmo chưa đủ 120 khung. 0 cặp vượt mốc rà soát 0,78, không có lỗi giải mã. Điểm cao nhất DEAM 0,6424, PMEmo 0,6119. Đối chứng thật MERP 0505_58 / DEAM 266 đạt 0,9828. Ba đối chứng cắt và nén lại đạt 0,9664–0,9725. Kiểm tra offset, độ dài tối thiểu và FFT so trực tiếp đạt.
 - Đây là kết quả trên các đoạn phát hành có thể so sánh. Ba WAV sẵn sàng cho lần chạy thử quy trình, chưa có suy luận hoặc đánh giá HS-MER.
+
+### 2026-12-24 — Work: xác minh database hillandstill cho A/B/C/D
+
+- Nhánh `codex/multi-agent-hardening`, [PR #20](https://github.com/Dennis1002-gk/Hill-and-still-finalboss/pull/20), bộ cài ở commit `41ee4b34ee758ed554e7d6c209dc560baa3cd9a2`. Tạo project mới trong tổ chức Supabase cũ, áp dụng schema và kiểm tra quyền. Giữ dữ liệu và bảng trong project cũ.
+- Kiểm tra bốn lượt A/B/C/D bằng dữ liệu giả lập trên Supabase mới dưới vai trò máy chủ. Kết quả lần lượt mang số 1–4 và gửi lại không tăng số. Hoàn tác giao dịch và kiểm tra sau thử nghiệm: 0 dòng và số đầu tiên vẫn là 1.
+- Cập nhật [tài liệu database](docs/HILLANDSTILL_DATABASE.md) và tệp này. Node đạt 3/3, Chromium với API mô phỏng đạt 10/10. Cần cấu hình trang nghiên cứu và API trên cùng origin, xác nhận thông tin phê duyệt và đồng thuận, rồi kiểm tra gửi từ trang triển khai trước khi phát link thu thập. Trang nghe nhạc công khai chưa nhận khảo sát A/B/C/D vào project mới.
